@@ -1,45 +1,44 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Sparkles } from 'lucide-react';
-import { BracketMain } from './components/BracketMain';
+import { AmbientBackdrop } from './components/AmbientBackdrop';
+import { AriScoreModal } from './components/AriScoreModal';
+import { BattleModal } from './components/BattleModal';
 import { ChatStarsOverlay } from './components/ChatStarsOverlay';
-import { ConsolationBracket } from './components/ConsolationBracket';
+import { CreditsSection } from './components/CreditsSection';
+import { EmpecemosBanner } from './components/EmpecemosBanner';
+import { FinalPhaseSection } from './components/FinalPhaseSection';
+import { HallOfFame } from './components/HallOfFame';
 import { Header } from './components/Header';
 import { InstructionsSection } from './components/InstructionsSection';
-import { RevealBoard } from './components/RevealBoard';
-import { SnowOverlay } from './components/SnowOverlay';
-import { SongEditorModal } from './components/SongEditorModal';
-import { VotingPanel } from './components/VotingPanel';
-import { useTournament } from './hooks/useTournament';
+import { LyricsModal } from './components/LyricsModal';
+import { RulesSection } from './components/RulesSection';
+import { SocialFloatingBar } from './components/SocialFloatingBar';
+import { SongsGrid } from './components/SongsGrid';
+import { TopControls } from './components/TopControls';
+import { TwitchVotingOverlay } from './components/TwitchVotingOverlay';
+import { WinnerModal } from './components/WinnerModal';
+import { useGalaState } from './hooks/useGalaState';
 import { useTwitchVoting } from './hooks/useTwitchVoting';
-import type { ActiveTab, DiscordSongImportEntry, Song } from './types/tournament';
-import type { VotingSummary } from './types/twitch';
+import { playSfx, stop as stopAudio } from './services/audioEngine';
+import type { ActiveVotingSession, DuelMatch, GalaSong, VotingSummary } from './types/gala';
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('revelacion');
-  const [isVotingPanelOpen, setIsVotingPanelOpen] = useState(false);
-  const [snowEnabled, setSnowEnabled] = useState(true);
-  const [editorState, setEditorState] = useState<{
-    isOpen: boolean;
-    initialSongId: string | null;
-  }>({
-    isOpen: false,
-    initialSongId: null,
-  });
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
-
-  const tournament = useTournament();
-  const voting = useTwitchVoting();
-  const { startVotingRound, channel: votingChannel } = voting;
+  const gala = useGalaState();
+  const [floatersEnabled, setFloatersEnabled] = useState(true);
+  const [ariModalSongId, setAriModalSongId] = useState<string | null>(null);
+  const [lyricsModalSongId, setLyricsModalSongId] = useState<string | null>(null);
+  const [battleMatchId, setBattleMatchId] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const showToast = useCallback((message: string) => {
     if (toastTimerRef.current !== null) {
       clearTimeout(toastTimerRef.current);
     }
-    setToastMessage(message);
+    setToast(message);
     toastTimerRef.current = setTimeout(() => {
       toastTimerRef.current = null;
-      setToastMessage((prev) => (prev === message ? null : prev));
+      setToast((prev) => (prev === message ? null : prev));
     }, 3600);
   }, []);
 
@@ -51,421 +50,243 @@ export function App() {
     };
   }, []);
 
-  const revealedCount = useMemo(
-    () => tournament.songs.filter((song) => song.revealStage === 3).length,
-    [tournament.songs],
-  );
+  const handleVotingRoundComplete = useCallback(
+    (session: ActiveVotingSession, summary: VotingSummary) => {
+      playSfx('vote-end');
 
-  const activeMainMatch = useMemo(() => {
-    if (tournament.activeMatch && tournament.activeMatch.bracket === 'main') {
-      return tournament.activeMatch;
-    }
-    return null;
-  }, [tournament.activeMatch]);
-
-  const activeConsolationMatch = useMemo(() => {
-    if (tournament.activeMatch && tournament.activeMatch.bracket === 'consolation') {
-      return tournament.activeMatch;
-    }
-    return null;
-  }, [tournament.activeMatch]);
-
-  const currentTabActiveMatch =
-    activeTab === 'consolacion'
-      ? activeConsolationMatch
-      : activeTab === 'torneo'
-        ? activeMainMatch
-        : tournament.activeMatch;
-
-  const activeSongA = currentTabActiveMatch?.songAId
-    ? tournament.songsById[currentTabActiveMatch.songAId] ?? null
-    : null;
-  const activeSongB = currentTabActiveMatch?.songBId
-    ? tournament.songsById[currentTabActiveMatch.songBId] ?? null
-    : null;
-
-  const activeDuelLabel = currentTabActiveMatch
-    ? `${currentTabActiveMatch.roundLabel} · Duelo #${currentTabActiveMatch.matchNumber}`
-    : null;
-
-  const activeTargetSong = voting.voteSongId
-    ? tournament.songsById[voting.voteSongId] ?? null
-    : null;
-  const activeTargetSongLabel = activeTargetSong
-    ? activeTargetSong.revealStage >= 3
-      ? activeTargetSong.title
-      : `Casilla #${String(activeTargetSong.slotNumber).padStart(2, '0')}`
-    : null;
-
-  const handleOpenEditor = useCallback((song?: Song) => {
-    setEditorState({
-      isOpen: true,
-      initialSongId: song?.id ?? null,
-    });
-  }, []);
-
-  const handleCloseEditor = useCallback(() => {
-    setEditorState({
-      isOpen: false,
-      initialSongId: null,
-    });
-  }, []);
-
-  const handleRequestChatVote = useCallback(
-    (target: 'songA' | 'songB' | 'duel-1-2', label: string) => {
-      const mode = target === 'duel-1-2' ? 'duel-1-2' : 'rating-1-10';
-      setIsVotingPanelOpen(true);
-      startVotingRound({
-        mode,
-        target,
-        label,
-        duration: 30,
-      });
-      showToast(`Votación de 30s abierta en #${votingChannel}: ${label}`);
-    },
-    [showToast, startVotingRound, votingChannel],
-  );
-
-  const handleRequestSongTwitchVote = useCallback(
-    (song: Song) => {
-      const slotLabel = `Casilla #${String(song.slotNumber).padStart(2, '0')}`;
-      const displayLabel = song.revealStage >= 3 ? `${slotLabel} · ${song.title}` : slotLabel;
-      setIsVotingPanelOpen(true);
-      startVotingRound({
-        mode: 'rating-1-10',
-        target: 'song',
-        targetSongId: song.id,
-        label: `Votación Twitch (40%): ${displayLabel}`,
-        duration: 30,
-      });
-      showToast(`Votación de 30s abierta en #${votingChannel} para ${displayLabel}.`);
-    },
-    [showToast, startVotingRound, votingChannel],
-  );
-
-  const handleSetSongAriScore = useCallback(
-    (songId: string, score: number) => {
-      tournament.setSongAriScore(songId, score);
-    },
-    [tournament],
-  );
-
-  const handleApplyVotesToSong = useCallback(
-    (songId: string, summary: VotingSummary) => {
-      const targetSong = tournament.songsById[songId];
-      tournament.applyChatVotesToSong(songId, summary);
-      const label = targetSong
-        ? targetSong.revealStage >= 3
-          ? targetSong.title
-          : `Casilla #${String(targetSong.slotNumber).padStart(2, '0')}`
-        : 'la canción';
-      showToast(`40% de Twitch aplicado a ${label} (${summary.totalVotes} votos).`);
-    },
-    [showToast, tournament],
-  );
-
-  const handleGoToReveal = useCallback(() => {
-    setActiveTab('revelacion');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
-
-  const handleGoToInstructions = useCallback(() => {
-    setActiveTab('instrucciones');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
-
-  const handleImportDiscordSongs = useCallback(
-    (entries: DiscordSongImportEntry[]) => {
-      const count = tournament.importDiscordSongs(entries);
-      if (count > 0) {
-        showToast(
-          `Cargadas ${count} ${count === 1 ? 'propuesta' : 'propuestas'} de Discord (ocultas para revelación clic a clic).`,
-        );
-      }
-      return count;
-    },
-    [showToast, tournament],
-  );
-
-  const handleApplyVotesToActiveDuel = useCallback(
-    (target: 'songA' | 'songB' | 'duel-1-2', summary: VotingSummary) => {
-      if (!currentTabActiveMatch) {
-        showToast('Selecciona primero un duelo activo en el torneo para aplicar los votos.');
+      if (session.mode === 'rating-0-10' && session.songId) {
+        if (summary.average !== null && summary.totalVotes > 0) {
+          gala.setTwitchScore(session.songId, summary.average, summary.totalVotes);
+          showToast(
+            `Votación Twitch aplicada a "${session.title}": ${summary.average.toFixed(2)} (${summary.totalVotes} votos).`,
+          );
+        } else {
+          showToast(`Votación finalizada para "${session.title}" sin votos registrados.`);
+        }
         return;
       }
-      tournament.applyChatVotesToMatch(currentTabActiveMatch.id, target, summary);
-      const targetName =
-        target === 'duel-1-2'
-          ? 'Duelo 1 vs 2'
-          : target === 'songA'
-            ? activeSongA?.title ?? 'Canción 1'
-            : activeSongB?.title ?? 'Canción 2';
-      showToast(`40% del Chat aplicado a ${targetName} (${summary.totalVotes} votos).`);
-    },
-    [activeSongA?.title, activeSongB?.title, currentTabActiveMatch, showToast, tournament],
-  );
 
-  const handleConfirmWinner = useCallback(
-    (matchId: string) => {
-      const targetMatch = tournament.matches.find((m) => m.id === matchId);
-      tournament.confirmMatchWinner(matchId);
-      if (targetMatch?.round === 'octavos') {
+      if (session.mode === 'duel-1-2' && session.matchId) {
+        gala.recordBattleVotes(session.matchId, summary.votesFor1, summary.votesFor2);
         showToast(
-          'Ganador clasificado al Top 8 · La canción eliminada pasa a la Copa Villancico.',
+          `Duelo Twitch cerrado: Opción 1 (${summary.votesFor1}) vs Opción 2 (${summary.votesFor2}).`,
         );
-      } else {
-        showToast('Ganador confirmado y avanzado a la siguiente ronda.');
       }
     },
-    [showToast, tournament],
+    [gala, showToast],
   );
 
-  const handleRevealSongImmediately = useCallback(
-    (songId: string) => {
-      tournament.updateSong(songId, { revealStage: 3 });
-    },
-    [tournament],
-  );
+  const voting = useTwitchVoting({
+    onRoundComplete: handleVotingRoundComplete,
+    defaultDurationSeconds: 30,
+  });
 
-  const handleGoToTournament = useCallback(() => {
-    setActiveTab('torneo');
-    if (!activeMainMatch) {
-      const firstReadyMain = tournament.mainMatches.find(
-        (m) => m.status === 'active' || m.status === 'ready',
+  const handleOpenAriModal = useCallback((song: GalaSong) => {
+    setAriModalSongId(song.id);
+  }, []);
+
+  const handleSaveAriScore = useCallback(
+    (songId: string, score: number) => {
+      gala.setAriScore(songId, score);
+      const song = gala.songsById[songId];
+      showToast(
+        `Nota de Ari (60%) guardada para "${song?.titulo ?? 'canción'}": ${score.toFixed(1)} / 10.`,
       );
-      if (firstReadyMain) {
-        tournament.selectMatch(firstReadyMain.id);
-      }
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [activeMainMatch, tournament]);
+    },
+    [gala, showToast],
+  );
 
-  const handleGoToConsolation = useCallback(() => {
-    setActiveTab('consolacion');
-    if (!activeConsolationMatch) {
-      const firstReadyConsolation = tournament.consolationMatches.find(
-        (m) => m.status === 'active' || m.status === 'ready',
+  const handleOpenLyrics = useCallback((song: GalaSong) => {
+    setLyricsModalSongId(song.id);
+  }, []);
+
+  const handleStartSongTwitchVote = useCallback(
+    (song: GalaSong) => {
+      voting.openSessionAndStart(
+        {
+          mode: 'rating-0-10',
+          songId: song.id,
+          title: song.titulo,
+          subtitle: `#${String(song.numero).padStart(2, '0')} · ${song.autor} · Chat 40% (0 a 10 con decimales)`,
+        },
+        true,
       );
-      if (firstReadyConsolation) {
-        tournament.selectMatch(firstReadyConsolation.id);
-      }
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [activeConsolationMatch, tournament]);
-
-  const handleTabChange = useCallback(
-    (tab: ActiveTab) => {
-      setActiveTab(tab);
-      if (tab === 'torneo' && !activeMainMatch) {
-        const firstReadyMain = tournament.mainMatches.find(
-          (m) => m.status === 'active' || m.status === 'ready',
-        );
-        if (firstReadyMain) {
-          tournament.selectMatch(firstReadyMain.id);
-        }
-      } else if (tab === 'consolacion' && !activeConsolationMatch) {
-        const firstReadyConsolation = tournament.consolationMatches.find(
-          (m) => m.status === 'active' || m.status === 'ready',
-        );
-        if (firstReadyConsolation) {
-          tournament.selectMatch(firstReadyConsolation.id);
-        }
-      }
     },
-    [activeConsolationMatch, activeMainMatch, tournament],
+    [voting],
   );
 
-  const handleToggleVotingPanel = useCallback(() => {
-    setIsVotingPanelOpen((open) => !open);
-  }, []);
-
-  const handleCloseVotingPanel = useCallback(() => {
-    setIsVotingPanelOpen(false);
-  }, []);
-
-  const handleToggleSnow = useCallback(() => {
-    setSnowEnabled((prev) => !prev);
-  }, []);
-
-  const handleShuffleOctavos = useCallback(() => {
-    tournament.shuffleOctavos();
-    showToast('Cruces de Octavos (16 → 8) mezclados aleatoriamente.');
-  }, [showToast, tournament]);
-
-  const handleResetBrackets = useCallback(() => {
-    tournament.resetBrackets();
-    showToast('Torneo reiniciado manteniendo las 16 canciones.');
-  }, [showToast, tournament]);
-
-  const handleSaveSong = useCallback(
-    (songId: string, updates: Partial<Song>) => {
-      tournament.updateSong(songId, updates);
-      showToast('Ficha de canción actualizada.');
+  const handleStartDuelTwitchVote = useCallback(
+    (match: DuelMatch, songA: GalaSong, songB: GalaSong) => {
+      voting.openSessionAndStart(
+        {
+          mode: 'duel-1-2',
+          matchId: match.id,
+          title: `${match.roundLabel} · Batalla #${match.matchNumber}`,
+          subtitle: 'Escribe 1 o 2 en el chat de #imarixu',
+          songATitle: songA.titulo,
+          songBTitle: songB.titulo,
+        },
+        true,
+      );
     },
-    [showToast, tournament],
+    [voting],
   );
 
-  const handleResetSongs = useCallback(() => {
-    tournament.resetSongsToDefault();
-    showToast('Cartel de 16 canciones navideñas restaurado.');
-  }, [showToast, tournament]);
+  const handleStartFinalPhase = useCallback(() => {
+    playSfx('golden-pass');
+    gala.startFinalPhase();
+    showToast('Fase Final iniciada: Top 8 en el Cuadro Principal y 8 canciones en la Copa Villancico.');
+  }, [gala, showToast]);
 
-  const octavosCompletedCount = useMemo(
-    () =>
-      tournament.mainMatches.filter(
-        (m) => m.round === 'octavos' && m.status === 'completed',
-      ).length,
-    [tournament.mainMatches],
-  );
+  const handleReshuffleFinalPhase = useCallback(() => {
+    playSfx('reveal');
+    gala.reshuffleFinalPhase();
+    showToast('Cruces recalculados y sorteados para el Top 8 y la Copa Villancico.');
+  }, [gala, showToast]);
+
+  const handleResetGala = useCallback(() => {
+    stopAudio();
+    voting.clearStars();
+    setAriModalSongId(null);
+    setLyricsModalSongId(null);
+    setBattleMatchId(null);
+    gala.resetGala();
+    showToast('Gala reiniciada: las 16 casillas navideñas vuelven a estar ocultas.');
+  }, [gala, showToast, voting]);
+
+  const activeAriSong = ariModalSongId ? gala.songsById[ariModalSongId] ?? null : null;
+  const activeLyricsSong = lyricsModalSongId ? gala.songsById[lyricsModalSongId] ?? null : null;
+  const activeBattleMatch = battleMatchId
+    ? gala.matches.find((m) => m.id === battleMatchId) ?? null
+    : null;
+  const battleSongA = activeBattleMatch?.songAId
+    ? gala.songsById[activeBattleMatch.songAId] ?? null
+    : null;
+  const battleSongB = activeBattleMatch?.songBId
+    ? gala.songsById[activeBattleMatch.songBId] ?? null
+    : null;
+  const winnerModalSong = gala.latestChampionModal
+    ? gala.songsById[gala.latestChampionModal.songId] ?? null
+    : null;
 
   return (
-    <div className="gala-app">
-      <SnowOverlay enabled={snowEnabled} />
+    <div className="gala-page">
+      <AmbientBackdrop floatersEnabled={floatersEnabled} />
       <ChatStarsOverlay />
 
-      <Header
-        activeTab={activeTab}
-        onTabChange={handleTabChange}
-        twitchStatus={voting.connectionStatus}
-        channelName={voting.channel}
-        isVotingOpen={voting.isVotingOpen}
-        votingSecondsLeft={voting.countdown.secondsLeft}
-        onToggleVotingPanel={handleToggleVotingPanel}
-        revealedCount={revealedCount}
-        totalSongs={tournament.songs.length}
-        eliminatedCount={tournament.eliminatedSongs.length}
-        snowEnabled={snowEnabled}
-        onToggleSnow={handleToggleSnow}
-      />
+      <div className="gala-container">
+        {/* 1. Header */}
+        <Header channel={voting.channel} twitchStatus={voting.connectionStatus} />
 
-      <main className="gala-main">
-        <div className="gala-container">
-          {activeTab === 'revelacion' && (
-            <RevealBoard
-              songs={tournament.songs}
-              onAdvanceReveal={tournament.advanceSongReveal}
-              onRevertReveal={tournament.revertSongReveal}
-              onRevealAll={tournament.revealAllSongs}
-              onHideAll={tournament.hideAllSongs}
-              onOpenEditor={handleOpenEditor}
-              onGoToTournament={handleGoToTournament}
-              onSetSongAriScore={handleSetSongAriScore}
-              onRequestSongTwitchVote={handleRequestSongTwitchVote}
-              onGoToInstructions={handleGoToInstructions}
-              isChatVotingOpen={voting.isVotingOpen}
-              activeVoteSongId={voting.voteSongId}
-            />
-          )}
+        <main>
+          {/* 2. Salón de la Fama (Podio 1º, 2º, 3º) */}
+          <HallOfFame entries={gala.podiumEntries} source={gala.podiumSource} />
 
-          {activeTab === 'torneo' && (
-            <BracketMain
-              matches={tournament.mainMatches}
-              songsById={tournament.songsById}
-              activeMatch={activeMainMatch}
-              qualifiedSongs={tournament.qualifiedSongs}
-              eliminatedSongs={tournament.eliminatedSongs}
-              champion={tournament.mainChampion}
-              onSelectMatch={tournament.selectMatch}
-              onShuffleOctavos={handleShuffleOctavos}
-              onResetBrackets={handleResetBrackets}
-              onSetScoringMode={tournament.setMatchScoringMode}
-              onSetAriScore={tournament.setAriScore}
-              onSetAriDuelPick={tournament.setAriDuelPick}
-              onSetTieBreaker={tournament.setTieBreaker}
-              onConfirmWinner={handleConfirmWinner}
-              onReopenMatch={tournament.reopenMatch}
-              onRevealSong={handleRevealSongImmediately}
-              onRequestChatVote={handleRequestChatVote}
-              isChatVotingOpen={voting.isVotingOpen}
-              activeVoteTarget={voting.voteTarget}
-              onGoToConsolation={handleGoToConsolation}
-            />
-          )}
+          {/* 3. Controles superiores (Volumen general y efectos) */}
+          <TopControls
+            floatersEnabled={floatersEnabled}
+            onToggleFloaters={() => setFloatersEnabled((prev) => !prev)}
+            onResetGala={handleResetGala}
+          />
 
-          {activeTab === 'consolacion' && (
-            <ConsolationBracket
-              matches={tournament.consolationMatches}
-              songsById={tournament.songsById}
-              activeMatch={activeConsolationMatch}
-              eliminatedSongs={tournament.eliminatedSongs}
-              octavosCompletedCount={octavosCompletedCount}
-              champion={tournament.consolationChampion}
-              onSelectMatch={tournament.selectMatch}
-              onSetScoringMode={tournament.setMatchScoringMode}
-              onSetAriScore={tournament.setAriScore}
-              onSetAriDuelPick={tournament.setAriDuelPick}
-              onSetTieBreaker={tournament.setTieBreaker}
-              onConfirmWinner={handleConfirmWinner}
-              onReopenMatch={tournament.reopenMatch}
-              onRevealSong={handleRevealSongImmediately}
-              onRequestChatVote={handleRequestChatVote}
-              isChatVotingOpen={voting.isVotingOpen}
-              activeVoteTarget={voting.voteTarget}
-              onGoToMainBracket={handleGoToTournament}
-            />
-          )}
+          {/* 4. Primera Fase (Reglas) */}
+          <RulesSection />
 
-          {activeTab === 'instrucciones' && (
-            <InstructionsSection
-              onGoToReveal={handleGoToReveal}
-              onOpenEditor={() => handleOpenEditor()}
-              onGoToTournament={handleGoToTournament}
-            />
-          )}
-        </div>
-      </main>
+          {/* 5. Créditos */}
+          <CreditsSection />
 
-      <footer className="app-footer">
-        <div className="gala-container app-footer__inner">
-          <span className="app-footer__brand">
-            <Sparkles size={14} aria-hidden="true" />
-            Operación Temazo: Edición Navidad
-          </span>
-          <span className="app-footer__meta">
-            Propuestas Discord · SUNO AI para{' '}
+          {/* 6. Transición "EMPECEMOS" */}
+          <EmpecemosBanner />
+
+          {/* 7. Apartado de Instrucciones */}
+          <InstructionsSection />
+
+          {/* 8. Grid de 16 Canciones (3/2/1) */}
+          <SongsGrid
+            songs={gala.songs}
+            paseDeOroCount={gala.paseDeOroCount}
+            scoredSongsCount={gala.scoredSongsCount}
+            activeTwitchSongId={voting.activeSession?.songId ?? null}
+            isTwitchVotingOpen={voting.isVotingOpen}
+            onAdvanceReveal={gala.advanceReveal}
+            onRevertReveal={gala.revertReveal}
+            onRevealAll={gala.revealAll}
+            onHideAll={gala.hideAll}
+            onTogglePaseDeOro={gala.togglePaseDeOro}
+            onOpenLyrics={handleOpenLyrics}
+            onOpenAriModal={handleOpenAriModal}
+            onStartTwitchVote={handleStartSongTwitchVote}
+          />
+
+          {/* 9. Sección Fase Final + Bracket 1vs1 + Copa Villancico (8 eliminados) */}
+          <FinalPhaseSection
+            finalPhaseStarted={gala.finalPhaseStarted}
+            mainMatches={gala.mainMatches}
+            consolationMatches={gala.consolationMatches}
+            qualifiedSongs={gala.qualifiedSongs}
+            eliminatedSongs={gala.eliminatedSongs}
+            songsById={gala.songsById}
+            mainChampion={gala.mainChampion}
+            consolationChampion={gala.consolationChampion}
+            onStartFinalPhase={handleStartFinalPhase}
+            onReshuffleFinalPhase={handleReshuffleFinalPhase}
+            onOpenBattle={(match) => setBattleMatchId(match.id)}
+          />
+        </main>
+      </div>
+
+      {/* 10. Barra flotante lateral de redes sociales de ImArixu */}
+      <SocialFloatingBar />
+
+      <footer className="gala-footer">
+        <div className="gala-footer__inner">
+          <span className="gala-footer__brand">Operación Temazo · Edición Navidad</span>
+          <p className="gala-footer__note">
+            Gala navideña interactiva de la comunidad Discord con SUNO AI para{' '}
             <a
               href="https://www.twitch.tv/imarixu"
               target="_blank"
-              rel="noreferrer"
-              className="app-footer__link"
+              rel="noopener noreferrer"
+              className="text-gold"
             >
               twitch.tv/imarixu
             </a>{' '}
-            · Ponderación oficial 60% Ari / 40% Chat
-          </span>
+            · Ponderación oficial 60% Ari / 40% Chat.
+          </p>
         </div>
       </footer>
 
-      {isVotingPanelOpen && (
-        <VotingPanel
-          isOpen={isVotingPanelOpen}
-          onClose={handleCloseVotingPanel}
-          voting={voting}
-          activeDuelLabel={activeDuelLabel}
-          activeSongALabel={activeSongA?.title ?? null}
-          activeSongBLabel={activeSongB?.title ?? null}
-          activeTargetSongLabel={activeTargetSongLabel}
-          onApplyToActiveDuel={handleApplyVotesToActiveDuel}
-          onApplyToSong={handleApplyVotesToSong}
-        />
-      )}
+      {/* Modales interactivos y Overlay de votación Twitch */}
+      <AriScoreModal
+        song={activeAriSong}
+        onClose={() => setAriModalSongId(null)}
+        onSave={handleSaveAriScore}
+      />
 
-      {editorState.isOpen && (
-        <SongEditorModal
-          isOpen={editorState.isOpen}
-          songs={tournament.songs}
-          initialSongId={editorState.initialSongId}
-          onClose={handleCloseEditor}
-          onSaveSong={handleSaveSong}
-          onResetSongs={handleResetSongs}
-          onImportDiscordSongs={handleImportDiscordSongs}
-        />
-      )}
+      <LyricsModal song={activeLyricsSong} onClose={() => setLyricsModalSongId(null)} />
 
-      {toastMessage && (
-        <div className="gala-toast" role="status" aria-live="polite">
-          <Sparkles size={15} aria-hidden="true" />
-          <span>{toastMessage}</span>
+      <BattleModal
+        match={activeBattleMatch}
+        songA={battleSongA}
+        songB={battleSongB}
+        onClose={() => setBattleMatchId(null)}
+        onSelectWinner={gala.selectMatchWinner}
+        onStartDuelTwitchVote={handleStartDuelTwitchVote}
+      />
+
+      <WinnerModal
+        bracket={gala.latestChampionModal?.bracket ?? null}
+        champion={winnerModalSong}
+        podiumEntries={gala.podiumEntries}
+        onClose={gala.dismissChampionModal}
+      />
+
+      <TwitchVotingOverlay voting={voting} />
+
+      {toast && (
+        <div className="toast-banner" role="status" aria-live="polite">
+          <Sparkles size={16} className="text-gold" aria-hidden="true" />
+          <span>{toast}</span>
         </div>
       )}
     </div>

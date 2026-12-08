@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="g08" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#060914"/>
+    </linearGradient>
+    <linearGradient id="gold08" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9D2"/>
+      <stop offset="55%" stop-color="#F6C453"/>
+      <stop offset="100%" stop-color="#B07212"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#g08)"/>
+  <rect x="16" y="16" width="368" height="368" rx="16" stroke="url(#gold08)" stroke-opacity="0.4" stroke-width="2"/>
+  <!-- Full Glowing Moon -->
+  <circle cx="206" cy="186" r="98" fill="#FEF3C7" fill-opacity="0.92"/>
+  <circle cx="206" cy="186" r="118" fill="#FDE68A" fill-opacity="0.14"/>
+  <!-- Festive Sleigh Silhouette -->
+  <path d="M124 212 H242 C258 212, 268 196, 262 184" stroke="#1E1B4B" stroke-width="8" stroke-linecap="round"/>
+  <path d="M148 212 L154 196 M218 212 L214 196" stroke="#1E1B4B" stroke-width="6"/>
+  <path d="M132 162 C132 188, 152 198, 186 198 H234 C244 198, 250 186, 240 176 L220 170 L206 154 H158 Z" fill="#9A1424" stroke="#1E1B4B" stroke-width="3"/>
+  <!-- Gift sack -->
+  <circle cx="164" cy="154" r="18" fill="#B87312"/>
+  <!-- Stardust trail -->
+  <path d="M56 244 Q112 232 138 206" stroke="url(#gold08)" stroke-width="3.5" stroke-dasharray="6 8" stroke-linecap="round"/>
+  <!-- Snowy hills -->
+  <path d="M16 326 Q116 286 218 320 T384 308 V384 H16 Z" fill="#1E293B"/>
+  <circle cx="92" cy="106" r="3" fill="#FFF"/>
+  <circle cx="322" cy="122" r="3.5" fill="#FFE699"/>
+  <circle cx="304" cy="264" r="2.5" fill="#FFF"/>
+  <rect x="28" y="28" width="68" height="34" rx="17" fill="#0B1024" fill-opacity="0.85" stroke="url(#gold08)" stroke-width="1.8"/>
+  <text x="62" y="51" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#FFE699">#08</text>
+</svg>

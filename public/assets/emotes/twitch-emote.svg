@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="twBg" cx="30%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#B983FF"/>
+      <stop offset="50%" stop-color="#7B3FE4"/>
+      <stop offset="100%" stop-color="#2D1259"/>
+    </radialGradient>
+    <linearGradient id="twGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4BA"/>
+      <stop offset="50%" stop-color="#F6C453"/>
+      <stop offset="100%" stop-color="#C88719"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="58" fill="url(#twBg)" stroke="url(#twGold)" stroke-width="5"/>
+  <!-- Festive Twitch chat bubble -->
+  <path d="M35 34 H96 V76 L80 92 H64 L52 103 V92 H35 V34 Z" fill="#FFFFFF" stroke="#391463" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M43 42 H88 V72 L77 83 H57 L48 91 V83 H43 V42 Z" fill="#F3EAFF"/>
+  <!-- Iconic chat eyes -->
+  <rect x="55" y="52" width="7" height="19" rx="3.5" fill="#6426C8"/>
+  <rect x="72" y="52" width="7" height="19" rx="3.5" fill="#6426C8"/>
+  <!-- Festive holly & golden sparkle on corner -->
+  <path d="M84 31 C90 21, 102 22, 104 31 C96 34, 90 35, 84 31 Z" fill="#22A06B"/>
+  <path d="M85 33 C92 35, 98 41, 95 49 C87 46, 84 40, 85 33 Z" fill="#177A50"/>
+  <circle cx="84" cy="33" r="4.5" fill="#E63946"/>
+  <circle cx="91" cy="36" r="3.5" fill="#FF5C6C"/>
+  <!-- Golden stars -->
+  <path d="M27 84 L29.5 76 L32 84 L40 86.5 L32 89 L29.5 97 L27 89 L19 86.5 Z" fill="url(#twGold)"/>
+  <path d="M101 80 L103 75 L105 80 L110 82 L105 84 L103 89 L101 84 L96 82 Z" fill="#FFF3B0"/>
+</svg>

@@ -1,359 +1,510 @@
-import type { Song } from '../types/tournament';
+import type { GalaSong, OrnamentKind, PodiumEntry, SongAccent } from '../types/gala';
 
 /**
- * Cartel oficial de 16 propuestas originales de la comunidad enviadas por Discord
- * y creadas con SUNO AI para "Operación Temazo: Edición Navidad" (ImArixu).
- * Cada canción comienza en fase 0 (oculta) para su revelación progresiva en directo.
+ * ============================================================================
+ *  OPERACIÓN TEMAZO: EDICIÓN NAVIDAD — CATÁLOGO DE 16 TEMAZOS (SUNO AI)
+ * ============================================================================
+ *  Guía rápida para editar antes del directo de ImArixu:
+ *   1. Cambia `titulo`, `autor`, `genero`, `estiloNavideno` y `pista`.
+ *   2. Coloca tus audios en `public/assets/musica/cancion-01.mp3` .. `cancion-16.mp3`.
+ *   3. Coloca tus portadas en `public/assets/imagen/cover-01.svg` (o `.png`/`.jpg`).
+ *   4. Pega la letra completa en `letra` (se mantiene oculta hasta abrir el modal).
+ * ============================================================================
  */
-export const INITIAL_SONGS: Song[] = [
+
+const ACCENT_CYCLE: readonly SongAccent[] = ['gold', 'crimson', 'emerald'];
+const ORNAMENT_CYCLE: readonly OrnamentKind[] = [
+  'star',
+  'bauble',
+  'snowflake',
+  'bell',
+  'wreath',
+  'gift',
+];
+
+interface RawSongSeed {
+  numero: number;
+  titulo: string;
+  autor: string;
+  genero: string;
+  estiloNavideno: string;
+  pista: string;
+  letra: string;
+  sunoUrl?: string;
+}
+
+const RAW_SONGS: readonly RawSongSeed[] = [
   {
-    id: 'song-01',
-    slotNumber: 1,
-    title: 'Villancico del Server en Nochebuena',
-    artist: '@NieveSynth · SUNO AI',
-    discordAuthor: '@NieveSynth',
-    year: 2026,
-    genre: 'Synth-Pop Navideño · SUNO AI',
-    clue: 'Nace en un canal de voz lleno de villancicos, cascabeles digitales y gente brindando con el micro abierto.',
-    vibe: 'Pop Navideño',
-    funFact:
-      'Enviada en el canal #temazos-navidad: @NieveSynth mezcló prompts de sintetizadores ochenteros, coros de campanillas y frases míticas del servidor en SUNO AI.',
-    ornamentType: 'star',
-    accentColor: 'gold',
-    revealStage: 0,
-    sunoUrl: '',
-    ariScore: null,
-    chatAvg: null,
-    chatVotes: 0,
-    youtubeQuery: 'Villancico del Server en Nochebuena SUNO AI',
+    numero: 1,
+    titulo: 'Luces de Neón en Belén',
+    autor: '@ElfoSynth',
+    genero: 'Synthwave Invernal · SUNO AI',
+    estiloNavideno: 'Nochebuena Retro 80s',
+    pista: 'Un trineo con alerón, bajos ochenteros y una estrella guía que brilla en magenta.',
+    letra: `[Verso 1]
+Cae la nieve sobre el bulevar de cristal,
+suenan sintetizadores en la noche invernal.
+El trineo despega con turbo espacial,
+y el chat ilumina todo el cielo boreal.
+
+[Estribillo]
+¡Luces de neón en Belén, sube el volumen también!
+Que esta Navidad vibra a ciento veinte BPM.
+Campanas de plata, destellos de oro,
+cuando canta el stream ya encontramos el tesoro.
+
+[Verso 2]
+Entre guirnaldas de píxel y chocolate caliente,
+bailan los renos siguiendo la corriente.
+No hace falta frío si arde la emoción,
+¡que empieza la gala con esta canción!`,
   },
   {
-    id: 'song-02',
-    slotNumber: 2,
-    title: 'Polvorón Synthwave',
-    artist: '@PolvoronDJ · SUNO AI',
-    discordAuthor: '@PolvoronDJ',
-    year: 2025,
-    genre: 'Synthwave Retro · SUNO AI',
-    clue: 'Te reto a cantar el estribillo en neón ochentero sin atragantarte con un dulce navideño de almendra.',
-    vibe: 'Fiesta Retro',
-    funFact:
-      'Contó en Discord que probó seis generaciones en SUNO AI hasta lograr ese solo de saxofón eléctrico acompañado de trineos y bajos analógicos.',
-    ornamentType: 'snowflake',
-    accentColor: 'crimson',
-    revealStage: 0,
-    sunoUrl: '',
-    ariScore: null,
-    chatAvg: null,
-    chatVotes: 0,
-    youtubeQuery: 'Polvoron Synthwave SUNO AI',
+    numero: 2,
+    titulo: 'Turrón de Alto Voltaje',
+    autor: '@TurronRockero',
+    genero: 'Rock de Villancico · SUNO AI',
+    estiloNavideno: 'Villancico Eléctrico',
+    pista: 'Guitarras distorsionadas capaces de partir el turrón duro de Alicante de un solo riff.',
+    letra: `[Verso 1]
+Llegó diciembre y enchufé el amplificador,
+las panderetas tiemblan con este temblor.
+El abeto entero se puso a saltar,
+cuando el solo de guitarra empezó a sonar.
+
+[Estribillo]
+¡Turrón de alto voltaje, pura electricidad!
+Rompemos el hielo de esta Navidad.
+Manos arriba, que retumbe el salón,
+¡este villancico lleva distorsión!
+
+[Verso 2]
+Polvorones volando al compás del redoble,
+espíritu festivo multiplicado al doble.
+Si Papá Noel baja por la chimenea,
+¡que traiga una púa para la pelea!`,
   },
   {
-    id: 'song-03',
-    slotNumber: 3,
-    title: 'Renos en el Directo',
-    artist: '@ElfoStreamer · SUNO AI',
-    discordAuthor: '@ElfoStreamer',
-    year: 2026,
-    genre: 'Rock Navideño · SUNO AI',
-    clue: 'Guitarras eléctricas a tope mientras Rodolfo intenta moderar el chat y el trineo se cuela en escena.',
-    vibe: 'Rock Festivo',
-    funFact:
-      'Creada a las dos de la madrugada tras un directo navideño: @ElfoStreamer pidió en SUNO AI riffs de rock de estadio con cascabeles en el estribillo.',
-    ornamentType: 'bell',
-    accentColor: 'gold',
-    revealStage: 0,
-    sunoUrl: '',
-    ariScore: null,
-    chatAvg: null,
-    chatVotes: 0,
-    youtubeQuery: 'Renos en el Directo SUNO AI',
+    numero: 3,
+    titulo: 'Nieve en Tu Ventana',
+    autor: '@NieveMelodica',
+    genero: 'Pop Navideño · SUNO AI',
+    estiloNavideno: 'Balada Luminosa',
+    pista: 'Empieza con un tintineo suave de cascabeles y termina en un coro gigante para encender linternas.',
+    letra: `[Verso 1]
+Miro los copos dibujar tu nombre en el cristal,
+mientras la ciudad se viste de fiesta invernal.
+Cada estrella guarda un deseo por cumplir,
+y esta melodía nos vuelve a reunir.
+
+[Estribillo]
+Hay nieve en tu ventana y música en el hogar,
+abrazos que viajan sin mirar el lugar.
+Si cantas conmigo la magia es real,
+¡el mejor regalo es estar juntos en Navidad!
+
+[Verso 2]
+Velas encendidas, bufandas de color,
+risas compartidas que espantan el temor.
+Que dure este instante hasta el amanecer,
+cuando el año nuevo vuelva a florecer.`,
   },
   {
-    id: 'song-04',
-    slotNumber: 4,
-    title: 'Turrón Metal Sinfónico',
-    artist: '@MazapanMetal · SUNO AI',
-    discordAuthor: '@MazapanMetal',
-    year: 2025,
-    genre: 'Metal Sinfónico · SUNO AI',
-    clue: 'Doble bombo, coros épicos de catedral y una batalla legendaria contra el bloque más duro de la bandeja.',
-    vibe: 'Épica Navideña',
-    funFact:
-      'Según explicó en Discord, su prompt en SUNO AI combinaba "operatic choir, double kick drums, orchestral strings" dedicado al turrón duro de Alicante.',
-    ornamentType: 'wreath',
-    accentColor: 'emerald',
-    revealStage: 0,
-    sunoUrl: '',
-    ariScore: null,
-    chatAvg: null,
-    chatVotes: 0,
-    youtubeQuery: 'Turron Metal Sinfonico SUNO AI',
+    numero: 4,
+    titulo: 'Chimenea Lo-Fi a Medianoche',
+    autor: '@CafeConCanela',
+    genero: 'Lo-Fi Chimenea · SUNO AI',
+    estiloNavideno: 'Chill Acogedor',
+    pista: 'Crujido de leña, tazas humeantes y acordes suaves para envolver regalos a las dos de la mañana.',
+    letra: `[Verso 1]
+Cruje la madera bajo un cielo azul,
+huele a mandarina y a pino del sur.
+Gira el vinilo con un suave compás,
+mientras la nieve cae sin mirar atrás.
+
+[Estribillo]
+Chimenea lo-fi a medianoche en paz,
+luces doradas que no se apagan jamás.
+Un sorbo de cacao, un acorde más,
+y toda la calma que pide Navidad.
+
+[Verso 2]
+Lazos de seda sobre la mesa de madera,
+cartas escritas con tinta sincera.
+Aquí no hay prisas ni reloj que mandar,
+solo este beat lento para soñar.`,
   },
   {
-    id: 'song-05',
-    slotNumber: 5,
-    title: 'Chimenea Lo-Fi de Medianoche',
-    artist: '@NieveLoFi · SUNO AI',
-    discordAuthor: '@NieveLoFi',
-    year: 2026,
-    genre: 'Lo-Fi Invernal · SUNO AI',
-    clue: 'Crujido de leña, lluvia helada en la ventana y una taza humeante de chocolate para bajar pulsaciones.',
-    vibe: 'Chill Invernal',
-    funFact:
-      'Pensada para envolver regalos sin estrés: @NieveLoFi añadió textura de vinilo, piano eléctrico cálido y campanillas suaves en su prompt de SUNO AI.',
-    ornamentType: 'gift',
-    accentColor: 'champagne',
-    revealStage: 0,
-    sunoUrl: '',
-    ariScore: null,
-    chatAvg: null,
-    chatVotes: 0,
-    youtubeQuery: 'Chimenea Lo-Fi de Medianoche SUNO AI',
+    numero: 5,
+    titulo: 'Swing de los Renos Rebeldes',
+    autor: '@RudolphJazz',
+    genero: 'Electro Swing · SUNO AI',
+    estiloNavideno: 'Fiesta de Salón',
+    pista: 'Trompetas juguetonas y nueve renos haciendo claqué sobre el tejado antes de repartir nada.',
+    letra: `[Verso 1]
+Rudolph se puso sombrero y pajarita de satén,
+dijo que esta noche baila el Polo Norte también.
+Sacaron trombones detrás del trineo,
+y armaron un swing de auténtico trofeo.
+
+[Estribillo]
+¡Swing de los renos rebeldes, paso a paso sin parar!
+Que hasta los muñecos de nieve se han puesto a zapatear.
+Chasquea los dedos, gira otra vez,
+¡que el ritmo navideño te agarra los pies!
+
+[Verso 2]
+Los elfos marcan palmas junto al taller,
+las campanas brillan al amanecer.
+Ni una sola chimenea se queda sin compás,
+cuando entra la banda de San Nicolás.`,
   },
   {
-    id: 'song-06',
-    slotNumber: 6,
-    title: 'Perreo bajo el Muérdago',
-    artist: '@RenoFlow · SUNO AI',
-    discordAuthor: '@RenoFlow',
-    year: 2025,
-    genre: 'Reggaetón Navideño · SUNO AI',
-    clue: 'Dembow con pandereta, gorros de Papá Noel y cero posibilidades de quedarse sentado tras la cena.',
-    vibe: 'Energía de Nochebuena',
-    funFact:
-      'En Discord apostó a que el chat pondría el 10 al primer beat: fusionó percusión latina, cascabeles y un puente navideño explosivo en SUNO AI.',
-    ornamentType: 'bauble',
-    accentColor: 'crimson',
-    revealStage: 0,
-    sunoUrl: '',
-    ariScore: null,
-    chatAvg: null,
-    chatVotes: 0,
-    youtubeQuery: 'Perreo bajo el Muerdago SUNO AI',
+    numero: 6,
+    titulo: 'Cumbia del Polvorón Perdido',
+    autor: '@ZambombaCrew',
+    genero: 'Cumbia Festiva · SUNO AI',
+    estiloNavideno: 'Pachanga Navideña',
+    pista: 'Imposible cantar el estribillo con la boca llena... aunque el acordeón no deja de insistir.',
+    letra: `[Verso 1]
+Busqué por la mesa después de cenar,
+mi último polvorón se echó a caminar.
+Dicen que lo vieron con la güira sonar,
+abriendo la pista para todo el personal.
+
+[Estribillo]
+¡Ay, cumbia del polvorón perdido, ven a bailar!
+Con sabor a almendra y azúcar sin igual.
+Mueve los hombros, brinda con sabor,
+¡que esta Nochebuena es puro calor!
+
+[Verso 2]
+Suena la zambomba con ritmo tropical,
+la abuela ya lidera el trenecito oficial.
+Si dices "Pamplona" te ganas un diez,
+¡y volvemos al baile todos otra vez!`,
   },
   {
-    id: 'song-07',
-    slotNumber: 7,
-    title: 'Jazz de Chocolate Caliente',
-    artist: '@CascabelJazz · SUNO AI',
-    discordAuthor: '@CascabelJazz',
-    year: 2026,
-    genre: 'Jazz Crooner · SUNO AI',
-    clue: 'Contrabajo elegante, escobillas de batería y aroma a escaparate nevado en una tarde de diciembre.',
-    vibe: 'Clásico de Oro',
-    funFact:
-      'Inspirada en las big bands clásicas de invierno: @CascabelJazz redactó una letra propia sobre churros con chocolate y la vistió de swing en SUNO AI.',
-    ornamentType: 'star',
-    accentColor: 'gold',
-    revealStage: 0,
-    sunoUrl: '',
-    ariScore: null,
-    chatAvg: null,
-    chatVotes: 0,
-    youtubeQuery: 'Jazz de Chocolate Caliente SUNO AI',
+    numero: 7,
+    titulo: 'Vals del Cascanueces Galáctico',
+    autor: '@EstrellaOrquestal',
+    genero: 'Orquestal Cinematográfico · SUNO AI',
+    estiloNavideno: 'Fantasía Épica',
+    pista: 'Cuerdas majestuosas, celesta brillante y un ejército de juguetes desfilando entre constelaciones.',
+    letra: `[Verso 1]
+Despiertan las estrellas al toque de cristal,
+se abre el telón de un reino celestial.
+El cascanueces alza su espada de luz,
+guiando un baile eterno bajo el cielo azul.
+
+[Estribillo]
+Gira el vals del cascanueces galáctico hoy,
+entre cometas dorados y ecos de tambor.
+Brillan las coronas de hielo y esplendor,
+¡la magia navideña conquista el corazón!
+
+[Verso 2]
+Campanillas de plata marcan el compás,
+planetas de mazapán giran sin parar.
+Cuando cae el telón de terciopelo real,
+queda en el aire un brillo inmortal.`,
   },
   {
-    id: 'song-08',
-    slotNumber: 8,
-    title: 'Bola de Nieve Power Pop',
-    artist: '@EstrellaPop · SUNO AI',
-    discordAuthor: '@EstrellaPop',
-    year: 2025,
-    genre: 'Power Pop Navideño · SUNO AI',
-    clue: 'Estribillo gigante, palmas aceleradas y una guerra amistosa de bolas de nieve al salir del portal.',
-    vibe: 'Pop Navideño',
-    funFact:
-      'Compartida en Discord con portada hecha por la comunidad: @EstrellaPop buscó en SUNO AI un muro de guitarras brillantes y coros de festival navideño.',
-    ornamentType: 'bauble',
-    accentColor: 'emerald',
-    revealStage: 0,
-    sunoUrl: '',
-    ariScore: null,
-    chatAvg: null,
-    chatVotes: 0,
-    youtubeQuery: 'Bola de Nieve Power Pop SUNO AI',
+    numero: 8,
+    titulo: 'Reno con Autotune',
+    autor: '@TrapDelPolo',
+    genero: 'Urban Pop Navideño · SUNO AI',
+    estiloNavideno: 'Flow Invernal',
+    pista: '808 potentes, cascabeles como hi-hats y un trineo aparcado en doble fila en Laponia.',
+    letra: `[Verso 1]
+Llego en trineo nuevo, matrícula polar,
+las luces LED del techo no paran de brillar.
+Saco la lista buena, puro temazo real,
+el Polo Norte entero ya suena mundial.
+
+[Estribillo]
+Soy el reno con autotune, brillando en la ciudad,
+repartiendo flow y magia en esta Navidad.
+Cascabeles en el beat, nadie baja el nivel,
+¡hasta el árbol del salón se puso a mover!
+
+[Verso 2]
+Bufanda de diseño, guantes de campeón,
+regalos envueltos con pura precisión.
+Cuando suena el bajo tiembla el cristal,
+¡el directo de diciembre se vuelve viral!`,
   },
   {
-    id: 'song-09',
-    slotNumber: 9,
-    title: 'Noche de Reyes en la Cabina',
-    artist: '@RosconIndie · SUNO AI',
-    discordAuthor: '@RosconIndie',
-    year: 2026,
-    genre: 'Indie Folk Navideño · SUNO AI',
-    clue: 'Guitarra acústica íntima, zapatos limpios junto al balcón y el miedo eterno a que te toque el haba.',
-    vibe: 'Balada Invernal',
-    funFact:
-      'Escribió la letra entera en el bloc de notas antes de cenar y en SUNO AI pidió voces susurradas, glockenspiel y armonías folk acústicas.',
-    ornamentType: 'gift',
-    accentColor: 'champagne',
-    revealStage: 0,
-    sunoUrl: '',
-    ariScore: null,
-    chatAvg: null,
-    chatVotes: 0,
-    youtubeQuery: 'Noche de Reyes en la Cabina SUNO AI',
+    numero: 9,
+    titulo: 'Mazapán y Metal Sinfónico',
+    autor: '@DobleBomboNoel',
+    genero: 'Power Metal Navideño · SUNO AI',
+    estiloNavideno: 'Épico de Batalla',
+    pista: 'Doble bombo a toda velocidad y un coro operístico defendiendo la bandeja de dulces hasta el final.',
+    letra: `[Verso 1]
+¡Alzad las bandejas bajo la tormenta gris,
+el invierno llama con rugido de desliz!
+Espadas de canela y escudos de cristal,
+esta noche se decide el reino invernal.
+
+[Estribillo]
+¡Mazapán y metal sinfónico en el huracán!
+Cantan las montañas con fuerza de titán.
+Fuego en la chimenea, gloria en el altar,
+¡ningún Grinch del mundo nos podrá frenar!
+
+[Verso 2]
+Cabalgan los renos sobre nubes de trueno,
+el coro del chat resuena sereno.
+Con un agudo eterno llega el amanecer,
+¡la épica navideña vuelve a vencer!`,
   },
   {
-    id: 'song-10',
-    slotNumber: 10,
-    title: 'Campanas Cyberpunk 2099',
-    artist: '@GlitchNoel · SUNO AI',
-    discordAuthor: '@GlitchNoel',
-    year: 2025,
-    genre: 'Electro Cyberpunk · SUNO AI',
-    clue: 'Trineos holográficos sobrevolando rascacielos con luces LED y un Papá Noel con gafas de neón.',
-    vibe: 'Fiesta Retro',
-    funFact:
-      'En el hilo de Discord explicó que usó drops electrónicos futuristas mezclados con campanas tubulares en SUNO AI para crear una Navidad de ciencia ficción.',
-    ornamentType: 'snowflake',
-    accentColor: 'crimson',
-    revealStage: 0,
-    sunoUrl: '',
-    ariScore: null,
-    chatAvg: null,
-    chatVotes: 0,
-    youtubeQuery: 'Campanas Cyberpunk 2099 SUNO AI',
+    numero: 10,
+    titulo: 'Villancico en 8-Bits',
+    autor: '@PixelPinguino',
+    genero: 'Chiptune Arcade · SUNO AI',
+    estiloNavideno: 'Retro Gamer',
+    pista: 'Suena como desbloquear un nivel secreto de nieve en una consola clásica de los noventa.',
+    letra: `[Verso 1]
+Inserta una moneda de chocolate ya,
+el nivel de invierno acaba de empezar.
+Salta los muñecos, recoge el bastón,
+sube cien puntos en cada canción.
+
+[Estribillo]
+¡Villancico en ocho bits, pulsa Start sin dudar!
+Vidas infinitas para celebrar.
+Beeps y campanas en perfecta unión,
+¡jefe final vencido con ilusión!
+
+[Verso 2]
+Cofres con lazos brillantes al pasar,
+trineos pixelados listos para volar.
+Guarda la partida en el corazón,
+¡que esta Navidad es puntuación récord hoy!`,
   },
   {
-    id: 'song-11',
-    slotNumber: 11,
-    title: 'Salsa del Pavo de la Abuela',
-    artist: '@PanderetaVIP · SUNO AI',
-    discordAuthor: '@PanderetaVIP',
-    year: 2026,
-    genre: 'Salsa Navideña · SUNO AI',
-    clue: 'Trompetas brillantes, sobremesa interminable y la promesa sagrada de repetir plato aunque no quepa nada más.',
-    vibe: 'Energía de Nochebuena',
-    funFact:
-      'Un homenaje familiar enviado por Discord: @PanderetaVIP configuró en SUNO AI sección de metales, piano montuno y un coro festivo de Nochebuena.',
-    ornamentType: 'bell',
-    accentColor: 'gold',
-    revealStage: 0,
-    sunoUrl: '',
-    ariScore: null,
-    chatAvg: null,
-    chatVotes: 0,
-    youtubeQuery: 'Salsa del Pavo de la Abuela SUNO AI',
+    numero: 11,
+    titulo: 'Bossa Nova Bajo el Muérdago',
+    autor: '@BrisaDePino',
+    genero: 'Bossa Nova Invernal · SUNO AI',
+    estiloNavideno: 'Elegante y Cálido',
+    pista: 'Guitarra española sedosa, escobillas suaves y el ambiente de una cena a la luz de las velas.',
+    letra: `[Verso 1]
+Suena una guitarra suave en el rincón,
+el árbol parpadea al ritmo del corazón.
+Una copa brinda por lo que vendrá,
+mientras cae despacio la tranquilidad.
+
+[Estribillo]
+Bossa nova bajo el muérdago de diciembre,
+notas de terciopelo que el alma enciende.
+Sin ruido ni prisa, solo tu sonrisa,
+como una postal que el invierno improvisa.
+
+[Verso 2]
+El perfume a pino abraza el salón,
+cada acorde pinta una nueva ilusión.
+Qué bonita pausa antes de brindar,
+con esta cadencia hecha para amar.`,
   },
   {
-    id: 'song-12',
-    slotNumber: 12,
-    title: 'Pino de Navidad Punk',
-    artist: '@DuendePunk · SUNO AI',
-    discordAuthor: '@DuendePunk',
-    year: 2025,
-    genre: 'Pop-Punk Festivo · SUNO AI',
-    clue: 'Dos minutos a toda velocidad sobre desenredar diez metros de luces que el año pasado estaban perfectamente guardadas.',
-    vibe: 'Rock Festivo',
-    funFact:
-      'Nació tras pelearse literalmente con las luces del árbol: @DuendePunk volcó su frustración en un tema pop-punk rapidísimo en SUNO AI.',
-    ornamentType: 'wreath',
-    accentColor: 'emerald',
-    revealStage: 0,
-    sunoUrl: '',
-    ariScore: null,
-    chatAvg: null,
-    chatVotes: 0,
-    youtubeQuery: 'Pino de Navidad Punk SUNO AI',
+    numero: 12,
+    titulo: 'El Elfo Que Perdió el Wi-Fi',
+    autor: '@DuendeLag',
+    genero: 'Pop Punk Navideño · SUNO AI',
+    estiloNavideno: 'Comedia Energética',
+    pista: 'Pánico total en el taller de Santa porque se cayó el router justo antes de subir las listas.',
+    letra: `[Verso 1]
+¡Emergencia roja en el taller central,
+se quedó sin rayas el router polar!
+Mil cartas cargando al noventa y nueve,
+y el reno técnico ya no se mueve.
+
+[Estribillo]
+¡Soy el elfo que perdió el Wi-Fi en Nochebuena!
+Corro por la nieve buscando una antena.
+Reinicia el trineo, vuelve a conectar,
+¡que sin buen ping no podemos despegar!
+
+[Verso 2]
+Al final era un cable suelto tras el abeto,
+volvió la fibra óptica y se salvó el decreto.
+Todos saltando con confeti en el taller,
+¡las entregas llegan antes del amanecer!`,
   },
   {
-    id: 'song-13',
-    slotNumber: 13,
-    title: 'Vals de los Copos Perdidos',
-    artist: '@BrisaOrquesta · SUNO AI',
-    discordAuthor: '@BrisaOrquesta',
-    year: 2026,
-    genre: 'Orquestal Cinematográfico · SUNO AI',
-    clue: 'Suena a película animada de invierno con violines mágicos, arpa brillante y nieve cayendo a cámara lenta.',
-    vibe: 'Balada Invernal',
-    funFact:
-      'Pensada como banda sonora de gala: @BrisaOrquesta combinó celesta, cuerdas cinematográficas y coros infantiles mágicos en SUNO AI.',
-    ornamentType: 'snowflake',
-    accentColor: 'champagne',
-    revealStage: 0,
-    sunoUrl: '',
-    ariScore: null,
-    chatAvg: null,
-    chatVotes: 0,
-    youtubeQuery: 'Vals de los Copos Perdidos SUNO AI',
+    numero: 13,
+    titulo: 'Campanas de Cristal',
+    autor: '@CoroBoreal',
+    genero: 'Dream Pop · SUNO AI',
+    estiloNavideno: 'Mágico y Etéreo',
+    pista: 'Voces con reverb celestial y arpegios helados que parecen flotar en una bola de nieve.',
+    letra: `[Verso 1]
+Dentro de una esfera gira la ciudad,
+copos suspendidos en la eternidad.
+Un eco de plata cruza el ventanal,
+anunciando el sueño de la Navidad.
+
+[Estribillo]
+Suenan las campanas de cristal en el aire,
+dibujando auroras que brillan aparte.
+Cierra los ojos y déjate llevar,
+donde el invierno aprende a cantar.
+
+[Verso 2]
+Luces diminutas flotan al pasar,
+como mil promesas listas para brillar.
+Aunque pase enero seguirá el fulgor,
+de estas campanitas llenas de calor.`,
   },
   {
-    id: 'song-14',
-    slotNumber: 14,
-    title: 'Cumbia de los Regalos Tarde',
-    artist: '@PapelRegalo · SUNO AI',
-    discordAuthor: '@PapelRegalo',
-    year: 2025,
-    genre: 'Cumbia Navideña · SUNO AI',
-    clue: 'El himno oficial de quien corre por el centro comercial el 24 por la tarde buscando celo y papel brillante.',
-    vibe: 'Energía de Nochebuena',
-    funFact:
-      'Causó risas instantáneas en el servidor de Discord: @PapelRegalo pidió acordeón, güiro festivo y una historia 100% real de compras a última hora en SUNO AI.',
-    ornamentType: 'gift',
-    accentColor: 'crimson',
-    revealStage: 0,
-    sunoUrl: '',
-    ariScore: null,
-    chatAvg: null,
-    chatVotes: 0,
-    youtubeQuery: 'Cumbia de los Regalos Tarde SUNO AI',
+    numero: 14,
+    titulo: 'Rumba de los Reyes Magos',
+    autor: '@PanderetaVIP',
+    genero: 'Rumba Flamenca Navideña · SUNO AI',
+    estiloNavideno: 'Palmas y Alegría',
+    pista: 'Palmas a compás, caja flamenca y tres camellos cogiendo ritmo camino de la cabalgata.',
+    letra: `[Verso 1]
+Desde Oriente vienen con mucho compás,
+Melchor marca palmas y Gaspar va detrás.
+Baltasar sonríe tocando el cajón,
+y toda la plaza entra en celebración.
+
+[Estribillo]
+¡Dale a la rumba de los Reyes Magos ya!
+Caramelos vuelan por toda la ciudad.
+Que suene la guitarra hasta el rosconcito,
+¡que esta noche buena se baila bonito!
+
+[Verso 2]
+Zapatos limpitos junto al balcón,
+agüita fresca y mucho corazón.
+Si te toca el haba no te pongas mal,
+¡que la corona brilla en este festival!`,
   },
   {
-    id: 'song-15',
-    slotNumber: 15,
-    title: 'R&B junto al Árbol Encendido',
-    artist: '@LucesSoul · SUNO AI',
-    discordAuthor: '@LucesSoul',
-    year: 2026,
-    genre: 'R&B / Neo-Soul Navideño · SUNO AI',
-    clue: 'Armonías vocales de terciopelo, manta compartida en el sofá y destellos dorados reflejados en las bolas del árbol.',
-    vibe: 'Chill Invernal',
-    funFact:
-      'Enviada para equilibrar la gala con elegancia: @LucesSoul afinó tres versiones en SUNO AI hasta clavar el falsete soul y los acordes de piano Rhodes.',
-    ornamentType: 'star',
-    accentColor: 'champagne',
-    revealStage: 0,
-    sunoUrl: '',
-    ariScore: null,
-    chatAvg: null,
-    chatVotes: 0,
-    youtubeQuery: 'R&B junto al Arbol Encendido SUNO AI',
+    numero: 15,
+    titulo: 'Disco Bola en el Árbol',
+    autor: '@FunkySanta',
+    genero: 'Nu-Disco Navideño · SUNO AI',
+    estiloNavideno: 'Pista de Baile',
+    pista: 'Bajo funky irresistible y una bola de espejos colgada justo donde debería ir la estrella.',
+    letra: `[Verso 1]
+Cambié la estrella del pino por cristal,
+y el salón se volvió club internacional.
+Guirnaldas de colores marcan el compás,
+el bajo te llama y no miras atrás.
+
+[Estribillo]
+¡Disco bola en el árbol, brilla sin parar!
+Todos en la pista celebrando Navidad.
+Groove de terciopelo, palmas al cielo,
+¡derritiendo a ritmo todo este hielo!
+
+[Verso 2]
+Suéteres brillantes bajo el reflector,
+pasos imposibles llenos de humor.
+Cuando cae el drop explota el salón,
+¡esta Nochebuena es pura diversión!`,
   },
   {
-    id: 'song-16',
-    slotNumber: 16,
-    title: 'Campanadas en 8-Bit',
-    artist: '@PixelUvas · SUNO AI',
-    discordAuthor: '@PixelUvas',
-    year: 2026,
-    genre: 'Chiptune / 8-Bit Festivo · SUNO AI',
-    clue: 'Doce vidas extra antes de medianoche al ritmo de consola retro, uvas pixeladas y pantalla de victoria navideña.',
-    vibe: 'Fiesta Retro',
-    funFact:
-      'Creada como guiño gamer para la comunidad: @PixelUvas mezcló arpegios chiptune de consola clásica con cuenta atrás de campanadas en SUNO AI.',
-    ornamentType: 'bell',
-    accentColor: 'emerald',
-    revealStage: 0,
-    sunoUrl: '',
-    ariScore: null,
-    chatAvg: null,
-    chatVotes: 0,
-    youtubeQuery: 'Campanadas en 8-Bit SUNO AI',
+    numero: 16,
+    titulo: 'Último Brindis del Año',
+    autor: '@ArixuBand',
+    genero: 'Indie Anthem · SUNO AI',
+    estiloNavideno: 'Gran Cierre Emotivo',
+    pista: 'Un himno coral con guitarras brillantes pensado para cerrar la gala con las doce campanadas.',
+    letra: `[Verso 1]
+Quedan pocos días para despedir,
+todas las historias que nos hacen reír.
+Dieciséis canciones, una sola voz,
+y este chat gigante latiendo veloz.
+
+[Estribillo]
+Alzamos las copas, último brindis del año,
+por cada recuerdo que nunca hace daño.
+Que la música encienda lo que está por llegar,
+¡feliz Navidad y que no pare de sonar!
+
+[Verso 2]
+Cuando suenen doce golpes de ilusión,
+quedará guardado este gran temazo hoy.
+Gracias por la magia, gracias por estar,
+¡el próximo año volveremos a cantar!`,
   },
 ];
 
-/**
- * Devuelve una copia fresca de las 16 propuestas iniciales con revealStage en 0
- * y notas reiniciadas, segura para inicializar o reiniciar el estado del torneo.
- */
-export function createInitialSongs(): Song[] {
-  return INITIAL_SONGS.map((song) => ({
-    ...song,
-    revealStage: 0,
-    ariScore: null,
-    chatAvg: null,
-    chatVotes: 0,
-  }));
+function padTwo(value: number): string {
+  return String(value).padStart(2, '0');
 }
+
+export const INITIAL_SONGS: GalaSong[] = RAW_SONGS.map((seed) => {
+  const numStr = padTwo(seed.numero);
+  return {
+    id: `song-${numStr}`,
+    numero: seed.numero,
+    titulo: seed.titulo,
+    autor: seed.autor,
+    caratula: `./assets/imagen/cover-${numStr}.svg`,
+    audio: `./assets/musica/cancion-${numStr}.mp3`,
+    letra: seed.letra,
+    pista: seed.pista,
+    genero: seed.genero,
+    estiloNavideno: seed.estiloNavideno,
+    ...(seed.sunoUrl ? { sunoUrl: seed.sunoUrl } : {}),
+    accent: ACCENT_CYCLE[(seed.numero - 1) % ACCENT_CYCLE.length],
+    ornament: ORNAMENT_CYCLE[(seed.numero - 1) % ORNAMENT_CYCLE.length],
+    revealStage: 0,
+    notaAri: null,
+    notaChat: null,
+    votosChat: 0,
+    paseDeOro: false,
+  };
+});
+
+/**
+ * Devuelve una copia limpia de las 16 canciones navideñas iniciales
+ * (todas en revealStage: 0 y sin puntuaciones) para inicializar o reiniciar la gala.
+ */
+export function createInitialSongs(): GalaSong[] {
+  return INITIAL_SONGS.map((song) => ({ ...song }));
+}
+
+/**
+ * Salón de la Fama de muestra (edición previa / escaparate inicial)
+ * visible hasta que la gala en vivo genere un podio real o un Top 3 puntuado.
+ */
+export const DEFAULT_HALL_OF_FAME: PodiumEntry[] = [
+  {
+    rank: 1,
+    songId: 'hall-of-fame-1',
+    titulo: 'Luces de Neón en Belén',
+    autor: '@ElfoSynth',
+    caratula: './assets/imagen/cover-01.svg',
+    audio: './assets/musica/cancion-01.mp3',
+    notaFinal: 9.48,
+    badge: 'Oro · Salón de la Fama',
+  },
+  {
+    rank: 2,
+    songId: 'hall-of-fame-2',
+    titulo: 'Turrón de Alto Voltaje',
+    autor: '@TurronRockero',
+    caratula: './assets/imagen/cover-02.svg',
+    audio: './assets/musica/cancion-02.mp3',
+    notaFinal: 9.12,
+    badge: 'Plata · Salón de la Fama',
+  },
+  {
+    rank: 3,
+    songId: 'hall-of-fame-3',
+    titulo: 'Nieve en Tu Ventana',
+    autor: '@NieveMelodica',
+    caratula: './assets/imagen/cover-03.svg',
+    audio: './assets/musica/cancion-03.mp3',
+    notaFinal: 8.86,
+    badge: 'Bronce · Salón de la Fama',
+  },
+];

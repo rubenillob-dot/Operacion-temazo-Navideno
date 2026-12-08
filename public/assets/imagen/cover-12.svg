@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="g12" cx="50%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#5B216E"/>
+      <stop offset="55%" stop-color="#290E36"/>
+      <stop offset="100%" stop-color="#110517"/>
+    </radialGradient>
+    <linearGradient id="gold12" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8D2"/>
+      <stop offset="50%" stop-color="#F6C453"/>
+      <stop offset="100%" stop-color="#A86910"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#g12)"/>
+  <rect x="16" y="16" width="368" height="368" rx="16" stroke="url(#gold12)" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="200" cy="196" r="118" fill="#F6C453" fill-opacity="0.08"/>
+  <!-- Twin Clinking Champagne Flutes -->
+  <g transform="rotate(-14 166 230)">
+    <path d="M144 128 H188 L182 214 C180 232, 152 232, 150 214 Z" fill="#FDE68A" fill-opacity="0.28" stroke="url(#gold12)" stroke-width="3"/>
+    <path d="M149 162 H183 L180 210 C178 224, 154 224, 152 210 Z" fill="url(#gold12)" fill-opacity="0.8"/>
+    <line x1="166" y1="228" x2="166" y2="306" stroke="url(#gold12)" stroke-width="4.5"/>
+    <ellipse cx="166" cy="308" rx="26" ry="7" fill="url(#gold12)"/>
+  </g>
+  <g transform="rotate(14 234 230)">
+    <path d="M212 128 H256 L250 214 C248 232, 220 232, 218 214 Z" fill="#FDE68A" fill-opacity="0.28" stroke="url(#gold12)" stroke-width="3"/>
+    <path d="M217 162 H251 L248 210 C246 224, 222 224, 220 210 Z" fill="url(#gold12)" fill-opacity="0.8"/>
+    <line x1="234" y1="228" x2="234" y2="306" stroke="url(#gold12)" stroke-width="4.5"/>
+    <ellipse cx="234" cy="308" rx="26" ry="7" fill="url(#gold12)"/>
+  </g>
+  <!-- Golden Celebration Starburst -->
+  <path d="M200 72 L205 94 L226 100 L205 106 L200 128 L195 106 L174 100 L195 94 Z" fill="#FFF4B8"/>
+  <circle cx="174" cy="78" r="4" fill="#FDE68A"/>
+  <circle cx="228" cy="82" r="3.5" fill="#FDE68A"/>
+  <circle cx="200" cy="144" r="3" fill="#FFF"/>
+  <rect x="28" y="28" width="68" height="34" rx="17" fill="#180721" fill-opacity="0.85" stroke="url(#gold12)" stroke-width="1.8"/>
+  <text x="62" y="51" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#FFE699">#12</text>
+</svg>

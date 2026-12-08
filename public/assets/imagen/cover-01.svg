@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="g01" cx="35%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#9E1B32"/>
+      <stop offset="55%" stop-color="#4A0917"/>
+      <stop offset="100%" stop-color="#190409"/>
+    </radialGradient>
+    <linearGradient id="gold01" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5C0"/>
+      <stop offset="50%" stop-color="#F6C453"/>
+      <stop offset="100%" stop-color="#A86A10"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#g01)"/>
+  <rect x="16" y="16" width="368" height="368" rx="16" stroke="url(#gold01)" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- Vinyl record -->
+  <circle cx="200" cy="208" r="118" fill="#12090C" stroke="url(#gold01)" stroke-width="3"/>
+  <circle cx="200" cy="208" r="96" stroke="#F6C453" stroke-opacity="0.22" stroke-width="1.5"/>
+  <circle cx="200" cy="208" r="76" stroke="#F6C453" stroke-opacity="0.18" stroke-width="1.5"/>
+  <circle cx="200" cy="208" r="56" stroke="#F6C453" stroke-opacity="0.24" stroke-width="1.5"/>
+  <circle cx="200" cy="208" r="42" fill="url(#gold01)"/>
+  <circle cx="200" cy="208" r="11" fill="#2A0710"/>
+  <!-- Festive star & holly accent -->
+  <path d="M200 176 L206 192 L223 194 L210 205 L214 221 L200 212 L186 221 L190 205 L177 194 L194 192 Z" fill="#8C1427" fill-opacity="0.55"/>
+  <path d="M266 116 C284 96, 314 102, 318 124 C298 130, 282 128, 266 116 Z" fill="#1E7B52"/>
+  <path d="M268 120 C286 126, 298 140, 292 160 C272 152, 265 138, 268 120 Z" fill="#145A3B"/>
+  <circle cx="266" cy="120" r="8" fill="#E63946"/>
+  <circle cx="277" cy="126" r="6" fill="#FF5967"/>
+  <!-- Sparkles -->
+  <circle cx="80" cy="96" r="3" fill="#FFF2B2" fill-opacity="0.8"/>
+  <circle cx="332" cy="290" r="3.5" fill="#F6C453" fill-opacity="0.7"/>
+  <path d="M76 308 L79 298 L82 308 L92 311 L82 314 L79 324 L76 314 L66 311 Z" fill="#FFF3B0"/>
+  <!-- Slot Badge -->
+  <rect x="28" y="28" width="68" height="34" rx="17" fill="#18050A" fill-opacity="0.85" stroke="url(#gold01)" stroke-width="1.8"/>
+  <text x="62" y="51" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#FFE699">#01</text>
+</svg>

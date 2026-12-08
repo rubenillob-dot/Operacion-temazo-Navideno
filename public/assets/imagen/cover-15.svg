@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="g15" cx="50%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#8B1628"/>
+      <stop offset="55%" stop-color="#3F0A14"/>
+      <stop offset="100%" stop-color="#170408"/>
+    </radialGradient>
+    <linearGradient id="gold15" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7CC"/>
+      <stop offset="50%" stop-color="#F6C453"/>
+      <stop offset="100%" stop-color="#9A5B0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#g15)"/>
+  <rect x="16" y="16" width="368" height="368" rx="16" stroke="url(#gold15)" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- Festive Audio Equalizer Bars behind -->
+  <rect x="86" y="218" width="18" height="86" rx="9" fill="#F6C453" fill-opacity="0.35"/>
+  <rect x="116" y="176" width="18" height="128" rx="9" fill="#F6C453" fill-opacity="0.45"/>
+  <rect x="146" y="138" width="18" height="166" rx="9" fill="#F6C453" fill-opacity="0.55"/>
+  <rect x="236" y="138" width="18" height="166" rx="9" fill="#F6C453" fill-opacity="0.55"/>
+  <rect x="266" y="176" width="18" height="128" rx="9" fill="#F6C453" fill-opacity="0.45"/>
+  <rect x="296" y="218" width="18" height="86" rx="9" fill="#F6C453" fill-opacity="0.35"/>
+  <!-- Crossed Candy Canes -->
+  <g stroke-width="22" stroke-linecap="round">
+    <path d="M148 312 L226 146 C236 122, 266 124, 266 150" stroke="#FFFDF9"/>
+    <path d="M148 312 L226 146 C236 122, 266 124, 266 150" stroke="#E63946" stroke-dasharray="16 20"/>
+    <path d="M252 312 L174 146 C164 122, 134 124, 134 150" stroke="#FFFDF9"/>
+    <path d="M252 312 L174 146 C164 122, 134 124, 134 150" stroke="#E63946" stroke-dasharray="16 20"/>
+  </g>
+  <!-- Center Gold Medallion -->
+  <circle cx="200" cy="212" r="24" fill="url(#gold15)" stroke="#6B3C06" stroke-width="3"/>
+  <path d="M200 198 L204 208 L214 210 L206 217 L208 227 L200 222 L192 227 L194 217 L186 210 L196 208 Z" fill="#5E0B16"/>
+  <rect x="28" y="28" width="68" height="34" rx="17" fill="#1D050A" fill-opacity="0.85" stroke="url(#gold15)" stroke-width="1.8"/>
+  <text x="62" y="51" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#FFE699">#15</text>
+</svg>

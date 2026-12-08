@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="cbBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE2C4"/>
+      <stop offset="45%" stop-color="#D98A4E"/>
+      <stop offset="100%" stop-color="#7C3F19"/>
+    </linearGradient>
+    <linearGradient id="cbBand" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6B3412"/>
+      <stop offset="50%" stop-color="#F3B888"/>
+      <stop offset="100%" stop-color="#6B3412"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 92 L26 42 L50 64 L64 28 L78 64 L102 42 L110 92 Z" fill="url(#cbBody)" stroke="#4A220A" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="18" y="88" width="92" height="16" rx="6" fill="url(#cbBand)" stroke="#4A220A" stroke-width="3"/>
+  <circle cx="64" cy="26" r="7" fill="#FDE2C4" stroke="#7C3F19" stroke-width="2.5"/>
+  <circle cx="25" cy="40" r="6" fill="#FDE2C4" stroke="#7C3F19" stroke-width="2.5"/>
+  <circle cx="103" cy="40" r="6" fill="#FDE2C4" stroke="#7C3F19" stroke-width="2.5"/>
+  <!-- Amber & berry jewels -->
+  <path d="M64 62 L71 72 L64 82 L57 72 Z" fill="#F59E0B" stroke="#FDE2C4" stroke-width="1.5"/>
+  <circle cx="40" cy="76" r="4.5" fill="#DC2626" stroke="#FDE2C4" stroke-width="1.5"/>
+  <circle cx="88" cy="76" r="4.5" fill="#DC2626" stroke="#FDE2C4" stroke-width="1.5"/>
+</svg>

@@ -1,7 +1,6 @@
-import type { ScoringMode } from '../types/tournament';
-import type { TwitchConnectionStatus } from '../types/twitch';
+import type { TwitchConnectionStatus, VotingMode } from '../types/gala';
 
-/** Mensaje PRIVMSG parseado desde Twitch IRCv3. */
+/** Mensaje PRIVMSG estructurado y parseado desde Twitch IRCv3. */
 export interface ParsedIrcPrivmsg {
   username: string;
   displayName: string;
@@ -16,6 +15,8 @@ export interface TwitchIrcClientOptions {
   channel?: string;
   url?: string;
   maxReconnectAttempts?: number;
+  baseReconnectDelayMs?: number;
+  maxReconnectDelayMs?: number;
   onStatusChange?: (status: TwitchConnectionStatus, errorMessage?: string) => void;
   onMessage?: (msg: ParsedIrcPrivmsg) => void;
 }
@@ -24,7 +25,7 @@ export const DEFAULT_TWITCH_CHANNEL = 'imarixu';
 export const TWITCH_IRC_WS_URL = 'wss://irc-ws.chat.twitch.tv:443';
 
 /**
- * Normaliza un nombre de canal de Twitch eliminando `#`, espacios y mayúsculas.
+ * Normaliza un nombre de canal de Twitch eliminando `#`, espacios y caracteres inválidos.
  * Si queda vacío, usa el canal por defecto (`imarixu`).
  */
 export function normalizeTwitchChannel(channel: string): string {
@@ -77,11 +78,12 @@ function parseIrcTags(rawTagBlock: string): Record<string, string> {
 }
 
 /**
- * Parsea una línea cruda de Twitch IRCv3 y extrae un `PRIVMSG` estructurado.
+ * Parsea una línea cruda de Twitch IRCv3 y extrae un `PRIVMSG` estructurado
+ * con `display-name`, `color`, `username`, `channel` y `message`.
  * Devuelve `null` para líneas no-PRIVMSG (`PING`, `NOTICE`, `JOIN`, `ROOMSTATE`, etc.)
  * o líneas malformadas.
  */
-export function parseIrcLine(rawLine: string): ParsedIrcPrivmsg | null {
+export function parseIrcPrivmsg(rawLine: string): ParsedIrcPrivmsg | null {
   if (!rawLine) return null;
 
   const line = rawLine.replace(/\r?\n$/, '').replace(/\r$/, '');
@@ -98,12 +100,11 @@ export function parseIrcLine(rawLine: string): ParsedIrcPrivmsg | null {
     cursor = spaceIdx + 1;
   }
 
-  // Saltar espacios extra
   while (cursor < line.length && line[cursor] === ' ') {
-    cursor++;
+    cursor += 1;
   }
 
-  // 2. Prefijo obligatorio del emisor (:user!user@user.tmi.twitch.tv)
+  // 2. Prefijo del emisor (:user!user@user.tmi.twitch.tv)
   if (line[cursor] !== ':') return null;
   const prefixEnd = line.indexOf(' ', cursor);
   if (prefixEnd === -1) return null;
@@ -112,10 +113,10 @@ export function parseIrcLine(rawLine: string): ParsedIrcPrivmsg | null {
   cursor = prefixEnd + 1;
 
   while (cursor < line.length && line[cursor] === ' ') {
-    cursor++;
+    cursor += 1;
   }
 
-  // 3. Comando IRC (solo nos interesa PRIVMSG)
+  // 3. Comando IRC (solo procesamos PRIVMSG)
   const commandEnd = line.indexOf(' ', cursor);
   if (commandEnd === -1) return null;
 
@@ -124,7 +125,7 @@ export function parseIrcLine(rawLine: string): ParsedIrcPrivmsg | null {
 
   cursor = commandEnd + 1;
   while (cursor < line.length && line[cursor] === ' ') {
-    cursor++;
+    cursor += 1;
   }
 
   // 4. Canal (#imarixu)
@@ -137,10 +138,10 @@ export function parseIrcLine(rawLine: string): ParsedIrcPrivmsg | null {
 
   cursor = channelEnd + 1;
   while (cursor < line.length && line[cursor] === ' ') {
-    cursor++;
+    cursor += 1;
   }
 
-  // 5. Contenido del mensaje (comienza por `:` y puede contener `:` internamente)
+  // 5. Mensaje (comienza por `:` y puede contener `:` en su interior)
   if (line[cursor] !== ':') return null;
   let message = line.slice(cursor + 1);
 
@@ -149,7 +150,6 @@ export function parseIrcLine(rawLine: string): ParsedIrcPrivmsg | null {
     message = message.slice(8, -1);
   }
 
-  // Extraer username desde `user!user@user.tmi.twitch.tv`
   const bangIdx = prefix.indexOf('!');
   const username = (bangIdx !== -1 ? prefix.slice(0, bangIdx) : prefix).toLowerCase();
   if (!username) return null;
@@ -169,35 +169,48 @@ export function parseIrcLine(rawLine: string): ParsedIrcPrivmsg | null {
   };
 }
 
-/** Elimina caracteres invisibles usados por clientes de Twitch (7TV/Chatterino) para evitar duplicados. */
+/** Caracteres invisibles que inyectan extensiones de Twitch (7TV/Chatterino) contra spam. */
 const INVISIBLE_CHAT_CHARS = /[\u200B-\u200D\uFEFF\u034F\u{E0000}-\u{E007F}]/gu;
+
+/** Detecta URLs o dominios para evitar falsos positivos con números en enlaces. */
+const URL_PATTERN = /(?:https?:\/\/|www\.|\b[a-z0-9-]+\.(?:com|tv|net|org|gg|es|io)\b)/i;
 
 /**
  * Extrae un voto numérico válido desde un mensaje de chat según el modo activo:
- * - `'rating-1-10'`: números entre 1 y 10 (enteros o decimales como `8.5` / `8,5`),
- *   aceptando prefijos como `!voto 7`, `#9`, exclamaciones (`8!`) o comentarios cortos (`10 temazo`).
- * - `'duel-1-2'`: exclusivamente `1` o `2` (ej. `1`, `2`, `!1`, `voto 2`, `1!`).
+ * - `'rating-0-10'`: números entre `0` y `10` inclusive, aceptando separador decimal `.` o `,`
+ *   (ej. `"8"`, `"8.5"`, `"8,5"`, `"0"`, `"10"`, `"9,25 temazo!"`, `"!voto 7,5"`, `"8/10"`).
+ *   Redondea limpiamente a 2 decimales y rechaza negativos, > 10, URLs, timestamps (`1:30`)
+ *   y palabras pegadas a dígitos (`song2`, `8k`, `100%`).
+ * - `'duel-1-2'`: acepta exclusivamente los enteros `1` o `2` (ej. `"1"`, `"2!"`, `"1 sin duda"`, `"!voto 2"`).
  */
-export function extractNumericVote(message: string, mode: ScoringMode): number | null {
+export function extractChatVote(message: string, mode: VotingMode): number | null {
   if (!message) return null;
 
   const normalized = message.replace(INVISIBLE_CHAT_CHARS, ' ').trim();
   if (!normalized) return null;
 
-  // Rechazar números negativos explícitos (-5, -1)
+  // Rechazar URLs
+  if (URL_PATTERN.test(normalized)) {
+    return null;
+  }
+
+  // Rechazar negativos explícitos (-1, -0.5, - 5)
   if (/^-\s*\d/.test(normalized)) {
     return null;
   }
 
-  // Limpiar prefijos habituales (!voto, voto, nota, #, !, +, ¡, ¿)
+  // Eliminar prefijos habituales (!voto, voto, nota, score, #, !, +, ¡, ¿, (, [)
   const withoutPrefix = normalized
-    .replace(/^(?:!?(?:voto|vote|nota|score|punto|puntos|puntuacion|puntuación)\s*[:=]?\s*)/i, '')
+    .replace(
+      /^(?:!?(?:voto|vote|nota|score|punto|puntos|puntuacion|puntuación)\s*[:=]?\s*)/i,
+      '',
+    )
     .replace(/^[!#+¿¡(\[]+\s*/, '')
     .trim();
 
   if (!withoutPrefix) return null;
 
-  // Volver a rechazar negativos tras quitar prefijo (ej. "!voto -5")
+  // Volver a rechazar negativos tras quitar prefijo (ej. "!voto -1")
   if (/^-\s*\d/.test(withoutPrefix)) {
     return null;
   }
@@ -209,28 +222,36 @@ export function extractNumericVote(message: string, mode: ScoringMode): number |
   const numToken = match[1];
   const trailing = match[2] ?? '';
 
-  // Validar que el número no esté pegado a letras, dígitos o más puntos decimales (ej. "10x", "1abc", "1.2.3")
   if (trailing.length > 0) {
-    if (/^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ%]/.test(trailing)) {
+    // Rechazar letras, dígitos, guiones bajos o porcentaje pegados al número (ej. "2pac", "8k", "10x", "100%")
+    if (/^[a-zA-Z0-9áéíóúÁÉÍÓÚñÑ%_]/.test(trailing)) {
       return null;
     }
+
+    // Rechazar múltiples separadores decimales (ej. "1.2.3", "8,5,1")
     if (/^[.,]\d/.test(trailing)) {
       return null;
     }
-    // Permitir "/10" en rating-1-10, pero rechazar fracciones extrañas como "1/2" o "2/5"
+
+    // Rechazar timestamps tipo "1:30", "02:45", "10:00"
+    if (/^:\d/.test(trailing)) {
+      return null;
+    }
+
+    // Permitir "/10" solo en modo 'rating-0-10', rechazando fracciones como "1/2" o "8/100"
     if (trailing.startsWith('/')) {
-      if (mode !== 'rating-1-10' || !/^\/10(?:\s|$|[!?.⭐🌟✨🎄❤️🔥])/.test(trailing)) {
+      if (mode !== 'rating-0-10' || !/^\/10(?:\s|$|[!?.⭐🌟✨🎄❤️🔥])/.test(trailing)) {
         return null;
       }
     }
 
-    // Evitar aceptar párrafos largos donde el número inicial no parece un voto claro
+    // Evitar falsos positivos en párrafos largos
     const cleanTrailingText = trailing
       .replace(/^\/10\b/, '')
       .replace(/^[\s!?,.:;)\]\-–—]+/, '')
       .trim();
 
-    if (cleanTrailingText.length > 42) {
+    if (cleanTrailingText.length > 48) {
       return null;
     }
 
@@ -241,7 +262,7 @@ export function extractNumericVote(message: string, mode: ScoringMode): number |
   }
 
   if (mode === 'duel-1-2') {
-    // En duelo 1 vs 2 solo se admiten los enteros exactos 1 o 2
+    // En duelo 1 vs 2 solo se admiten enteros exactos 1 o 2
     if (/[.,]/.test(numToken)) return null;
     const intValue = Number.parseInt(numToken, 10);
     if (intValue !== 1 && intValue !== 2) {
@@ -250,25 +271,28 @@ export function extractNumericVote(message: string, mode: ScoringMode): number |
     return intValue;
   }
 
-  // Modo rating-1-10
+  // Modo rating-0-10: rango inclusivo [0, 10]
   const numericValue = Number.parseFloat(numToken.replace(',', '.'));
-  if (!Number.isFinite(numericValue) || numericValue < 1 || numericValue > 10) {
+  if (!Number.isFinite(numericValue) || numericValue < 0 || numericValue > 10) {
     return null;
   }
 
-  // Redondear suavemente hasta 2 decimales evitando imprecisiones IEEE 754
-  return Math.round(numericValue * 100) / 100;
+  const rounded = Math.round(numericValue * 100) / 100;
+  return rounded === 0 ? 0 : rounded;
 }
 
 /**
- * Cliente WebSocket ligero y anónimo (`justinfan`) hacia Twitch IRC (`wss://irc-ws.chat.twitch.tv:443`).
- * Soporta IRCv3 tags, respuesta automática a `PING/PONG` y reconexión con backoff exponencial.
+ * Cliente WebSocket ligero, anónimo y de solo lectura hacia Twitch IRC (`wss://irc-ws.chat.twitch.tv:443`).
+ * Autentica con `PASS SCHMOOPIIE` + `NICK justinfan<random>`, solicita `CAP REQ :twitch.tv/tags`,
+ * responde automáticamente a `PING` con `PONG` y reconecta con backoff exponencial.
  */
 export class TwitchIrcClient {
   private socket: WebSocket | null = null;
   private channel: string;
   private readonly url: string;
   private readonly maxReconnectAttempts: number;
+  private readonly baseReconnectDelayMs: number;
+  private readonly maxReconnectDelayMs: number;
   private readonly onStatusChange?: (status: TwitchConnectionStatus, errorMessage?: string) => void;
   private readonly onMessage?: (msg: ParsedIrcPrivmsg) => void;
 
@@ -280,7 +304,9 @@ export class TwitchIrcClient {
   constructor(options: TwitchIrcClientOptions = {}) {
     this.channel = normalizeTwitchChannel(options.channel ?? DEFAULT_TWITCH_CHANNEL);
     this.url = options.url ?? TWITCH_IRC_WS_URL;
-    this.maxReconnectAttempts = options.maxReconnectAttempts ?? 5;
+    this.maxReconnectAttempts = options.maxReconnectAttempts ?? 6;
+    this.baseReconnectDelayMs = options.baseReconnectDelayMs ?? 1200;
+    this.maxReconnectDelayMs = options.maxReconnectDelayMs ?? 20000;
     this.onStatusChange = options.onStatusChange;
     this.onMessage = options.onMessage;
   }
@@ -355,7 +381,7 @@ export class TwitchIrcClient {
     try {
       ws = new WebSocket(this.url);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'No se pudo iniciar la conexión WebSocket.';
+      const msg = err instanceof Error ? err.message : 'No se pudo abrir la conexión WebSocket.';
       this.setStatus('error', msg);
       return;
     }
@@ -388,7 +414,7 @@ export class TwitchIrcClient {
       for (const rawLine of lines) {
         if (!rawLine) continue;
 
-        // Responder automáticamente al keep-alive de Twitch IRC
+        // Responder automáticamente al keep-alive PING :tmi.twitch.tv -> PONG :tmi.twitch.tv
         if (rawLine.startsWith('PING')) {
           const pongLine = rawLine.replace(/^PING/, 'PONG');
           try {
@@ -411,7 +437,7 @@ export class TwitchIrcClient {
           continue;
         }
 
-        const parsed = parseIrcLine(rawLine);
+        const parsed = parseIrcPrivmsg(rawLine);
         if (parsed) {
           this.onMessage?.(parsed);
         }
@@ -420,7 +446,7 @@ export class TwitchIrcClient {
 
     ws.onerror = () => {
       if (this.socket !== ws || this.manualClose) return;
-      this.setStatus('error', 'Error de conexión con Twitch IRC.');
+      this.setStatus('error', 'Error de conexión con el chat de Twitch IRC.');
     };
 
     ws.onclose = () => {
@@ -442,7 +468,10 @@ export class TwitchIrcClient {
       }
 
       this.reconnectAttempts += 1;
-      const delayMs = Math.min(1200 * 2 ** (this.reconnectAttempts - 1), 20000);
+      const delayMs = Math.min(
+        this.baseReconnectDelayMs * 2 ** (this.reconnectAttempts - 1),
+        this.maxReconnectDelayMs,
+      );
       this.setStatus(
         'connecting',
         `Reconectando con #${this.channel} (intento ${this.reconnectAttempts}/${this.maxReconnectAttempts})...`,

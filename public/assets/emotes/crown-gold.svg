@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="cgBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7C2"/>
+      <stop offset="40%" stop-color="#F6C453"/>
+      <stop offset="100%" stop-color="#A8650A"/>
+    </linearGradient>
+    <linearGradient id="cgBand" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9A5B08"/>
+      <stop offset="50%" stop-color="#FFE484"/>
+      <stop offset="100%" stop-color="#9A5B08"/>
+    </linearGradient>
+  </defs>
+  <path d="M18 92 L26 42 L50 64 L64 28 L78 64 L102 42 L110 92 Z" fill="url(#cgBody)" stroke="#6B3F05" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="18" y="88" width="92" height="16" rx="6" fill="url(#cgBand)" stroke="#6B3F05" stroke-width="3"/>
+  <circle cx="64" cy="26" r="7" fill="#FFF7C2" stroke="#9A5B08" stroke-width="2.5"/>
+  <circle cx="25" cy="40" r="6" fill="#FFF7C2" stroke="#9A5B08" stroke-width="2.5"/>
+  <circle cx="103" cy="40" r="6" fill="#FFF7C2" stroke="#9A5B08" stroke-width="2.5"/>
+  <!-- Festive ruby & emerald jewels -->
+  <path d="M64 62 L71 72 L64 82 L57 72 Z" fill="#E63946" stroke="#FFF2B2" stroke-width="1.5"/>
+  <circle cx="40" cy="76" r="4.5" fill="#22A06B" stroke="#FFF2B2" stroke-width="1.5"/>
+  <circle cx="88" cy="76" r="4.5" fill="#22A06B" stroke="#FFF2B2" stroke-width="1.5"/>
+</svg>

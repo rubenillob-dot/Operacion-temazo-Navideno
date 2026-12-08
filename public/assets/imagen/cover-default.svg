@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="gDef" cx="50%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#1E3A5F"/>
+      <stop offset="52%" stop-color="#0E1B33"/>
+      <stop offset="100%" stop-color="#060B18"/>
+    </radialGradient>
+    <linearGradient id="goldDef" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7CC"/>
+      <stop offset="50%" stop-color="#F6C453"/>
+      <stop offset="100%" stop-color="#A86910"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#gDef)"/>
+  <rect x="16" y="16" width="368" height="368" rx="16" stroke="url(#goldDef)" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- Vinyl Disc Crest -->
+  <circle cx="200" cy="200" r="112" fill="#0A1224" stroke="url(#goldDef)" stroke-width="3.5"/>
+  <circle cx="200" cy="200" r="88" stroke="#F6C453" stroke-opacity="0.22" stroke-width="1.5"/>
+  <circle cx="200" cy="200" r="66" stroke="#F6C453" stroke-opacity="0.22" stroke-width="1.5"/>
+  <circle cx="200" cy="200" r="46" fill="url(#goldDef)"/>
+  <!-- Christmas Star Center -->
+  <path d="M200 166 L208 188 L231 190 L213 204 L218 226 L200 214 L182 226 L187 204 L169 190 L192 188 Z" fill="#132240"/>
+  <!-- Corner Sparkles -->
+  <circle cx="84" cy="94" r="3" fill="#FFE699"/>
+  <circle cx="320" cy="108" r="3.5" fill="#FFF"/>
+  <circle cx="92" cy="310" r="3" fill="#FFF"/>
+  <circle cx="312" cy="304" r="3.5" fill="#FFE699"/>
+</svg>

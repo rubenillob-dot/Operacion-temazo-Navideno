@@ -1,11 +1,10 @@
 /* ==========================================================================
    Operación Temazo: Edición Navidad — Entry Stylesheet
+   Orden estricto de cascada: tokens -> animations -> layout -> cards/bracket -> modals/twitch
    ========================================================================== */
 
 @import './tokens.css';
-@import './typography.css';
 @import './animations.css';
-@import './global.css';
-@import './tournament.css';
-@import './twitch.css';
-@import './instructions.css';
+@import './layout.css';
+@import './cards-and-bracket.css';
+@import './modals-and-twitch.css';

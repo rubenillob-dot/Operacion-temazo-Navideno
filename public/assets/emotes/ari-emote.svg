@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <radialGradient id="ariBg" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="45%" stop-color="#D93848"/>
+      <stop offset="100%" stop-color="#6B0F1A"/>
+    </radialGradient>
+    <linearGradient id="ariGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5C2"/>
+      <stop offset="50%" stop-color="#F6C453"/>
+      <stop offset="100%" stop-color="#B87A14"/>
+    </linearGradient>
+    <linearGradient id="hatRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5266"/>
+      <stop offset="100%" stop-color="#A81326"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="58" fill="url(#ariBg)" stroke="url(#ariGold)" stroke-width="5"/>
+  <circle cx="64" cy="64" r="50" stroke="#FFF4CC" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <!-- Festive Santa Hat tilted with crown accent -->
+  <path d="M28 66 C34 34, 62 22, 92 34 C84 44, 84 54, 96 64 Z" fill="url(#hatRed)" stroke="#5A0B16" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M90 33 C102 35, 107 47, 102 57" stroke="#E0283E" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="102" cy="59" r="9.5" fill="#FFFDF7" stroke="#E8D8B0" stroke-width="2"/>
+  <rect x="24" y="61" width="74" height="16" rx="8" fill="#FFFDF7" stroke="#E8D8B0" stroke-width="2"/>
+  <!-- Golden mini crown emblem centered below trim -->
+  <path d="M40 97 L44 80 L55 89 L64 76 L73 89 L84 80 L88 97 Z" fill="url(#ariGold)" stroke="#7A4C06" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="64" cy="74" r="3.2" fill="#FFF7D6"/>
+  <circle cx="44" cy="78" r="2.6" fill="#FFF7D6"/>
+  <circle cx="84" cy="78" r="2.6" fill="#FFF7D6"/>
+  <!-- Sparkles -->
+  <path d="M26 32 L28 26 L30 32 L36 34 L30 36 L28 42 L26 36 L20 34 Z" fill="#FFF3B0"/>
+  <circle cx="96" cy="92" r="2.5" fill="#FFE082"/>
+</svg>

@@ -1,0 +1,1194 @@
+/* ==========================================================================
+   Operación Temazo: Edición Navidad — Layout, Atmosphere & Editorial Sections
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Contenedor Principal & Ritmo Vertical
+   ========================================================================== */
+
+.gala-page {
+  position: relative;
+  min-height: 100dvh;
+  isolation: isolate;
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.gala-container {
+  position: relative;
+  z-index: var(--z-content);
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+
+.gala-section {
+  position: relative;
+  margin-block: var(--section-gap);
+}
+
+/* Cabecera de sección reutilizable */
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+  margin-bottom: clamp(1.75rem, 3.6vw, 2.75rem);
+}
+
+.section-heading__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: var(--gold-soft);
+  border: 1px solid var(--border-gold);
+  color: var(--gold-bright);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.section-heading__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 3.2vw, 2.45rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 0.03em;
+  background: linear-gradient(180deg, #fffdf8 0%, #f4d58d 62%, #d9a94e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.section-heading__subtitle {
+  max-width: 68ch;
+  color: var(--text-warm);
+  font-size: clamp(0.92rem, 1.4vw, 1.02rem);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. Atmósfera Invernal (Luces Esquinas + Copos & Notas Flotantes)
+   ========================================================================== */
+
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-backdrop);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: blur(88px);
+}
+
+/* Luz cálida dorada superior izquierda / cenital */
+.ambient-orb--gold {
+  top: -140px;
+  left: -110px;
+  width: min(56vw, 560px);
+  height: min(56vw, 560px);
+  background: radial-gradient(
+    circle,
+    rgba(244, 213, 141, 0.24) 0%,
+    rgba(217, 169, 78, 0.1) 48%,
+    transparent 74%
+  );
+  animation: orb-float-slow 18s ease-in-out infinite;
+}
+
+/* Luz carmesí rubí superior derecha */
+.ambient-orb--crimson {
+  top: -100px;
+  right: -130px;
+  width: min(54vw, 540px);
+  height: min(54vw, 540px);
+  background: radial-gradient(
+    circle,
+    rgba(217, 45, 75, 0.24) 0%,
+    rgba(148, 27, 49, 0.12) 48%,
+    transparent 74%
+  );
+  animation: orb-float-reverse 21s ease-in-out infinite;
+}
+
+/* Luz esmeralda navideña inferior */
+.ambient-orb--emerald {
+  bottom: -170px;
+  left: 16%;
+  width: min(62vw, 640px);
+  height: min(48vw, 480px);
+  background: radial-gradient(
+    circle,
+    rgba(34, 160, 107, 0.22) 0%,
+    rgba(11, 33, 26, 0.14) 50%,
+    transparent 75%
+  );
+  animation: orb-float-slow 24s ease-in-out infinite;
+}
+
+/* Capa sutil de nieve y notas musicales ♪ ♫ ❄ ✦ */
+.ambient-floaters {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-floaters);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-floater {
+  position: absolute;
+  top: -48px;
+  user-select: none;
+  pointer-events: none;
+  color: rgba(244, 213, 141, 0.55);
+  font-size: var(--floater-size, 1rem);
+  line-height: 1;
+  will-change: transform, opacity;
+  animation: ambient-floater-fall var(--floater-duration, 16s) linear
+    var(--floater-delay, 0s) infinite;
+}
+
+.ambient-floater--snow {
+  color: rgba(251, 247, 239, 0.62);
+}
+
+.ambient-floater--note {
+  color: rgba(244, 213, 141, 0.54);
+}
+
+.ambient-floater--star {
+  color: rgba(217, 45, 75, 0.48);
+}
+
+/* ==========================================================================
+   3. Header de Gala
+   ========================================================================== */
+
+.gala-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: clamp(2.5rem, 6vw, 4.75rem);
+  padding-bottom: clamp(1.5rem, 3.5vw, 2.75rem);
+  gap: 1.25rem;
+}
+
+.gala-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.52rem 1.35rem;
+  border-radius: var(--radius-pill);
+  background:
+    linear-gradient(135deg, rgba(217, 169, 78, 0.2), rgba(148, 27, 49, 0.22)),
+    rgba(8, 20, 28, 0.84);
+  border: 1px solid var(--border-gold-strong);
+  color: var(--gold-bright);
+  font-size: clamp(0.7rem, 1.15vw, 0.82rem);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-gold);
+  overflow: hidden;
+}
+
+.gala-badge::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 252, 240, 0.45),
+    transparent
+  );
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: badge-sheen-loop 6.5s var(--ease-gala) infinite;
+}
+
+.gala-title {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5.8vw, 4.6rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 0.03em;
+  max-width: 18ch;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #fbf7ef 26%,
+    #f4d58d 62%,
+    #d9a94e 88%,
+    #b6802b 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(217, 169, 78, 0.24));
+  overflow: hidden;
+  padding-inline: 0.25rem;
+}
+
+.gala-title::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 68%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: title-highlight-glide 7.5s var(--ease-gala) infinite;
+}
+
+.gala-subtitle {
+  max-width: 62ch;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: clamp(1.02rem, 1.8vw, 1.28rem);
+  line-height: 1.55;
+  color: var(--text-warm);
+}
+
+.gala-header__twitch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: var(--radius-pill);
+  background:
+    linear-gradient(135deg, rgba(145, 70, 255, 0.24), rgba(14, 29, 41, 0.84));
+  border: 1px solid var(--border-twitch);
+  color: var(--text-ivory);
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-twitch);
+  transition: transform var(--duration-fast) var(--ease-gala),
+    border-color var(--duration-fast) ease;
+}
+
+.gala-header__twitch-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--twitch-bright);
+}
+
+/* ==========================================================================
+   4. Hall of Fame & Podio 3 Columnas (.hall-of-fame)
+   ========================================================================== */
+
+.hall-of-fame {
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+.podium-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(1.1rem, 2.4vw, 1.85rem);
+  margin-top: var(--space-4);
+}
+
+.podium-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.85rem;
+  padding: 1.65rem 1.35rem 1.45rem;
+  border-radius: var(--radius-xl);
+  background:
+    linear-gradient(180deg, rgba(251, 247, 239, 0.06), rgba(8, 20, 28, 0.86)),
+    var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md), var(--shadow-inset-light);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform var(--duration-base) var(--ease-gala);
+}
+
+.podium-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Orden de podio en escritorio: Plata izq (1), Oro centro elevado (2), Bronce der (3) */
+.podium-card--silver {
+  order: 1;
+  border-color: rgba(181, 195, 209, 0.38);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(226, 236, 246, 0.16), transparent 58%),
+    var(--bg-glass);
+}
+
+.podium-card--gold {
+  order: 2;
+  padding-top: 2.15rem;
+  padding-bottom: 1.85rem;
+  transform: translateY(-16px);
+  border-color: var(--border-gold-strong);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(244, 213, 141, 0.24), transparent 62%),
+    linear-gradient(180deg, rgba(36, 9, 18, 0.42), rgba(8, 20, 28, 0.92));
+  box-shadow: var(--shadow-gold-strong), var(--shadow-inset-light);
+}
+
+.podium-card--gold:hover {
+  transform: translateY(-20px);
+}
+
+.podium-card--bronze {
+  order: 3;
+  border-color: rgba(198, 124, 70, 0.42);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(240, 184, 133, 0.16), transparent 58%),
+    var(--bg-glass);
+}
+
+.podium-card__crown {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  background: rgba(251, 247, 239, 0.08);
+  border: 1px solid var(--border-medium);
+}
+
+.podium-card--gold .podium-card__crown {
+  width: 54px;
+  height: 54px;
+  font-size: 1.65rem;
+  background: linear-gradient(135deg, rgba(244, 213, 141, 0.3), rgba(158, 115, 40, 0.35));
+  border-color: var(--gold-bright);
+  animation: festive-pulse 3.6s ease-in-out infinite;
+}
+
+.podium-card--silver .podium-card__crown {
+  border-color: var(--silver);
+  color: var(--silver-bright);
+}
+
+.podium-card--bronze .podium-card__crown {
+  border-color: var(--bronze);
+  color: var(--bronze-bright);
+}
+
+.podium-card__rank {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.podium-card--gold .podium-card__rank {
+  color: var(--gold-bright);
+}
+
+.podium-card--silver .podium-card__rank {
+  color: var(--silver-bright);
+}
+
+.podium-card--bronze .podium-card__rank {
+  color: var(--bronze-bright);
+}
+
+.podium-card__cover {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  border: 2px solid var(--border-gold);
+  box-shadow: var(--shadow-md);
+  background: var(--bg-night);
+}
+
+.podium-card--gold .podium-card__cover {
+  width: 114px;
+  height: 114px;
+  border-color: var(--gold-bright);
+}
+
+.podium-card__title {
+  font-family: var(--font-editorial);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text-ivory);
+}
+
+.podium-card--gold .podium-card__title {
+  font-size: 1.32rem;
+  color: var(--gold-bright);
+}
+
+.podium-card__author {
+  font-size: 0.86rem;
+  color: var(--text-warm);
+}
+
+.podium-card__score {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.9rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: rgba(5, 13, 20, 0.74);
+  border: 1px solid var(--border-gold);
+  color: var(--gold-bright);
+}
+
+.podium-card__empty {
+  padding: 1.5rem 0.75rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Mini reproductor integrado en el Hall of Fame */
+.mini-player {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: rgba(5, 13, 20, 0.78);
+  border: 1px solid var(--border-subtle);
+}
+
+.mini-player__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: var(--text-inverse);
+  font-size: 0.82rem;
+  font-weight: 800;
+  transition: transform var(--duration-fast) var(--ease-gala);
+}
+
+.mini-player__btn:hover:not(:disabled) {
+  transform: scale(1.07);
+}
+
+.mini-player__track {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(251, 247, 239, 0.14);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.mini-player__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+}
+
+.mini-player__time {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  min-width: 3.2em;
+  text-align: right;
+}
+
+/* ==========================================================================
+   5. Barra Superior de Controles (.top-controls)
+   ========================================================================== */
+
+.top-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: 1rem 1.35rem;
+  border-radius: var(--radius-xl);
+  background: var(--bg-glass);
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-sm), var(--shadow-inset-light);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.volume-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: min(100%, 270px);
+}
+
+.volume-control__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-warm);
+  white-space: nowrap;
+}
+
+.volume-control__value {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-bright);
+  min-width: 3.1em;
+}
+
+.volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  min-width: 110px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--gold) 0%, var(--crimson-bright) 100%);
+  outline: none;
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  border: 2px solid var(--bg-night-deep);
+  box-shadow: 0 2px 10px rgba(244, 213, 141, 0.55);
+  transition: transform var(--duration-fast) var(--ease-gala);
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  border: 2px solid var(--bg-night-deep);
+  box-shadow: 0 2px 10px rgba(244, 213, 141, 0.55);
+}
+
+.top-controls__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+/* ==========================================================================
+   6. Reglas de la Gala (.rules-container)
+   ========================================================================== */
+
+.rules-container {
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.rule-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.35rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background: rgba(6, 16, 24, 0.72);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm), var(--shadow-inset-light);
+  transition: transform var(--duration-base) var(--ease-gala),
+    border-color var(--duration-base) ease;
+}
+
+.rule-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-gold);
+}
+
+.rule-card__icon {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.rule-card__title {
+  font-family: var(--font-editorial);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.rule-card__text {
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--text-warm);
+}
+
+.rule-pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.4rem;
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: var(--gold-soft);
+  border: 1px solid var(--border-gold);
+  color: var(--gold-bright);
+}
+
+/* ==========================================================================
+   7. Créditos (.credits-section)
+   ========================================================================== */
+
+.credits-section {
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+.credits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.25rem;
+}
+
+.credit-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.45rem 1.3rem;
+  border-radius: var(--radius-lg);
+  background: rgba(8, 20, 28, 0.74);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm), var(--shadow-inset-light);
+  transition: transform var(--duration-base) var(--ease-gala);
+}
+
+.credit-card:hover {
+  transform: translateY(-4px);
+}
+
+.credit-card--gold {
+  border-color: var(--border-gold);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(244, 213, 141, 0.16), transparent 62%),
+    rgba(8, 20, 28, 0.78);
+  box-shadow: var(--shadow-gold);
+}
+
+.credit-card--crimson {
+  border-color: var(--border-crimson);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(217, 45, 75, 0.16), transparent 62%),
+    rgba(8, 20, 28, 0.78);
+  box-shadow: var(--shadow-crimson);
+}
+
+.credit-card--emerald {
+  border-color: var(--border-emerald);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(34, 160, 107, 0.16), transparent 62%),
+    rgba(8, 20, 28, 0.78);
+  box-shadow: var(--shadow-emerald);
+}
+
+.credit-card--violet {
+  border-color: var(--border-twitch);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(145, 70, 255, 0.18), transparent 62%),
+    rgba(8, 20, 28, 0.78);
+  box-shadow: var(--shadow-twitch);
+}
+
+.credit-card__role {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.credit-card--gold .credit-card__role {
+  color: var(--gold-bright);
+}
+
+.credit-card--crimson .credit-card__role {
+  color: #ff7a92;
+}
+
+.credit-card--emerald .credit-card__role {
+  color: #63e2ad;
+}
+
+.credit-card--violet .credit-card__role {
+  color: var(--twitch-bright);
+}
+
+.credit-card__name {
+  font-family: var(--font-editorial);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-ivory);
+}
+
+.credit-card__handle {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-warm);
+}
+
+.credit-card__desc {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   8. Transición "EMPECEMOS" (.empecemos-banner)
+   ========================================================================== */
+
+.empecemos-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3vw, 2.25rem);
+  margin-block: clamp(3.25rem, 7vw, 5.5rem);
+  padding-block: 1.25rem;
+  text-align: center;
+}
+
+.empecemos-banner::before {
+  content: '';
+  position: absolute;
+  inset: -16px 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(244, 213, 141, 0.16) 0%,
+    rgba(217, 45, 75, 0.08) 45%,
+    transparent 74%
+  );
+  pointer-events: none;
+  z-index: -1;
+  animation: festive-pulse 4.8s ease-in-out infinite;
+}
+
+.empecemos-banner__line {
+  flex: 1;
+  height: 2px;
+  min-width: 32px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(217, 169, 78, 0.45) 40%,
+    var(--gold-bright) 100%
+  );
+  border-radius: var(--radius-pill);
+}
+
+.empecemos-banner__line:last-child {
+  background: linear-gradient(
+    270deg,
+    transparent 0%,
+    rgba(217, 169, 78, 0.45) 40%,
+    var(--gold-bright) 100%
+  );
+}
+
+.empecemos-banner__text {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4.8vw, 3.65rem);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  background: linear-gradient(
+    180deg,
+    #fffdf7 0%,
+    #f4d58d 48%,
+    #d9a94e 82%,
+    #e85a73 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 26px rgba(217, 169, 78, 0.28));
+  overflow: hidden;
+  padding-inline: 0.45rem;
+}
+
+.empecemos-banner__text::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 66%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: title-highlight-glide 6s var(--ease-gala) infinite;
+}
+
+/* ==========================================================================
+   9. Instrucciones de la Gala (.instructions-container)
+   ========================================================================== */
+
+.instructions-container {
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+.instructions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.35rem;
+}
+
+.instruction-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem 1.35rem;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(160deg, rgba(11, 33, 26, 0.48), rgba(8, 20, 28, 0.84));
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm), var(--shadow-inset-light);
+  transition: transform var(--duration-base) var(--ease-gala),
+    border-color var(--duration-base) ease;
+}
+
+.instruction-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-gold);
+}
+
+.instruction-card__badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.4rem;
+  padding: 0.26rem 0.72rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--emerald-soft);
+  border: 1px solid var(--border-emerald);
+  color: #79ebb9;
+}
+
+.instruction-card__icon {
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.instruction-card__title {
+  font-family: var(--font-editorial);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-ivory);
+}
+
+.instruction-card__text {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-warm);
+}
+
+.instruction-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+  font-size: 0.86rem;
+  color: var(--text-warm);
+}
+
+.instruction-card__list li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+.instruction-card__list li::before {
+  content: '✦';
+  position: absolute;
+  left: 0;
+  color: var(--gold-bright);
+  font-size: 0.74rem;
+}
+
+/* ==========================================================================
+   10. Barra Social Flotante (.social-floating-bar)
+   Escritorio: fija a la derecha | Móvil (< 900px): dock horizontal inferior
+   ========================================================================== */
+
+.social-floating-bar {
+  position: fixed;
+  right: 1.15rem;
+  top: 50%;
+  transform: translate3d(0, -50%, 0);
+  z-index: var(--z-floating-social);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.65rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: rgba(7, 17, 25, 0.76);
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-md), var(--shadow-inset-light);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.social-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(16, 33, 45, 0.74);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-ivory);
+  transition: transform var(--duration-fast) var(--ease-gala),
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.social-link svg {
+  width: 20px;
+  height: 20px;
+}
+
+.social-link:hover {
+  transform: scale(1.1) translateX(-2px);
+}
+
+.social-link--twitch:hover {
+  background: rgba(145, 70, 255, 0.28);
+  border-color: var(--twitch-bright);
+  color: var(--twitch-bright);
+}
+
+.social-link--instagram:hover {
+  background: rgba(225, 48, 108, 0.25);
+  border-color: #ff7aa8;
+  color: #ff9bbf;
+}
+
+.social-link--tiktok:hover {
+  background: rgba(37, 244, 238, 0.2);
+  border-color: #6df9f5;
+  color: #a6fdfb;
+}
+
+.social-link--youtube:hover {
+  background: rgba(217, 45, 75, 0.28);
+  border-color: #ff6b81;
+  color: #ff8ea0;
+}
+
+/* Tooltip de escritorio a la izquierda del icono */
+.social-link::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translate3d(6px, -50%, 0);
+  padding: 0.34rem 0.72rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-gold);
+  color: var(--text-ivory);
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: var(--shadow-sm);
+  transition: opacity var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-gala);
+}
+
+.social-link[data-tooltip]:hover::before,
+.social-link[data-tooltip]:focus-visible::before {
+  opacity: 1;
+  transform: translate3d(0, -50%, 0);
+}
+
+/* ==========================================================================
+   11. Footer (.gala-footer)
+   ========================================================================== */
+
+.gala-footer {
+  position: relative;
+  z-index: var(--z-content);
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding: 2.25rem var(--container-gutter) 2.75rem;
+  border-top: 1px solid var(--border-gold);
+  background: linear-gradient(180deg, rgba(8, 20, 28, 0.35), rgba(5, 13, 20, 0.92));
+  text-align: center;
+}
+
+.gala-footer__inner {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.gala-footer__brand {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: var(--gold-bright);
+}
+
+.gala-footer__note {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  max-width: 60ch;
+}
+
+/* ==========================================================================
+   12. Responsive Breakpoints (Layout)
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .gala-container {
+    padding-right: clamp(1rem, 3vw, 2rem);
+  }
+}
+
+@media (max-width: 900px) {
+  /* En móvil/tablet < 900px, la barra social se convierte en dock horizontal */
+  .social-floating-bar {
+    position: static;
+    top: auto;
+    right: auto;
+    transform: none;
+    flex-direction: row;
+    justify-content: center;
+    width: fit-content;
+    margin: 2rem auto 0;
+    padding: 0.55rem 0.95rem;
+  }
+
+  .social-link:hover {
+    transform: translateY(-2px) scale(1.06);
+  }
+
+  .social-link::before {
+    display: none;
+  }
+
+  .podium-grid {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .podium-card--gold {
+    order: 1;
+    transform: none;
+  }
+
+  .podium-card--gold:hover {
+    transform: translateY(-4px);
+  }
+
+  .podium-card--silver {
+    order: 2;
+  }
+
+  .podium-card--bronze {
+    order: 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .top-controls {
+    padding: 0.95rem 1rem;
+  }
+
+  .volume-control {
+    width: 100%;
+  }
+
+  .top-controls__actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .top-controls__actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .empecemos-banner {
+    gap: 0.75rem;
+  }
+}

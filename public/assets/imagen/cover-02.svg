@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="g02" cx="50%" cy="22%" r="80%">
+      <stop offset="0%" stop-color="#195A42"/>
+      <stop offset="55%" stop-color="#0B2E22"/>
+      <stop offset="100%" stop-color="#05130E"/>
+    </radialGradient>
+    <linearGradient id="gold02" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7C8"/>
+      <stop offset="55%" stop-color="#F6C453"/>
+      <stop offset="100%" stop-color="#B07112"/>
+    </linearGradient>
+    <linearGradient id="tree02" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#2EAD73"/>
+      <stop offset="100%" stop-color="#0E4E34"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#g02)"/>
+  <rect x="16" y="16" width="368" height="368" rx="16" stroke="url(#gold02)" stroke-opacity="0.4" stroke-width="2"/>
+  <!-- Glowing aura behind tree -->
+  <circle cx="200" cy="200" r="115" fill="#F6C453" fill-opacity="0.09"/>
+  <!-- Tree layers -->
+  <path d="M200 100 L144 186 H256 Z" fill="url(#tree02)" stroke="#A7F3D0" stroke-opacity="0.3" stroke-width="1.5"/>
+  <path d="M200 144 L126 244 H274 Z" fill="url(#tree02)" stroke="#A7F3D0" stroke-opacity="0.3" stroke-width="1.5"/>
+  <path d="M200 194 L106 304 H294 Z" fill="url(#tree02)" stroke="#A7F3D0" stroke-opacity="0.3" stroke-width="1.5"/>
+  <rect x="184" y="304" width="32" height="34" rx="5" fill="#6E3E19"/>
+  <!-- Golden garlands -->
+  <path d="M162 172 Q200 192 238 172" stroke="url(#gold02)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M144 226 Q200 250 256 226" stroke="url(#gold02)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M126 282 Q200 308 274 282" stroke="url(#gold02)" stroke-width="3" stroke-linecap="round"/>
+  <!-- Ornaments -->
+  <circle cx="178" cy="182" r="6" fill="#E63946"/>
+  <circle cx="222" cy="182" r="6" fill="#FFE082"/>
+  <circle cx="164" cy="238" r="7" fill="#FFE082"/>
+  <circle cx="200" cy="244" r="7" fill="#E63946"/>
+  <circle cx="236" cy="238" r="7" fill="#FFE082"/>
+  <circle cx="152" cy="292" r="7" fill="#E63946"/>
+  <circle cx="248" cy="292" r="7" fill="#E63946"/>
+  <!-- Top Star -->
+  <path d="M200 64 L208 84 L229 86 L213 100 L218 120 L200 109 L182 120 L187 100 L171 86 L192 84 Z" fill="url(#gold02)"/>
+  <!-- Snow dots -->
+  <circle cx="88" cy="126" r="3" fill="#FFF" fill-opacity="0.65"/>
+  <circle cx="316" cy="112" r="3.5" fill="#FFF" fill-opacity="0.7"/>
+  <circle cx="328" cy="246" r="2.5" fill="#FFF" fill-opacity="0.55"/>
+  <circle cx="74" cy="260" r="3" fill="#FFF" fill-opacity="0.6"/>
+  <rect x="28" y="28" width="68" height="34" rx="17" fill="#061A13" fill-opacity="0.85" stroke="url(#gold02)" stroke-width="1.8"/>
+  <text x="62" y="51" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#FFE699">#02</text>
+</svg>

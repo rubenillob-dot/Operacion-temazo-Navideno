@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="gpGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9D6"/>
+      <stop offset="35%" stop-color="#FCD34D"/>
+      <stop offset="70%" stop-color="#EAB308"/>
+      <stop offset="100%" stop-color="#9A5B08"/>
+    </linearGradient>
+    <radialGradient id="gpHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE885" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#FFE885" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gpInner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4A2B04"/>
+      <stop offset="100%" stop-color="#241302"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="url(#gpHalo)"/>
+  <!-- Golden ticket with scalloped side notches -->
+  <path d="M20 34 H108 V52 A12 12 0 0 0 108 76 V94 H20 V76 A12 12 0 0 0 20 52 Z" fill="url(#gpGold)" stroke="#784405" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M28 42 H100 V50 A16 16 0 0 0 100 78 V86 H28 V78 A16 16 0 0 0 28 50 Z" fill="url(#gpInner)" stroke="#FFF0A8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- Center glowing golden star -->
+  <path d="M64 43 L69.8 55.2 L83.2 57 L73.4 66.2 L75.9 79.4 L64 73 L52.1 79.4 L54.6 66.2 L44.8 57 L58.2 55.2 Z" fill="url(#gpGold)" stroke="#FFF9D6" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- Festive sparkles -->
+  <path d="M32 20 L34 14 L36 20 L42 22 L36 24 L34 30 L32 24 L26 22 Z" fill="#FFF7C2"/>
+  <path d="M96 100 L98 95 L100 100 L105 102 L100 104 L98 109 L96 104 L91 102 Z" fill="#FFF7C2"/>
+  <circle cx="96" cy="23" r="3" fill="#FDE68A"/>
+  <circle cx="30" cy="105" r="2.5" fill="#FDE68A"/>
+</svg>

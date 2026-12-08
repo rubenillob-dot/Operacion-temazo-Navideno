@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="g09" cx="50%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#136F50"/>
+      <stop offset="55%" stop-color="#093828"/>
+      <stop offset="100%" stop-color="#041812"/>
+    </radialGradient>
+    <linearGradient id="gold09" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7CC"/>
+      <stop offset="50%" stop-color="#F6C453"/>
+      <stop offset="100%" stop-color="#9A5B0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#g09)"/>
+  <rect x="16" y="16" width="368" height="368" rx="16" stroke="url(#gold09)" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="200" cy="196" r="112" fill="#F6C453" fill-opacity="0.08"/>
+  <!-- Classic Gala Microphone -->
+  <rect x="160" y="108" width="80" height="122" rx="40" fill="url(#gold09)" stroke="#5E3505" stroke-width="3"/>
+  <path d="M162 146 H238 M162 168 H238 M162 190 H238" stroke="#6B3D08" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M138 192 C138 232, 166 260, 200 260 C234 260, 262 232, 262 192" stroke="url(#gold09)" stroke-width="8" stroke-linecap="round"/>
+  <line x1="200" y1="260" x2="200" y2="314" stroke="url(#gold09)" stroke-width="10" stroke-linecap="round"/>
+  <rect x="150" y="310" width="100" height="16" rx="8" fill="url(#gold09)"/>
+  <!-- Little Santa Hat perched on mic -->
+  <path d="M158 118 C170 76, 212 66, 246 88 C236 100, 236 112, 244 120 Z" fill="#E63946" stroke="#6E0C17" stroke-width="2.5"/>
+  <circle cx="250" cy="112" r="10" fill="#FFFDF7"/>
+  <rect x="152" y="110" width="90" height="16" rx="8" fill="#FFFDF7"/>
+  <!-- Sound waves -->
+  <path d="M108 156 C96 174, 96 198, 108 216" stroke="#A7F3D0" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+  <path d="M292 156 C304 174, 304 198, 292 216" stroke="#A7F3D0" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+  <rect x="28" y="28" width="68" height="34" rx="17" fill="#051F16" fill-opacity="0.85" stroke="url(#gold09)" stroke-width="1.8"/>
+  <text x="62" y="51" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#FFE699">#09</text>
+</svg>

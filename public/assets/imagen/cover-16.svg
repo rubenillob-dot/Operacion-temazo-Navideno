@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="g16" cx="50%" cy="32%" r="78%">
+      <stop offset="0%" stop-color="#5C3D0E"/>
+      <stop offset="52%" stop-color="#241607"/>
+      <stop offset="100%" stop-color="#0D0803"/>
+    </radialGradient>
+    <linearGradient id="gold16" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBE0"/>
+      <stop offset="45%" stop-color="#F6C453"/>
+      <stop offset="100%" stop-color="#9A5B0B"/>
+    </linearGradient>
+    <radialGradient id="halo16" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE699" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFE699" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#g16)"/>
+  <rect x="16" y="16" width="368" height="368" rx="16" stroke="url(#gold16)" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="200" cy="204" r="134" fill="url(#halo16)"/>
+  <!-- Spotlight Rays -->
+  <path d="M200 66 L200 100 M312 132 L286 150 M88 132 L114 150 M322 252 L292 242 M78 252 L108 242" stroke="#FFE699" stroke-opacity="0.4" stroke-width="3" stroke-linecap="round"/>
+  <!-- Royal Gala Crown -->
+  <path d="M98 264 L114 146 L166 196 L200 116 L234 196 L286 146 L302 264 Z" fill="url(#gold16)" stroke="#5E3505" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="98" y="258" width="204" height="32" rx="10" fill="url(#gold16)" stroke="#5E3505" stroke-width="3.5"/>
+  <circle cx="200" cy="112" r="11" fill="#FFF9D6" stroke="#9A5B0B" stroke-width="3"/>
+  <circle cx="112" cy="142" r="9.5" fill="#FFF9D6" stroke="#9A5B0B" stroke-width="3"/>
+  <circle cx="288" cy="142" r="9.5" fill="#FFF9D6" stroke="#9A5B0B" stroke-width="3"/>
+  <!-- Jewels -->
+  <path d="M200 198 L214 218 L200 238 L186 218 Z" fill="#E63946" stroke="#FFF4B8" stroke-width="2"/>
+  <circle cx="148" cy="228" r="8" fill="#1E9E68" stroke="#FFF4B8" stroke-width="2"/>
+  <circle cx="252" cy="228" r="8" fill="#1E9E68" stroke="#FFF4B8" stroke-width="2"/>
+  <rect x="28" y="28" width="68" height="34" rx="17" fill="#180F04" fill-opacity="0.88" stroke="url(#gold16)" stroke-width="1.8"/>
+  <text x="62" y="51" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#FFE699">#16</text>
+</svg>

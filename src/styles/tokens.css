@@ -1,51 +1,94 @@
 /* ==========================================================================
-   Operación Temazo: Edición Navidad — Design Tokens
-   Paleta editorial de gala navideña invernal para Twitch (ImArixu)
+   Operación Temazo: Edición Navidad — Design Tokens, Reset & Core Utilities
+   Gala navideña interactiva para ImArixu (Twitch · 100% Static · 60 FPS)
    ========================================================================== */
 
 :root {
-  /* Fondos noche invernal */
-  --bg-night-deep: #060e12;
-  --bg-night: #0a171c;
-  --bg-card: #102229;
-  --bg-card-elevated: #152d36;
-  --bg-glass: rgba(12, 27, 33, 0.84);
-  --bg-glass-strong: rgba(7, 17, 22, 0.94);
-  --bg-surface-soft: rgba(21, 45, 54, 0.56);
+  /* ------------------------------------------------------------------------
+     1. Paleta Noche Invernal & Fondos
+     ------------------------------------------------------------------------ */
+  --bg-night-deep: #050d14;
+  --bg-night: #08141c;
+  --bg-pine: #0b211a;
+  --bg-burgundy: #240912;
 
-  /* Verdes abeto aterciopelados */
-  --pine-dark: #0c2e23;
-  --pine-mid: #134a38;
-  --pine-bright: #1e6f54;
-  --pine-glow: rgba(30, 111, 84, 0.34);
+  --bg-card: rgba(11, 24, 34, 0.84);
+  --bg-card-solid: #0c1b26;
+  --bg-card-elevated: rgba(16, 33, 45, 0.9);
+  --bg-glass: rgba(9, 21, 30, 0.72);
+  --bg-glass-strong: rgba(5, 13, 20, 0.9);
+  --bg-surface-soft: rgba(18, 38, 50, 0.52);
+  --bg-scrim: rgba(3, 8, 13, 0.78);
 
-  /* Rojos rubí / vino profundos */
-  --crimson-dark: #5c101d;
-  --crimson-mid: #8b1a2d;
-  --crimson-bright: #c42843;
-  --crimson-glow: rgba(196, 40, 67, 0.32);
+  /* ------------------------------------------------------------------------
+     2. Acentos Festivos de Gala
+     ------------------------------------------------------------------------ */
+  /* Oro champán cálido */
+  --gold-bright: #f4d58d;
+  --gold: #d9a94e;
+  --gold-dim: #9e7328;
+  --gold-soft: rgba(244, 213, 141, 0.14);
+  --gold-glow: rgba(217, 169, 78, 0.34);
 
-  /* Dorados champán cálidos */
-  --gold-dim: #9c7635;
-  --gold: #d9b25f;
-  --gold-bright: #f5db96;
-  --gold-glow: rgba(217, 178, 95, 0.32);
-  --champagne: #ead8b1;
-  --champagne-glow: rgba(234, 216, 177, 0.28);
+  /* Carmesí rubí */
+  --crimson-bright: #d92d4b;
+  --crimson: #941b31;
+  --crimson-dark: #4f0c1a;
+  --crimson-soft: rgba(217, 45, 75, 0.16);
+  --crimson-glow: rgba(217, 45, 75, 0.34);
 
-  /* Textos legibles */
-  --text-ivory: #faf5ea;
-  --text-warm: #dcd2bf;
-  --text-muted: #98a9ad;
+  /* Esmeralda navideña */
+  --emerald-bright: #22a06b;
+  --emerald: #145c40;
+  --emerald-dark: #0b211a;
+  --emerald-soft: rgba(34, 160, 107, 0.16);
+  --emerald-glow: rgba(34, 160, 107, 0.32);
 
-  /* Bordes y filigranas */
-  --border-subtle: rgba(250, 245, 234, 0.09);
-  --border-gold: rgba(217, 178, 95, 0.24);
-  --border-gold-strong: rgba(245, 219, 150, 0.58);
-  --border-crimson: rgba(196, 40, 67, 0.42);
-  --border-pine: rgba(30, 111, 84, 0.46);
+  /* Violeta Twitch */
+  --twitch-bright: #b98cff;
+  --twitch: #9146ff;
+  --twitch-dark: #5a22b5;
+  --twitch-soft: rgba(145, 70, 255, 0.18);
+  --twitch-glow: rgba(145, 70, 255, 0.36);
 
-  /* Escala de espaciados generosos */
+  /* Metales de Podio */
+  --silver-bright: #eef3f8;
+  --silver: #b5c3d1;
+  --silver-dim: #6f8091;
+  --bronze-bright: #f0b885;
+  --bronze: #c67c46;
+  --bronze-dim: #7c4720;
+
+  /* ------------------------------------------------------------------------
+     3. Textos Marfil Nítidos
+     ------------------------------------------------------------------------ */
+  --text-ivory: #fbf7ef;
+  --text-warm: #ddd3c2;
+  --text-muted: #96a8b0;
+  --text-inverse: #071118;
+
+  /* ------------------------------------------------------------------------
+     4. Bordes & Filigranas
+     ------------------------------------------------------------------------ */
+  --border-subtle: rgba(251, 247, 239, 0.1);
+  --border-medium: rgba(251, 247, 239, 0.18);
+  --border-gold: rgba(217, 169, 78, 0.3);
+  --border-gold-strong: rgba(244, 213, 141, 0.65);
+  --border-crimson: rgba(217, 45, 75, 0.42);
+  --border-emerald: rgba(34, 160, 107, 0.44);
+  --border-twitch: rgba(185, 140, 255, 0.45);
+
+  /* ------------------------------------------------------------------------
+     5. Tipografía Editorial de Gala
+     ------------------------------------------------------------------------ */
+  --font-display: 'Cinzel Decorative', 'Playfair Display', Georgia, serif;
+  --font-editorial: 'Playfair Display', Georgia, serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* ------------------------------------------------------------------------
+     6. Escala de Espaciados, Radios & Layout
+     ------------------------------------------------------------------------ */
   --space-1: 0.25rem;   /* 4px */
   --space-2: 0.5rem;    /* 8px */
   --space-3: 0.75rem;   /* 12px */
@@ -56,48 +99,496 @@
   --space-8: 2rem;      /* 32px */
   --space-9: 2.5rem;    /* 40px */
   --space-10: 3rem;     /* 48px */
-  --space-11: 3.5rem;   /* 56px */
-  --space-12: 4.5rem;   /* 72px */
+  --space-11: 3.75rem;  /* 60px */
+  --space-12: 5rem;     /* 80px */
 
-  /* Radios */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 22px;
-  --radius-2xl: 28px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-2xl: 30px;
   --radius-pill: 9999px;
 
-  /* Sombras editoriales */
-  --shadow-sm: 0 4px 14px rgba(2, 6, 9, 0.36);
-  --shadow-md: 0 12px 30px rgba(2, 6, 9, 0.48);
-  --shadow-lg: 0 24px 56px rgba(1, 5, 8, 0.68);
+  --container-max: 1320px;
+  --container-gutter: clamp(1rem, 3vw, 2.5rem);
+  --section-gap: clamp(3rem, 6vw, 5.25rem);
+
+  /* ------------------------------------------------------------------------
+     7. Sombras Estáticas (sin animar box-shadow)
+     ------------------------------------------------------------------------ */
+  --shadow-sm: 0 4px 16px rgba(2, 7, 12, 0.42);
+  --shadow-md: 0 12px 32px rgba(2, 7, 12, 0.56);
+  --shadow-lg: 0 24px 64px rgba(1, 5, 10, 0.72);
   --shadow-gold:
-    0 0 0 1px rgba(217, 178, 95, 0.22),
-    0 12px 32px rgba(217, 178, 95, 0.14),
-    0 18px 42px rgba(2, 6, 9, 0.54);
+    0 0 0 1px rgba(244, 213, 141, 0.28),
+    0 14px 36px rgba(217, 169, 78, 0.16),
+    0 18px 44px rgba(2, 7, 12, 0.58);
   --shadow-gold-strong:
-    0 0 0 1px rgba(245, 219, 150, 0.52),
-    0 0 34px rgba(217, 178, 95, 0.24),
-    0 20px 46px rgba(2, 6, 9, 0.64);
-  --shadow-inset-gold: inset 0 1px 0 rgba(245, 219, 150, 0.22);
+    0 0 0 1px rgba(244, 213, 141, 0.56),
+    0 0 36px rgba(217, 169, 78, 0.24),
+    0 22px 52px rgba(2, 7, 12, 0.68);
+  --shadow-crimson:
+    0 0 0 1px rgba(217, 45, 75, 0.34),
+    0 14px 34px rgba(148, 27, 49, 0.24),
+    0 18px 40px rgba(2, 7, 12, 0.54);
+  --shadow-emerald:
+    0 0 0 1px rgba(34, 160, 107, 0.34),
+    0 14px 34px rgba(20, 92, 64, 0.24),
+    0 18px 40px rgba(2, 7, 12, 0.54);
+  --shadow-twitch:
+    0 0 0 1px rgba(185, 140, 255, 0.38),
+    0 14px 34px rgba(145, 70, 255, 0.24),
+    0 18px 40px rgba(2, 7, 12, 0.56);
+  --shadow-inset-light: inset 0 1px 0 rgba(251, 247, 239, 0.14);
 
-  /* Capas z-index */
-  --z-snow: 1;
+  /* ------------------------------------------------------------------------
+     8. Capas Z-Index
+     ------------------------------------------------------------------------ */
+  --z-backdrop: 0;
+  --z-floaters: 2;
   --z-content: 10;
-  --z-header: 30;
-  --z-modal: 60;
-  --z-voting: 70;
-  --z-toast: 85;
-  --z-stars: 90;
+  --z-floating-social: 40;
+  --z-modal: 100;
+  --z-twitch: 120;
+  --z-toast: 140;
+  --z-stars: 9990;
 
-  /* Layout */
-  --container-max: 1400px;
-  --container-gutter: clamp(1rem, 2.8vw, 2.5rem);
+  /* ------------------------------------------------------------------------
+     9. Curvas y Tiempos
+     ------------------------------------------------------------------------ */
+  --ease-gala: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+  --duration-slow: 460ms;
+}
 
-  /* Curvas y tiempos */
-  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --duration-fast: 180ms;
-  --duration-base: 300ms;
-  --duration-slow: 520ms;
+/* ==========================================================================
+   Reset Moderno & Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-ivory);
+  background-color: var(--bg-night-deep);
+  background-image:
+    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(11, 33, 26, 0.68), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 100% 10%, rgba(36, 9, 18, 0.55), transparent 60%),
+    linear-gradient(180deg, #050d14 0%, #08141c 42%, #061118 76%, #050d14 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(217, 169, 78, 0.34);
+  color: var(--text-ivory);
+}
+
+/* Scrollbar elegante */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(5, 13, 20, 0.9);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(217, 169, 78, 0.45), rgba(148, 27, 49, 0.45));
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--bg-night-deep);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(244, 213, 141, 0.68), rgba(217, 45, 75, 0.62));
+}
+
+/* ==========================================================================
+   Utilidades Tipográficas & Accesibilidad
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-gold {
+  color: var(--gold-bright);
+}
+
+.text-crimson {
+  color: var(--crimson-bright);
+}
+
+.text-emerald {
+  color: var(--emerald-bright);
+}
+
+.text-twitch {
+  color: var(--twitch-bright);
+}
+
+/* ==========================================================================
+   Illuminated Corners Utility (.illuminated-box)
+   Esquinas luminosas de gala navideña (dorado · carmesí · esmeralda)
+   Soporta tanto pseudo-elementos automáticos como .corner-glow--tl/tr/bl/br
+   ========================================================================== */
+
+.illuminated-box {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(244, 213, 141, 0.13), transparent 34%),
+    radial-gradient(circle at 100% 0%, rgba(217, 45, 75, 0.11), transparent 34%),
+    radial-gradient(circle at 0% 100%, rgba(34, 160, 107, 0.1), transparent 36%),
+    radial-gradient(circle at 100% 100%, rgba(244, 213, 141, 0.1), transparent 34%),
+    var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md), var(--shadow-inset-light);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Corchetes L superiores (izquierda dorado, derecha carmesí-dorado) */
+.illuminated-box::before,
+.illuminated-box::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.illuminated-box::before {
+  background:
+    linear-gradient(90deg, var(--gold-bright), transparent) top left / 44px 2px no-repeat,
+    linear-gradient(180deg, var(--gold-bright), transparent) top left / 2px 44px no-repeat,
+    linear-gradient(270deg, var(--crimson-bright), transparent) top right / 44px 2px no-repeat,
+    linear-gradient(180deg, var(--crimson-bright), transparent) top right / 2px 44px no-repeat;
+  opacity: 0.92;
+}
+
+/* Corchetes L inferiores (izquierda esmeralda, derecha dorado) */
+.illuminated-box::after {
+  background:
+    linear-gradient(90deg, var(--emerald-bright), transparent) bottom left / 44px 2px no-repeat,
+    linear-gradient(0deg, var(--emerald-bright), transparent) bottom left / 2px 44px no-repeat,
+    linear-gradient(270deg, var(--gold-bright), transparent) bottom right / 44px 2px no-repeat,
+    linear-gradient(0deg, var(--gold-bright), transparent) bottom right / 2px 44px no-repeat;
+  opacity: 0.88;
+}
+
+/* Nodos explícitos opcionales para esquinas luminosas reforzadas */
+.corner-glow {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.corner-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+}
+
+.corner-glow--tl {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--gold-bright);
+  border-left: 2px solid var(--gold-bright);
+  border-top-left-radius: var(--radius-md);
+  box-shadow: -2px -2px 14px rgba(244, 213, 141, 0.36);
+}
+
+.corner-glow--tr {
+  top: -1px;
+  right: -1px;
+  border-top: 2px solid var(--crimson-bright);
+  border-right: 2px solid var(--crimson-bright);
+  border-top-right-radius: var(--radius-md);
+  box-shadow: 2px -2px 14px rgba(217, 45, 75, 0.34);
+}
+
+.corner-glow--bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 2px solid var(--emerald-bright);
+  border-left: 2px solid var(--emerald-bright);
+  border-bottom-left-radius: var(--radius-md);
+  box-shadow: -2px 2px 14px rgba(34, 160, 107, 0.34);
+}
+
+.corner-glow--br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--gold-bright);
+  border-right: 2px solid var(--gold-bright);
+  border-bottom-right-radius: var(--radius-md);
+  box-shadow: 2px 2px 14px rgba(244, 213, 141, 0.34);
+}
+
+/* ==========================================================================
+   Sistema de Botones (.btn)
+   ========================================================================== */
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 42px;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 1.1;
+  white-space: nowrap;
+  border: 1px solid var(--border-medium);
+  background: rgba(16, 33, 45, 0.78);
+  color: var(--text-ivory);
+  box-shadow: var(--shadow-sm), var(--shadow-inset-light);
+  transition:
+    transform var(--duration-fast) var(--ease-gala),
+    opacity var(--duration-fast) var(--ease-gala),
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+  overflow: hidden;
+  user-select: none;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn--gold {
+  background: linear-gradient(135deg, #f4d58d 0%, #d9a94e 52%, #b5832c 100%);
+  color: var(--text-inverse);
+  border-color: rgba(255, 243, 209, 0.65);
+  font-weight: 700;
+  box-shadow: var(--shadow-gold);
+}
+
+.btn--gold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 80%
+  );
+  transform: translate3d(-130%, 0, 0);
+  pointer-events: none;
+}
+
+.btn--gold:hover:not(:disabled)::after {
+  animation: gala-sheen-sweep 720ms var(--ease-gala) forwards;
+}
+
+.btn--crimson {
+  background: linear-gradient(135deg, #d92d4b 0%, #a51e37 58%, #771226 100%);
+  color: var(--text-ivory);
+  border-color: rgba(255, 160, 178, 0.42);
+  box-shadow: var(--shadow-crimson);
+}
+
+.btn--crimson:hover:not(:disabled) {
+  border-color: rgba(255, 194, 206, 0.68);
+}
+
+.btn--emerald {
+  background: linear-gradient(135deg, #22a06b 0%, #16724c 58%, #0e4a32 100%);
+  color: var(--text-ivory);
+  border-color: rgba(132, 240, 191, 0.36);
+  box-shadow: var(--shadow-emerald);
+}
+
+.btn--emerald:hover:not(:disabled) {
+  border-color: rgba(168, 250, 212, 0.65);
+}
+
+.btn--twitch {
+  background: linear-gradient(135deg, #a76bff 0%, #9146ff 55%, #6928cf 100%);
+  color: var(--text-ivory);
+  border-color: rgba(215, 189, 255, 0.46);
+  box-shadow: var(--shadow-twitch);
+}
+
+.btn--twitch:hover:not(:disabled) {
+  border-color: rgba(232, 214, 255, 0.72);
+}
+
+.btn--glass {
+  background: rgba(12, 27, 38, 0.64);
+  color: var(--text-ivory);
+  border-color: var(--border-gold);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.btn--glass:hover:not(:disabled) {
+  background: rgba(20, 42, 58, 0.84);
+  border-color: var(--border-gold-strong);
+}
+
+.btn--sm {
+  min-height: 34px;
+  padding: 0.42rem 0.88rem;
+  font-size: 0.8rem;
+  gap: 0.38rem;
+}
+
+.btn--lg {
+  min-height: 52px;
+  padding: 0.85rem 1.85rem;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+}
+
+.btn--icon {
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0.45rem;
+  border-radius: 50%;
+}
+
+/* ==========================================================================
+   Toast Banner (.toast-banner)
+   ========================================================================== */
+
+.toast-banner {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(1rem, 3vw, 2rem);
+  transform: translate3d(-50%, 0, 0);
+  z-index: var(--z-toast);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  max-width: min(92vw, 540px);
+  padding: 0.8rem 1.35rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-gold-strong);
+  color: var(--text-ivory);
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-gold-strong);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: toast-enter 280ms var(--ease-gala) both;
+}
+
+.toast-banner--crimson {
+  border-color: var(--border-crimson);
+  box-shadow: var(--shadow-crimson);
+}
+
+.toast-banner--emerald {
+  border-color: var(--border-emerald);
+  box-shadow: var(--shadow-emerald);
+}
+
+.toast-banner--twitch {
+  border-color: var(--border-twitch);
+  box-shadow: var(--shadow-twitch);
 }

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <radialGradient id="g05" cx="50%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#1E4E79"/>
+      <stop offset="55%" stop-color="#0D2340"/>
+      <stop offset="100%" stop-color="#050E1C"/>
+    </radialGradient>
+    <linearGradient id="ice05" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="gold05" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5C2"/>
+      <stop offset="100%" stop-color="#D99B26"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="24" fill="url(#g05)"/>
+  <rect x="16" y="16" width="368" height="368" rx="16" stroke="url(#gold05)" stroke-opacity="0.4" stroke-width="2"/>
+  <circle cx="200" cy="204" r="118" stroke="#7DD3FC" stroke-opacity="0.25" stroke-width="2"/>
+  <!-- 6-axis Snowflake -->
+  <g stroke="url(#ice05)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="200" y1="94" x2="200" y2="314"/>
+    <line x1="105" y1="149" x2="295" y2="259"/>
+    <line x1="295" y1="149" x2="105" y2="259"/>
+    <!-- Tips -->
+    <path d="M180 120 L200 138 L220 120"/>
+    <path d="M180 288 L200 270 L220 288"/>
+    <path d="M118 178 L142 170 L138 145"/>
+    <path d="M282 230 L258 238 L262 263"/>
+    <path d="M262 145 L258 170 L282 178"/>
+    <path d="M138 263 L142 238 L118 230"/>
+  </g>
+  <polygon points="200,164 234,184 234,224 200,244 166,224 166,184" fill="#0B223D" stroke="url(#gold05)" stroke-width="4"/>
+  <circle cx="200" cy="204" r="14" fill="url(#gold05)"/>
+  <circle cx="88" cy="108" r="3" fill="#E0F2FE"/>
+  <circle cx="320" cy="116" r="4" fill="#E0F2FE"/>
+  <circle cx="308" cy="314" r="3" fill="#BAE6FD"/>
+  <rect x="28" y="28" width="68" height="34" rx="17" fill="#071529" fill-opacity="0.85" stroke="url(#gold05)" stroke-width="1.8"/>
+  <text x="62" y="51" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800" fill="#FFE699">#05</text>
+</svg>

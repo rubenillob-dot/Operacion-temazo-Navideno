@@ -1,151 +1,289 @@
 /* ==========================================================================
-   Operación Temazo: Edición Navidad — Animaciones GPU (60 FPS: transform & opacity)
+   Operación Temazo: Edición Navidad — 60 FPS GPU-Only Animations
+   Solo se animan `transform` y `opacity` (sin box-shadow ni filter animados)
    ========================================================================== */
 
-@keyframes snowfall {
+/* Barrido de brillo metálico sobre insignias y botones dorados */
+@keyframes gala-sheen-sweep {
+  0% {
+    transform: translate3d(-135%, 0, 0) skewX(-18deg);
+  }
+  100% {
+    transform: translate3d(235%, 0, 0) skewX(-18deg);
+  }
+}
+
+/* Brillo periódico suave en la píldora principal del header */
+@keyframes badge-sheen-loop {
+  0%,
+  72% {
+    transform: translate3d(-140%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+  76% {
+    opacity: 0.9;
+  }
+  96% {
+    transform: translate3d(240%, 0, 0) skewX(-20deg);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(240%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+/* Deriva suave de las luces ambientales en las esquinas */
+@keyframes orb-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+    opacity: 0.92;
+  }
+}
+
+@keyframes orb-float-reverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+    opacity: 0.68;
+  }
+  50% {
+    transform: translate3d(-16px, 16px, 0) scale(0.96);
+    opacity: 0.88;
+  }
+}
+
+/* Caída sutil de copos de nieve y notas musicales (♪ ♫ ❄ ✦) */
+@keyframes ambient-floater-fall {
   0% {
     transform: translate3d(0, -10vh, 0) rotate(0deg);
     opacity: 0;
   }
-  10% {
-    opacity: var(--flake-opacity, 0.55);
+  12% {
+    opacity: var(--floater-opacity, 0.32);
   }
-  50% {
-    transform: translate3d(var(--flake-drift, 18px), 48vh, 0) rotate(140deg);
-    opacity: var(--flake-opacity, 0.55);
-  }
-  90% {
-    opacity: var(--flake-opacity, 0.55);
+  86% {
+    opacity: var(--floater-opacity, 0.32);
   }
   100% {
-    transform: translate3d(calc(var(--flake-drift, 18px) * -0.4), 108vh, 0) rotate(300deg);
+    transform: translate3d(var(--floater-drift, 32px), 112vh, 0)
+      rotate(var(--floater-rot, 160deg));
     opacity: 0;
   }
 }
 
-@keyframes sparkleTwinkle {
+/* Pulso GPU para sellos navideños, estrellas y coronas */
+@keyframes festive-pulse {
   0%,
   100% {
-    opacity: 0.14;
-    transform: scale(0.75) rotate(0deg);
+    transform: scale(1);
+    opacity: 0.86;
   }
   50% {
-    opacity: 0.72;
-    transform: scale(1.12) rotate(45deg);
+    transform: scale(1.08);
+    opacity: 1;
   }
 }
 
-@keyframes cardStageReveal {
+/* Destello de estrellas en el título y banner EMPECEMOS */
+@keyframes star-twinkle {
+  0%,
+  100% {
+    transform: scale(0.84) rotate(0deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.16) rotate(14deg);
+    opacity: 1;
+  }
+}
+
+/* Barrido luminoso del título y del banner EMPECEMOS (GPU-only) */
+@keyframes title-highlight-glide {
   0% {
+    transform: translate3d(-120%, 0, 0);
     opacity: 0;
-    transform: translate3d(0, 10px, 0) scale(0.965);
+  }
+  18% {
+    opacity: 0.65;
   }
   55% {
-    opacity: 1;
-    transform: translate3d(0, -2px, 0) scale(1.01);
+    transform: translate3d(120%, 0, 0);
+    opacity: 0;
   }
   100% {
+    transform: translate3d(120%, 0, 0);
+    opacity: 0;
+  }
+}
+
+/* Revelado paso a paso de tarjeta navideña */
+@keyframes song-card-reveal {
+  0% {
+    transform: scale(0.96) translate3d(0, 10px, 0);
+    opacity: 0.55;
+  }
+  65% {
+    transform: scale(1.015) translate3d(0, -2px, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+/* Entrada de modales */
+@keyframes modal-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-dialog-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.97);
+  }
+  to {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
-@keyframes ribbonUnwrap {
-  0% {
+/* Entrada de Toast Banner */
+@keyframes toast-enter {
+  from {
     opacity: 0;
-    transform: translate3d(-130%, 0, 0) skewX(-22deg);
+    transform: translate3d(-50%, 16px, 0) scale(0.96);
   }
-  30% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(160%, 0, 0) skewX(-22deg);
-  }
-}
-
-@keyframes sparkleBurst {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 0, 0) scale(0.35) rotate(0deg);
-  }
-  25% {
+  to {
     opacity: 1;
-    transform: translate3d(calc(var(--burst-x, 0px) * 0.45), calc(var(--burst-y, 0px) * 0.45), 0)
-      scale(1.15) rotate(40deg);
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(var(--burst-x, 0px), var(--burst-y, 0px), 0) scale(0.2) rotate(110deg);
+    transform: translate3d(-50%, 0, 0) scale(1);
   }
 }
 
-@keyframes gentleFloat {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -4px, 0);
-  }
-}
-
-@keyframes pulseOpacity {
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-@keyframes liveBeacon {
+/* Pulso del indicador de conexión Twitch en directo */
+@keyframes live-dot-ring {
   0% {
     transform: scale(1);
-    opacity: 0.85;
-  }
-  70% {
-    transform: scale(2.1);
-    opacity: 0;
+    opacity: 0.78;
   }
   100% {
-    transform: scale(2.1);
+    transform: scale(2.35);
     opacity: 0;
   }
 }
 
-@keyframes modalFadeIn {
-  from {
+/* Entrada de último votante y feed de Twitch */
+@keyframes voter-pop-in {
+  0% {
     opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.96);
   }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes modalSlideUp {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 18px, 0) scale(0.985);
-  }
-  to {
+  100% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
+/* Estrellas flotantes de colores del chat de Twitch (GPU-only) */
+@keyframes chat-star-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 16px, 0) scale(0.42) rotate(-16deg);
+  }
+  14% {
+    opacity: 1;
+    transform: translate3d(
+        calc(-50% + var(--star-drift-x, 12px) * 0.25),
+        -26px,
+        0
+      )
+      scale(var(--star-scale, 1.08))
+      rotate(var(--star-rot, 6deg));
+  }
+  74% {
+    opacity: 0.96;
+    transform: translate3d(
+        calc(-50% + var(--star-drift-x, 12px) * 0.8),
+        calc(var(--star-rise, -240px) * 0.78),
+        0
+      )
+      scale(1)
+      rotate(var(--star-rot, -8deg));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(
+        calc(-50% + var(--star-drift-x, 12px)),
+        var(--star-rise, -240px),
+        0
+      )
+      scale(0.76)
+      rotate(calc(var(--star-rot, 10deg) * 1.4));
+  }
+}
+
+/* Celebración de ganador (destellos flotantes GPU) */
+@keyframes winner-sparkle-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.18);
+    opacity: 1;
+  }
+}
+
+/* Pulso sutil para el número final de cuenta atrás (<= 5s) */
+@keyframes countdown-urgent-tick {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.09);
+  }
+}
+
+/* ==========================================================================
+   Accesibilidad: Preferencia de Movimiento Reducido
+   ========================================================================== */
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 
-  .snow-overlay {
-    display: none !important;
+  .ambient-orb,
+  .ambient-floater,
+  .gala-badge::after,
+  .gala-title::after,
+  .empecemos-banner__text::after,
+  .chat-star-node {
+    animation: none !important;
+  }
+
+  .ambient-floaters {
+    display: none;
   }
 }
