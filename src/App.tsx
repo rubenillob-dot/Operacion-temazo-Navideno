@@ -7,7 +7,6 @@ import { ChatStarsOverlay } from './components/ChatStarsOverlay';
 import { CreditsSection } from './components/CreditsSection';
 import { EmpecemosBanner } from './components/EmpecemosBanner';
 import { FinalPhaseSection } from './components/FinalPhaseSection';
-import { HallOfFame } from './components/HallOfFame';
 import { Header } from './components/Header';
 import { InstructionsSection } from './components/InstructionsSection';
 import { LyricsModal } from './components/LyricsModal';
@@ -181,10 +180,7 @@ export function App() {
         <Header channel={voting.channel} twitchStatus={voting.connectionStatus} />
 
         <main>
-          {/* 2. Salón de la Fama (Podio 1º, 2º, 3º) */}
-          <HallOfFame entries={gala.podiumEntries} source={gala.podiumSource} />
-
-          {/* 3. Controles superiores (Volumen general y efectos) */}
+          {/* Controles superiores (Volumen general y efectos) */}
           <TopControls
             floatersEnabled={floatersEnabled}
             onToggleFloaters={() => setFloatersEnabled((prev) => !prev)}
