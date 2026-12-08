@@ -19,6 +19,7 @@ import { useCountdown, type UseCountdownReturn } from './useCountdown';
 export interface StartVotingRoundOptions {
   mode?: ScoringMode;
   target?: VoteTarget;
+  targetSongId?: string | null;
   label?: string;
   duration?: number;
 }
@@ -191,6 +192,7 @@ export interface UseTwitchVotingReturn {
   setVoteMode: (mode: ScoringMode) => void;
   voteTarget: VoteTarget;
   setVoteTarget: (target: VoteTarget) => void;
+  voteSongId: string | null;
   voteContextLabel: string;
   setVoteContextLabel: (label: string) => void;
   uniquePerUser: boolean;
@@ -224,6 +226,7 @@ export function useTwitchVoting(): UseTwitchVotingReturn {
   const [isVotingOpen, setIsVotingOpen] = useState<boolean>(false);
   const [voteMode, setVoteModeState] = useState<ScoringMode>('rating-1-10');
   const [voteTarget, setVoteTargetState] = useState<VoteTarget>('songA');
+  const [voteSongId, setVoteSongId] = useState<string | null>(null);
   const [voteContextLabel, setVoteContextLabel] = useState<string>('Votación en directo del chat');
   const [uniquePerUser, setUniquePerUser] = useState<boolean>(true);
   const [alwaysSpawnStars, setAlwaysSpawnStars] = useState<boolean>(true);
@@ -469,12 +472,15 @@ export function useTwitchVoting(): UseTwitchVotingReturn {
     (nextTarget: VoteTarget) => {
       setVoteTargetState(nextTarget);
       voteTargetRef.current = nextTarget;
+      if (nextTarget !== 'song') {
+        setVoteSongId(null);
+      }
       if (nextTarget === 'duel-1-2' && voteModeRef.current !== 'duel-1-2') {
         setVoteModeState('duel-1-2');
         voteModeRef.current = 'duel-1-2';
         resetLedger('duel-1-2');
       } else if (
-        (nextTarget === 'songA' || nextTarget === 'songB') &&
+        (nextTarget === 'songA' || nextTarget === 'songB' || nextTarget === 'song') &&
         voteModeRef.current !== 'rating-1-10'
       ) {
         setVoteModeState('rating-1-10');
@@ -502,7 +508,11 @@ export function useTwitchVoting(): UseTwitchVotingReturn {
       if (!resolvedMode) {
         if (options?.target === 'duel-1-2') {
           resolvedMode = 'duel-1-2';
-        } else if (options?.target === 'songA' || options?.target === 'songB') {
+        } else if (
+          options?.target === 'songA' ||
+          options?.target === 'songB' ||
+          options?.target === 'song'
+        ) {
           resolvedMode = 'rating-1-10';
         } else {
           resolvedMode = voteModeRef.current;
@@ -513,6 +523,7 @@ export function useTwitchVoting(): UseTwitchVotingReturn {
       voteModeRef.current = resolvedMode;
       setVoteTargetState(resolvedTarget);
       voteTargetRef.current = resolvedTarget;
+      setVoteSongId(resolvedTarget === 'song' ? (options?.targetSongId ?? null) : null);
 
       if (options?.label !== undefined) {
         setVoteContextLabel(options.label);
@@ -615,6 +626,7 @@ export function useTwitchVoting(): UseTwitchVotingReturn {
       setVoteMode,
       voteTarget,
       setVoteTarget,
+      voteSongId,
       voteContextLabel,
       setVoteContextLabel,
       uniquePerUser,
@@ -646,6 +658,7 @@ export function useTwitchVoting(): UseTwitchVotingReturn {
       setVoteMode,
       voteTarget,
       setVoteTarget,
+      voteSongId,
       voteContextLabel,
       uniquePerUser,
       toggleUniquePerUser,

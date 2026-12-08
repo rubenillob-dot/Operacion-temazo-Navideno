@@ -1,6 +1,16 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, MouseEvent } from 'react';
-import { CheckCircle2, Pencil, RotateCcw, Sparkles, Youtube } from 'lucide-react';
+import {
+  CheckCircle2,
+  Crown,
+  ExternalLink,
+  Music2,
+  Pencil,
+  Radio,
+  RotateCcw,
+  Sparkles,
+  Youtube,
+} from 'lucide-react';
 import type { OrnamentType, Song } from '../types/tournament';
 
 export interface ChristmasSongCardProps {
@@ -8,6 +18,30 @@ export interface ChristmasSongCardProps {
   onAdvanceReveal: (songId: string) => void;
   onRevertReveal: (songId: string) => void;
   onEditSong?: (song: Song) => void;
+  onSetAriScore?: (songId: string, score: number) => void;
+  onRequestTwitchVote?: (song: Song) => void;
+  isTwitchVotingLive?: boolean;
+}
+
+const ARI_QUICK_SCORES = [5, 6, 7, 8, 9, 10] as const;
+
+function getSafeExternalUrl(rawUrl?: string): string | null {
+  const trimmed = rawUrl?.trim();
+  if (!trimmed) {
+    return null;
+  }
+
+  const candidate = /^(www\.)?suno\.(com|ai)\b/i.test(trimmed) ? `https://${trimmed}` : trimmed;
+
+  try {
+    const parsed = new URL(candidate);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
 }
 
 type BurstStyle = CSSProperties & {
@@ -195,8 +229,12 @@ export const ChristmasSongCard = memo(function ChristmasSongCard({
   onAdvanceReveal,
   onRevertReveal,
   onEditSong,
+  onSetAriScore,
+  onRequestTwitchVote,
+  isTwitchVotingLive = false,
 }: ChristmasSongCardProps) {
   const [justRevealed, setJustRevealed] = useState(false);
+  const [isAriPickerOpen, setIsAriPickerOpen] = useState(false);
   const previousStageRef = useRef(song.revealStage);
 
   useEffect(() => {
@@ -216,9 +254,40 @@ export const ChristmasSongCard = memo(function ChristmasSongCard({
 
   const slotLabel = `#${String(song.slotNumber).padStart(2, '0')}`;
   const isInteractive = song.revealStage < 3;
+  const discordAuthor = song.discordAuthor?.trim() || song.artist;
+  const accessibleSubject = song.revealStage === 3 ? song.title : `Casilla ${slotLabel}`;
 
+  const ariScore =
+    typeof song.ariScore === 'number' && Number.isFinite(song.ariScore) ? song.ariScore : null;
+  const chatAvg =
+    typeof song.chatAvg === 'number' && Number.isFinite(song.chatAvg) ? song.chatAvg : null;
+  const hasAnyScore = ariScore !== null || chatAvg !== null;
+
+  const ariWeighted = ariScore !== null ? (ariScore / 10) * 60 : 0;
+  const chatWeighted = chatAvg !== null ? (chatAvg / 10) * 40 : 0;
+  const totalWeighted = ariWeighted + chatWeighted;
+
+  const ariButtonLabel = ariScore !== null ? `ARI · ${ariScore.toFixed(1)}` : 'ARI 60%';
+  const twitchButtonLabel = isTwitchVotingLive
+    ? 'EN VIVO 30s'
+    : chatAvg !== null
+      ? `TWITCH · ${chatAvg.toFixed(1)}`
+      : 'TWITCH 40%';
+
+  const ariButtonAriaLabel =
+    ariScore !== null
+      ? `Nota de Ari para ${accessibleSubject}: ${ariScore.toFixed(1)} sobre 10. Pulsar para ajustar`
+      : `Votar nota de Ari (60%) para ${accessibleSubject}`;
+
+  const twitchButtonAriaLabel = isTwitchVotingLive
+    ? `Votación de Twitch en vivo (30 segundos) para ${accessibleSubject}`
+    : chatAvg !== null
+      ? `Votación de Twitch (40%) para ${accessibleSubject}: media ${chatAvg.toFixed(1)}. Pulsar para votar de nuevo`
+      : `Abrir votación de Twitch 40% (30 segundos) para ${accessibleSubject}`;
+
+  const safeSunoHref = getSafeExternalUrl(song.sunoUrl);
   const youtubeHref = `https://www.youtube.com/results?search_query=${encodeURIComponent(
-    song.youtubeQuery?.trim() || `${song.artist} ${song.title}`,
+    song.youtubeQuery?.trim() || `${discordAuthor} ${song.title}`,
   )}`;
 
   const handleCardClick = () => {
@@ -228,7 +297,7 @@ export const ChristmasSongCard = memo(function ChristmasSongCard({
   };
 
   const handleCardKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    if (!isInteractive) {
+    if (!isInteractive || event.target !== event.currentTarget) {
       return;
     }
     if (event.key === 'Enter' || event.key === ' ') {
@@ -247,18 +316,36 @@ export const ChristmasSongCard = memo(function ChristmasSongCard({
     onEditSong?.(song);
   };
 
-  const handleYoutubeClick = (event: MouseEvent<HTMLAnchorElement>) => {
+  const handleExternalLinkClick = (event: MouseEvent<HTMLAnchorElement>) => {
     event.stopPropagation();
+  };
+
+  const handleVotingContainerClick = (event: MouseEvent<HTMLDivElement>) => {
+    event.stopPropagation();
+  };
+
+  const handleVotingContainerKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    event.stopPropagation();
+  };
+
+  const handleToggleAriPicker = (event: MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    setIsAriPickerOpen((prev) => !prev);
+  };
+
+  const handleTwitchVoteClick = (event: MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+    onRequestTwitchVote?.(song);
   };
 
   const ariaLabel =
     song.revealStage === 0
       ? `Casilla ${slotLabel}, oculta. Pulsa para abrir la pista, paso 1 de 3.`
       : song.revealStage === 1
-        ? `Casilla ${slotLabel}, pista revelada. Pulsa para descubrir el artista, paso 2 de 3.`
+        ? `Casilla ${slotLabel}, pista revelada. Pulsa para descubrir el creador de Discord y la nota SUNO AI, paso 2 de 3.`
         : song.revealStage === 2
-          ? `Casilla ${slotLabel}, artista ${song.artist}. Pulsa para revelar el temazo, paso 3 de 3.`
-          : `Casilla ${slotLabel}, temazo revelado: ${song.title} de ${song.artist}.`;
+          ? `Casilla ${slotLabel}, propuesta de Discord de ${discordAuthor}. Pulsa para revelar el temazo, paso 3 de 3.`
+          : `Casilla ${slotLabel}, temazo revelado: ${song.title}, propuesta de ${discordAuthor}.`;
 
   return (
     <article
@@ -397,8 +484,8 @@ export const ChristmasSongCard = memo(function ChristmasSongCard({
         {song.revealStage === 2 && (
           <div className="song-card__stage-2">
             <div>
-              <span className="song-card__artist-label">Artista revelado</span>
-              <h3 className="song-card__artist-name">{song.artist}</h3>
+              <span className="song-card__artist-label">Propuesta de Discord · SUNO AI</span>
+              <h3 className="song-card__artist-name">{discordAuthor}</h3>
             </div>
 
             <div className="song-card__meta-chips">
@@ -407,7 +494,7 @@ export const ChristmasSongCard = memo(function ChristmasSongCard({
             </div>
 
             <div className="song-card__fact-box">
-              <span className="song-card__fact-label">Dato navideño</span>
+              <span className="song-card__fact-label">Nota de Discord</span>
               <p className="song-card__fact-text">{song.funFact}</p>
             </div>
           </div>
@@ -426,7 +513,10 @@ export const ChristmasSongCard = memo(function ChristmasSongCard({
             </div>
 
             <h3 className="song-card__title">{song.title}</h3>
-            <p className="song-card__revealed-artist">{song.artist}</p>
+            <div className="song-card__revealed-author">
+              <span className="song-card__artist-label">Propuesta de Discord · SUNO AI</span>
+              <p className="song-card__revealed-artist">{discordAuthor}</p>
+            </div>
 
             <div className="song-card__meta-chips">
               <span className="song-card__meta-chip song-card__meta-chip--year">{song.year}</span>
@@ -436,7 +526,110 @@ export const ChristmasSongCard = memo(function ChristmasSongCard({
         )}
       </div>
 
-      {/* Pie interactivo / enlace YouTube */}
+      {/* Botones de votación independientes (ARI 60% / TWITCH 40%) */}
+      <div
+        className="song-card__voting"
+        onClick={handleVotingContainerClick}
+        onKeyDown={handleVotingContainerKeyDown}
+      >
+        <div className="song-card__vote-row">
+          <button
+            type="button"
+            data-testid="card-vote-ari"
+            className={`song-card__vote-btn song-card__vote-btn--ari${
+              isAriPickerOpen ? ' is-open' : ''
+            }${ariScore !== null ? ' has-score' : ''}`}
+            onClick={handleToggleAriPicker}
+            aria-expanded={isAriPickerOpen}
+            aria-label={ariButtonAriaLabel}
+          >
+            <Crown size={13} aria-hidden="true" />
+            <span>{ariButtonLabel}</span>
+          </button>
+
+          <button
+            type="button"
+            data-testid="card-vote-twitch"
+            className={`song-card__vote-btn song-card__vote-btn--twitch${
+              isTwitchVotingLive ? ' is-live' : ''
+            }${chatAvg !== null ? ' has-score' : ''}`}
+            onClick={handleTwitchVoteClick}
+            aria-label={twitchButtonAriaLabel}
+          >
+            <Radio size={13} aria-hidden="true" />
+            <span>{twitchButtonLabel}</span>
+          </button>
+        </div>
+
+        {isAriPickerOpen && (
+          <div
+            className="song-card__ari-picker"
+            role="group"
+            aria-label={`Selector de nota de Ari para ${accessibleSubject}`}
+          >
+            <div className="song-card__ari-picker-head">
+              <span className="song-card__ari-picker-title">Nota de Ari (60%)</span>
+              <span className="song-card__ari-picker-value tabular-nums">
+                {ariScore !== null ? `${ariScore.toFixed(1)} / 10` : 'Sin nota'}
+              </span>
+            </div>
+
+            <div className="song-card__ari-quick-row">
+              {ARI_QUICK_SCORES.map((val) => {
+                const isSelected = ariScore !== null && Math.abs(ariScore - val) < 0.01;
+                return (
+                  <button
+                    key={val}
+                    type="button"
+                    className={`song-card__ari-quick-btn${isSelected ? ' is-active' : ''}`}
+                    onClick={() => onSetAriScore?.(song.id, val)}
+                    aria-pressed={isSelected}
+                    aria-label={`Asignar nota ${val} de Ari a ${accessibleSubject}`}
+                  >
+                    {val}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="song-card__ari-slider-row">
+              <input
+                type="range"
+                className="song-card__ari-slider"
+                min={0}
+                max={10}
+                step={0.5}
+                value={ariScore ?? 0}
+                onChange={(event) => onSetAriScore?.(song.id, Number(event.target.value))}
+                aria-label={`Deslizador nota de Ari del 0 al 10 para ${accessibleSubject}`}
+              />
+              <button
+                type="button"
+                className="song-card__ari-done-btn"
+                onClick={() => setIsAriPickerOpen(false)}
+              >
+                Listo
+              </button>
+            </div>
+          </div>
+        )}
+
+        {hasAnyScore && (
+          <div className="song-card__score-strip" aria-live="polite">
+            <span className="song-card__score-total tabular-nums">
+              Total 60/40: {totalWeighted.toFixed(1)}%
+            </span>
+            <span className="song-card__score-detail tabular-nums">
+              Ari {ariWeighted.toFixed(1)}% · Chat {chatWeighted.toFixed(1)}%
+              {typeof song.chatVotes === 'number' && song.chatVotes > 0
+                ? ` (${song.chatVotes})`
+                : ''}
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* Pie interactivo / enlace SUNO AI o YouTube */}
       <footer className="song-card__footer">
         {song.revealStage === 0 && (
           <div className="song-card__prompt">
@@ -447,7 +640,7 @@ export const ChristmasSongCard = memo(function ChristmasSongCard({
 
         {song.revealStage === 1 && (
           <div className="song-card__prompt">
-            <span>Clic para descubrir artista</span>
+            <span>Clic para descubrir creador</span>
             <span className="song-card__stage-tag">Paso 2/3</span>
           </div>
         )}
@@ -462,17 +655,32 @@ export const ChristmasSongCard = memo(function ChristmasSongCard({
         {song.revealStage === 3 && (
           <>
             <span className="song-card__vibe-foot">{song.vibe}</span>
-            <a
-              className="song-card__yt-btn"
-              href={youtubeHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={handleYoutubeClick}
-              aria-label={`Buscar ${song.title} de ${song.artist} en YouTube`}
-            >
-              <Youtube size={14} aria-hidden="true" />
-              <span>YouTube</span>
-            </a>
+            {safeSunoHref ? (
+              <a
+                className="song-card__yt-btn song-card__suno-btn"
+                href={safeSunoHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleExternalLinkClick}
+                aria-label={`Escuchar ${song.title} de ${discordAuthor} en SUNO AI`}
+              >
+                <Music2 size={14} aria-hidden="true" />
+                <span>Escuchar en SUNO AI</span>
+                <ExternalLink size={11} aria-hidden="true" />
+              </a>
+            ) : (
+              <a
+                className="song-card__yt-btn"
+                href={youtubeHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleExternalLinkClick}
+                aria-label={`Buscar ${song.title} de ${discordAuthor} en YouTube`}
+              >
+                <Youtube size={14} aria-hidden="true" />
+                <span>YouTube</span>
+              </a>
+            )}
           </>
         )}
       </footer>

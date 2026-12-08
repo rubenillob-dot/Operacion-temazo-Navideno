@@ -20,19 +20,40 @@ export interface Song {
   slotNumber: number;
   title: string;
   artist: string;
+  /** Usuario o creador que envió la propuesta desde Discord (ej. '@NieveSynth'). */
+  discordAuthor: string;
   year: number;
   genre: string;
   /** Pista misteriosa mostrada en la fase de revelación 1 (clic 1). */
   clue: string;
-  /** Categoría o atmósfera del temazo (ej: "Clásico de Oro", "Pop Navideño", "Rock Festivo"). */
+  /** Categoría o atmósfera del temazo (ej: "Pop Navideño", "Rock Festivo", "Chill Invernal"). */
   vibe: string;
-  /** Curiosidad navideña mostrada en la fase de revelación 2 (clic 2). */
+  /** Nota o historia enviada por Discord sobre cómo se creó en SUNO AI (clic 2). */
   funFact: string;
   ornamentType: OrnamentType;
   accentColor: AccentColor;
   revealStage: RevealStage;
+  /** Enlace opcional a SUNO AI o audio compartido por Discord. */
+  sunoUrl?: string;
+  /** Nota individual de Ari (0..10 → 60%) registrada en el tablero o sincronizada con duelos. */
+  ariScore?: number | null;
+  /** Media individual del chat de Twitch (1..10 → 40%) para esta canción. */
+  chatAvg?: number | null;
+  /** Total de votos individuales del chat registrados para esta canción. */
+  chatVotes?: number;
   /** Consulta sugerida para reproducir o buscar el tema en YouTube durante la gala. */
   youtubeQuery?: string;
+}
+
+/** Entrada simplificada para importar propuestas navideñas en bloque desde Discord. */
+export interface DiscordSongImportEntry {
+  title: string;
+  discordAuthor: string;
+  genre?: string;
+  vibe?: string;
+  clue?: string;
+  funFact?: string;
+  sunoUrl?: string;
 }
 
 /**
@@ -115,4 +136,4 @@ export interface DuelMatch {
 }
 
 /** Pestaña activa principal de la aplicación. */
-export type ActiveTab = 'revelacion' | 'torneo' | 'consolacion';
+export type ActiveTab = 'revelacion' | 'torneo' | 'consolacion' | 'instrucciones';

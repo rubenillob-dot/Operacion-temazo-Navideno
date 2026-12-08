@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { ExternalLink, Gift, Radio, Snowflake, Swords, Trophy } from 'lucide-react';
+import { BookOpen, ExternalLink, Gift, Radio, Snowflake, Swords, Trophy } from 'lucide-react';
 import type { ActiveTab } from '../types/tournament';
 import type { TwitchConnectionStatus } from '../types/twitch';
 
@@ -168,6 +168,17 @@ export const Header = memo(function Header({
             <Trophy size={16} aria-hidden="true" />
             <span>Copa Villancico · 8 Eliminados</span>
             <span className="gala-nav__badge">{eliminatedCount}/8</span>
+          </button>
+
+          <button
+            type="button"
+            className={`gala-nav__tab ${activeTab === 'instrucciones' ? 'gala-nav__tab--active' : ''}`}
+            onClick={() => onTabChange('instrucciones')}
+            aria-current={activeTab === 'instrucciones' ? 'page' : undefined}
+          >
+            <BookOpen size={16} aria-hidden="true" />
+            <span>Instrucciones · SUNO AI</span>
+            <span className="gala-nav__badge">Discord</span>
           </button>
         </nav>
       </div>

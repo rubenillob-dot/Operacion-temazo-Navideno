@@ -28,10 +28,12 @@ export interface VotingPanelProps {
   activeDuelLabel?: string | null;
   activeSongALabel?: string | null;
   activeSongBLabel?: string | null;
+  activeTargetSongLabel?: string | null;
   onApplyToActiveDuel?: (
     target: 'songA' | 'songB' | 'duel-1-2',
     summary: VotingSummary,
   ) => void;
+  onApplyToSong?: (songId: string, summary: VotingSummary) => void;
 }
 
 const RATING_VALUES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
@@ -67,7 +69,9 @@ export const VotingPanel = memo(function VotingPanel({
   activeDuelLabel,
   activeSongALabel,
   activeSongBLabel,
+  activeTargetSongLabel,
   onApplyToActiveDuel,
+  onApplyToSong,
 }: VotingPanelProps) {
   const [channelInput, setChannelInput] = useState<string>(voting.channel);
   const [justApplied, setJustApplied] = useState<boolean>(false);
@@ -115,6 +119,7 @@ export const VotingPanel = memo(function VotingPanel({
     setVoteMode,
     voteTarget,
     setVoteTarget,
+    voteSongId,
     voteContextLabel,
     uniquePerUser,
     toggleUniquePerUser,
@@ -137,10 +142,10 @@ export const VotingPanel = memo(function VotingPanel({
   const isConnectedOrConnecting =
     connectionStatus === 'connected' || connectionStatus === 'connecting';
 
-  const canApplyToDuel =
-    Boolean(onApplyToActiveDuel) &&
+  const isSongTarget = voteTarget === 'song' && Boolean(voteSongId) && Boolean(onApplyToSong);
+  const canApply =
     votingSummary.totalVotes > 0 &&
-    voteTarget !== 'free';
+    (isSongTarget || (Boolean(onApplyToActiveDuel) && voteTarget !== 'free' && voteTarget !== 'song'));
 
   const handleChannelSubmit = (event: FormEvent) => {
     event.preventDefault();
@@ -165,17 +170,28 @@ export const VotingPanel = memo(function VotingPanel({
     startVotingRound({
       mode: voteMode,
       target: voteTarget,
+      targetSongId: voteTarget === 'song' ? voteSongId : null,
       label: derivedLabel,
       duration: 30,
     });
   };
 
   const handleApply = () => {
-    if (!onApplyToActiveDuel || voteTarget === 'free' || votingSummary.totalVotes === 0) {
+    if (votingSummary.totalVotes === 0) {
       return;
     }
-    onApplyToActiveDuel(voteTarget, votingSummary);
-    setJustApplied(true);
+    if (voteTarget === 'song' && voteSongId && onApplyToSong) {
+      onApplyToSong(voteSongId, votingSummary);
+      setJustApplied(true);
+      return;
+    }
+    if (
+      onApplyToActiveDuel &&
+      (voteTarget === 'songA' || voteTarget === 'songB' || voteTarget === 'duel-1-2')
+    ) {
+      onApplyToActiveDuel(voteTarget, votingSummary);
+      setJustApplied(true);
+    }
   };
 
   const maxBucketCount = Math.max(
@@ -184,6 +200,9 @@ export const VotingPanel = memo(function VotingPanel({
   );
 
   const targetOptions: { id: VoteTarget; label: string; sub?: string | null }[] = [
+    ...(voteSongId
+      ? [{ id: 'song' as const, label: 'Canción elegida', sub: activeTargetSongLabel || voteContextLabel }]
+      : []),
     { id: 'songA', label: 'Canción 1', sub: activeSongALabel },
     { id: 'songB', label: 'Canción 2', sub: activeSongBLabel },
     { id: 'duel-1-2', label: 'Duelo 1 vs 2', sub: activeDuelLabel },
@@ -207,8 +226,10 @@ export const VotingPanel = memo(function VotingPanel({
               Twitch Live Studio · 40% Chat
             </span>
             <h2 className="vp-title">Votación Navideña</h2>
-            {(activeDuelLabel || voteContextLabel) && (
-              <p className="vp-subtitle">{activeDuelLabel || voteContextLabel}</p>
+            {(voteTarget === 'song' ? voteContextLabel : activeDuelLabel || voteContextLabel) && (
+              <p className="vp-subtitle">
+                {voteTarget === 'song' ? voteContextLabel : activeDuelLabel || voteContextLabel}
+              </p>
             )}
           </div>
           <button
@@ -541,24 +562,28 @@ export const VotingPanel = memo(function VotingPanel({
               </div>
             )}
 
-            {/* Botón para aplicar el 40% al duelo activo */}
-            {onApplyToActiveDuel && (
+            {/* Botón para aplicar el 40% al duelo activo o a la canción seleccionada */}
+            {(onApplyToActiveDuel || onApplyToSong) && (
               <div className="vp-apply-wrap">
                 <button
                   type="button"
                   className={`vp-btn vp-btn-apply ${justApplied ? 'is-applied' : ''}`}
                   onClick={handleApply}
-                  disabled={!canApplyToDuel}
+                  disabled={!canApply}
                 >
                   {justApplied ? (
                     <>
                       <CheckCircle2 size={16} />
-                      ¡40% aplicado al duelo activo!
+                      {isSongTarget
+                        ? '¡40% aplicado a la canción!'
+                        : '¡40% aplicado al duelo activo!'}
                     </>
                   ) : (
                     <>
                       <Trophy size={16} />
-                      Aplicar este 40% al Duelo Activo
+                      {isSongTarget
+                        ? `Aplicar este 40% a ${activeTargetSongLabel || 'la canción'}`
+                        : 'Aplicar este 40% al Duelo Activo'}
                     </>
                   )}
                 </button>

@@ -6,9 +6,10 @@ export type TwitchConnectionStatus = 'disconnected' | 'connecting' | 'connected'
  * - 'songA': el chat puntúa 1..10 para la canción A
  * - 'songB': el chat puntúa 1..10 para la canción B
  * - 'duel-1-2': el chat vota 1 (A) o 2 (B) en duelo directo
+ * - 'song': el chat puntúa 1..10 una canción individual del tablero
  * - 'free': escucha libre de números en pantalla (modo revelación / ambiente)
  */
-export type VoteTarget = 'songA' | 'songB' | 'duel-1-2' | 'free';
+export type VoteTarget = 'songA' | 'songB' | 'duel-1-2' | 'song' | 'free';
 
 /** Evento normalizado de un mensaje recibido desde el chat de Twitch o simulado. */
 export interface ChatMessageEvent {

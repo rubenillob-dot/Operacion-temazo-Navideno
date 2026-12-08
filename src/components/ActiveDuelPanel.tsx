@@ -158,7 +158,9 @@ export const ActiveDuelPanel: React.FC<ActiveDuelPanelProps> = memo(({
 
         <div className="contender-song-info">
           <h4 className="contender-song-title">{song.title}</h4>
-          <p className="contender-song-artist">{song.artist}</p>
+          <p className="contender-song-artist">
+            {song.discordAuthor ? `Discord: ${song.discordAuthor} · SUNO AI` : song.artist}
+          </p>
           <div className="contender-song-meta">
             <span className="contender-meta-chip">{song.year}</span>
             <span className="contender-meta-chip">{song.genre}</span>
@@ -189,7 +191,7 @@ export const ActiveDuelPanel: React.FC<ActiveDuelPanelProps> = memo(({
             <div className="score-control-block is-ari">
               <div className="score-block-top">
                 <span className="score-block-label">
-                  <Crown size={15} /> Nota de Ari (60%)
+                  <Crown size={15} /> Voto de ARI (60%)
                 </span>
                 <span className="score-block-value">
                   {formatRating10(ariScore)} / 10
@@ -233,7 +235,7 @@ export const ActiveDuelPanel: React.FC<ActiveDuelPanelProps> = memo(({
             <div className="score-control-block is-chat">
               <div className="score-block-top">
                 <span className="score-block-label">
-                  <MessageSquare size={15} /> Chat de Twitch (40%)
+                  <MessageSquare size={15} /> Voto de TWITCH (40%)
                 </span>
                 <span className="score-block-value">
                   {formatRating10(chatAvg)} / 10
@@ -258,8 +260,8 @@ export const ActiveDuelPanel: React.FC<ActiveDuelPanelProps> = memo(({
                 >
                   <MessageSquare size={15} />
                   {isTargetLive
-                    ? `Votación en vivo para ${slotIndexLabel}...`
-                    : `Votar ${slotIndexLabel} en Chat (30s)`}
+                    ? `Votación TWITCH en vivo (${slotIndexLabel})...`
+                    : `Votar TWITCH (40% · 30s) — ${slotIndexLabel}`}
                 </button>
               )}
             </div>

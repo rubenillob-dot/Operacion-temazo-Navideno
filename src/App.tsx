@@ -4,13 +4,14 @@ import { BracketMain } from './components/BracketMain';
 import { ChatStarsOverlay } from './components/ChatStarsOverlay';
 import { ConsolationBracket } from './components/ConsolationBracket';
 import { Header } from './components/Header';
+import { InstructionsSection } from './components/InstructionsSection';
 import { RevealBoard } from './components/RevealBoard';
 import { SnowOverlay } from './components/SnowOverlay';
 import { SongEditorModal } from './components/SongEditorModal';
 import { VotingPanel } from './components/VotingPanel';
 import { useTournament } from './hooks/useTournament';
 import { useTwitchVoting } from './hooks/useTwitchVoting';
-import type { ActiveTab, Song } from './types/tournament';
+import type { ActiveTab, DiscordSongImportEntry, Song } from './types/tournament';
 import type { VotingSummary } from './types/twitch';
 
 export function App() {
@@ -87,6 +88,15 @@ export function App() {
     ? `${currentTabActiveMatch.roundLabel} · Duelo #${currentTabActiveMatch.matchNumber}`
     : null;
 
+  const activeTargetSong = voting.voteSongId
+    ? tournament.songsById[voting.voteSongId] ?? null
+    : null;
+  const activeTargetSongLabel = activeTargetSong
+    ? activeTargetSong.revealStage >= 3
+      ? activeTargetSong.title
+      : `Casilla #${String(activeTargetSong.slotNumber).padStart(2, '0')}`
+    : null;
+
   const handleOpenEditor = useCallback((song?: Song) => {
     setEditorState({
       isOpen: true,
@@ -114,6 +124,67 @@ export function App() {
       showToast(`Votación de 30s abierta en #${votingChannel}: ${label}`);
     },
     [showToast, startVotingRound, votingChannel],
+  );
+
+  const handleRequestSongTwitchVote = useCallback(
+    (song: Song) => {
+      const slotLabel = `Casilla #${String(song.slotNumber).padStart(2, '0')}`;
+      const displayLabel = song.revealStage >= 3 ? `${slotLabel} · ${song.title}` : slotLabel;
+      setIsVotingPanelOpen(true);
+      startVotingRound({
+        mode: 'rating-1-10',
+        target: 'song',
+        targetSongId: song.id,
+        label: `Votación Twitch (40%): ${displayLabel}`,
+        duration: 30,
+      });
+      showToast(`Votación de 30s abierta en #${votingChannel} para ${displayLabel}.`);
+    },
+    [showToast, startVotingRound, votingChannel],
+  );
+
+  const handleSetSongAriScore = useCallback(
+    (songId: string, score: number) => {
+      tournament.setSongAriScore(songId, score);
+    },
+    [tournament],
+  );
+
+  const handleApplyVotesToSong = useCallback(
+    (songId: string, summary: VotingSummary) => {
+      const targetSong = tournament.songsById[songId];
+      tournament.applyChatVotesToSong(songId, summary);
+      const label = targetSong
+        ? targetSong.revealStage >= 3
+          ? targetSong.title
+          : `Casilla #${String(targetSong.slotNumber).padStart(2, '0')}`
+        : 'la canción';
+      showToast(`40% de Twitch aplicado a ${label} (${summary.totalVotes} votos).`);
+    },
+    [showToast, tournament],
+  );
+
+  const handleGoToReveal = useCallback(() => {
+    setActiveTab('revelacion');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleGoToInstructions = useCallback(() => {
+    setActiveTab('instrucciones');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleImportDiscordSongs = useCallback(
+    (entries: DiscordSongImportEntry[]) => {
+      const count = tournament.importDiscordSongs(entries);
+      if (count > 0) {
+        showToast(
+          `Cargadas ${count} ${count === 1 ? 'propuesta' : 'propuestas'} de Discord (ocultas para revelación clic a clic).`,
+        );
+      }
+      return count;
+    },
+    [showToast, tournament],
   );
 
   const handleApplyVotesToActiveDuel = useCallback(
@@ -278,6 +349,11 @@ export function App() {
               onHideAll={tournament.hideAllSongs}
               onOpenEditor={handleOpenEditor}
               onGoToTournament={handleGoToTournament}
+              onSetSongAriScore={handleSetSongAriScore}
+              onRequestSongTwitchVote={handleRequestSongTwitchVote}
+              onGoToInstructions={handleGoToInstructions}
+              isChatVotingOpen={voting.isVotingOpen}
+              activeVoteSongId={voting.voteSongId}
             />
           )}
 
@@ -328,6 +404,14 @@ export function App() {
               onGoToMainBracket={handleGoToTournament}
             />
           )}
+
+          {activeTab === 'instrucciones' && (
+            <InstructionsSection
+              onGoToReveal={handleGoToReveal}
+              onOpenEditor={() => handleOpenEditor()}
+              onGoToTournament={handleGoToTournament}
+            />
+          )}
         </div>
       </main>
 
@@ -338,7 +422,7 @@ export function App() {
             Operación Temazo: Edición Navidad
           </span>
           <span className="app-footer__meta">
-            Gala interactiva para{' '}
+            Propuestas Discord · SUNO AI para{' '}
             <a
               href="https://www.twitch.tv/imarixu"
               target="_blank"
@@ -360,7 +444,9 @@ export function App() {
           activeDuelLabel={activeDuelLabel}
           activeSongALabel={activeSongA?.title ?? null}
           activeSongBLabel={activeSongB?.title ?? null}
+          activeTargetSongLabel={activeTargetSongLabel}
           onApplyToActiveDuel={handleApplyVotesToActiveDuel}
+          onApplyToSong={handleApplyVotesToSong}
         />
       )}
 
@@ -372,6 +458,7 @@ export function App() {
           onClose={handleCloseEditor}
           onSaveSong={handleSaveSong}
           onResetSongs={handleResetSongs}
+          onImportDiscordSongs={handleImportDiscordSongs}
         />
       )}
 

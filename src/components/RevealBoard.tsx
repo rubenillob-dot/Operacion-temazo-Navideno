@@ -1,5 +1,5 @@
 import { memo, useMemo } from 'react';
-import { Eye, EyeOff, PencilLine, Sparkles, Swords } from 'lucide-react';
+import { BookOpen, Eye, EyeOff, PencilLine, Sparkles, Swords } from 'lucide-react';
 import type { Song } from '../types/tournament';
 import { ChristmasSongCard } from './ChristmasSongCard';
 
@@ -11,6 +11,11 @@ export interface RevealBoardProps {
   onHideAll: () => void;
   onOpenEditor: (song?: Song) => void;
   onGoToTournament: () => void;
+  onSetSongAriScore?: (songId: string, score: number) => void;
+  onRequestSongTwitchVote?: (song: Song) => void;
+  onGoToInstructions?: () => void;
+  isChatVotingOpen?: boolean;
+  activeVoteSongId?: string | null;
 }
 
 export const RevealBoard = memo(function RevealBoard({
@@ -21,6 +26,11 @@ export const RevealBoard = memo(function RevealBoard({
   onHideAll,
   onOpenEditor,
   onGoToTournament,
+  onSetSongAriScore,
+  onRequestSongTwitchVote,
+  onGoToInstructions,
+  isChatVotingOpen = false,
+  activeVoteSongId = null,
 }: RevealBoardProps) {
   const sortedSongs = useMemo(
     () => [...songs].sort((a, b) => a.slotNumber - b.slotNumber),
@@ -42,16 +52,18 @@ export const RevealBoard = memo(function RevealBoard({
           <div className="reveal-hero__copy">
             <div className="reveal-hero__kicker text-kicker">
               <Sparkles size={14} aria-hidden="true" />
-              <span>Gala de Revelación · 16 Casillas Navideñas</span>
+              <span>Gala de Revelación · 16 Propuestas Discord · SUNO AI</span>
             </div>
 
             <h2 id="reveal-board-heading" className="reveal-hero__title">
-              Tablero de Adviento <span className="text-gold-gradient">Musical</span>
+              Tablero de Adviento <span className="text-gold-gradient">SUNO AI</span>
             </h2>
 
             <p className="reveal-hero__desc">
-              Cada casilla guarda uno de los 16 temazos de la gala. Haz clic sobre un regalo para
-              revelarlo poco a poco junto al chat antes de arrancar los duelos 1vs1.
+              Cada casilla guarda oculta una de las 16 propuestas navideñas de la comunidad
+              enviadas por Discord y creadas con SUNO AI. Haz clic sobre cada regalo para
+              descubrirlo paso a paso y puntúalo con los botones independientes de Ari (60%) y
+              Twitch (40%).
             </p>
 
             <div className="reveal-steps-legend" aria-label="Pasos de revelación por casilla">
@@ -61,7 +73,7 @@ export const RevealBoard = memo(function RevealBoard({
               </span>
               <span className="reveal-step-chip">
                 <span className="reveal-step-chip__num">2</span>
-                <span>Artista y dato navideño</span>
+                <span>Creador de Discord y nota SUNO AI</span>
               </span>
               <span className="reveal-step-chip">
                 <span className="reveal-step-chip__num">3</span>
@@ -122,8 +134,19 @@ export const RevealBoard = memo(function RevealBoard({
               onClick={() => onOpenEditor()}
             >
               <PencilLine size={16} aria-hidden="true" />
-              <span>Personalizar canciones</span>
+              <span>Gestionar propuestas Discord</span>
             </button>
+
+            {onGoToInstructions && (
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={onGoToInstructions}
+              >
+                <BookOpen size={16} aria-hidden="true" />
+                <span>Instrucciones · SUNO AI</span>
+              </button>
+            )}
 
             <button
               type="button"
@@ -161,6 +184,9 @@ export const RevealBoard = memo(function RevealBoard({
             onAdvanceReveal={onAdvanceReveal}
             onRevertReveal={onRevertReveal}
             onEditSong={onOpenEditor}
+            onSetAriScore={onSetSongAriScore}
+            onRequestTwitchVote={onRequestSongTwitchVote}
+            isTwitchVotingLive={Boolean(isChatVotingOpen && activeVoteSongId === song.id)}
           />
         ))}
       </div>

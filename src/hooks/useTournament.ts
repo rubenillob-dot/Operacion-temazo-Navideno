@@ -3,6 +3,7 @@ import { createInitialSongs } from '../data/songs';
 import { calculateMatchBreakdown, clamp, round2 } from '../services/scoring';
 import type {
   BracketType,
+  DiscordSongImportEntry,
   DuelMatch,
   DuelMatchStatus,
   RevealStage,
@@ -12,7 +13,7 @@ import type {
 } from '../types/tournament';
 import type { VotingSummary } from '../types/twitch';
 
-export const TOURNAMENT_STORAGE_KEY = 'operacion-temazo-navidad-v1';
+export const TOURNAMENT_STORAGE_KEY = 'operacion-temazo-navidad-v2';
 
 interface PropagationTarget {
   targetMatchId: string;
@@ -301,6 +302,12 @@ function createDefaultState(): PersistedTournamentState {
   };
 }
 
+function normalizeDiscordAuthor(raw: string): string {
+  const trimmed = raw.trim().replace(/\s*·\s*SUNO\s*AI$/i, '').trim();
+  if (!trimmed) return '@ComunidadDiscord';
+  return trimmed.startsWith('@') ? trimmed : `@${trimmed}`;
+}
+
 function loadPersistedState(): PersistedTournamentState {
   try {
     if (typeof window === 'undefined' || !window.localStorage) {
@@ -319,8 +326,29 @@ function loadPersistedState(): PersistedTournamentState {
       return createDefaultState();
     }
 
+    const normalizedSongs: Song[] = parsed.songs.map((song) => ({
+      ...song,
+      discordAuthor:
+        typeof song.discordAuthor === 'string' && song.discordAuthor.trim()
+          ? song.discordAuthor
+          : normalizeDiscordAuthor(song.artist ?? ''),
+      sunoUrl: typeof song.sunoUrl === 'string' ? song.sunoUrl : '',
+      ariScore:
+        typeof song.ariScore === 'number' && Number.isFinite(song.ariScore)
+          ? round2(clamp(song.ariScore, 0, 10))
+          : null,
+      chatAvg:
+        typeof song.chatAvg === 'number' && Number.isFinite(song.chatAvg)
+          ? round2(clamp(song.chatAvg, 0, 10))
+          : null,
+      chatVotes:
+        typeof song.chatVotes === 'number' && Number.isFinite(song.chatVotes)
+          ? Math.max(0, Math.floor(song.chatVotes))
+          : 0,
+    }));
+
     return {
-      songs: parsed.songs,
+      songs: normalizedSongs,
       matches: parsed.matches,
       activeMatchId:
         typeof parsed.activeMatchId === 'string' || parsed.activeMatchId === null
@@ -349,6 +377,9 @@ export interface UseTournamentReturn {
   revealAllSongs: () => void;
   hideAllSongs: () => void;
   updateSong: (songId: string, updates: Partial<Song>) => void;
+  setSongAriScore: (songId: string, score: number) => void;
+  applyChatVotesToSong: (songId: string, summary: VotingSummary) => void;
+  importDiscordSongs: (entries: DiscordSongImportEntry[]) => number;
   resetSongsToDefault: () => void;
   shuffleOctavos: () => void;
   selectMatch: (matchId: string | null) => void;
@@ -424,6 +455,132 @@ export function useTournament(): UseTournamentReturn {
     }));
   }, []);
 
+  const setSongAriScore = useCallback((songId: string, score: number) => {
+    const safeScore = round2(clamp(score, 0, 10));
+    setState((prev) => ({
+      ...prev,
+      songs: prev.songs.map((song) =>
+        song.id === songId ? { ...song, ariScore: safeScore } : song,
+      ),
+      matches: prev.matches.map((m) => {
+        if (m.status === 'completed') return m;
+        const matchesA = m.songAId === songId;
+        const matchesB = m.songBId === songId;
+        if (!matchesA && !matchesB) return m;
+        return {
+          ...m,
+          ariScoreA: matchesA ? safeScore : m.ariScoreA,
+          ariScoreB: matchesB ? safeScore : m.ariScoreB,
+          tieBreakerWinner: null,
+        };
+      }),
+    }));
+  }, []);
+
+  const applyChatVotesToSong = useCallback((songId: string, summary: VotingSummary) => {
+    const safeAvg =
+      summary.average !== null ? round2(clamp(summary.average, 0, 10)) : null;
+    const safeVotes = Math.max(0, Math.floor(summary.totalVotes));
+    setState((prev) => ({
+      ...prev,
+      songs: prev.songs.map((song) =>
+        song.id === songId
+          ? { ...song, chatAvg: safeAvg, chatVotes: safeVotes }
+          : song,
+      ),
+      matches: prev.matches.map((m) => {
+        if (m.status === 'completed' || m.scoringMode !== 'rating-1-10') return m;
+        const matchesA = m.songAId === songId;
+        const matchesB = m.songBId === songId;
+        if (!matchesA && !matchesB) return m;
+        return {
+          ...m,
+          chatAvgA: matchesA ? safeAvg : m.chatAvgA,
+          chatVotesA: matchesA ? safeVotes : m.chatVotesA,
+          chatAvgB: matchesB ? safeAvg : m.chatAvgB,
+          chatVotesB: matchesB ? safeVotes : m.chatVotesB,
+          tieBreakerWinner: null,
+        };
+      }),
+    }));
+  }, []);
+
+  const importDiscordSongs = useCallback(
+    (entries: DiscordSongImportEntry[]): number => {
+      const validEntries = entries
+        .map((entry) => ({
+          title: entry.title.trim(),
+          discordAuthor: normalizeDiscordAuthor(entry.discordAuthor || ''),
+          genre: entry.genre?.trim() ?? '',
+          vibe: entry.vibe?.trim() ?? '',
+          clue: entry.clue?.trim() ?? '',
+          funFact: entry.funFact?.trim() ?? '',
+          sunoUrl: entry.sunoUrl?.trim() ?? '',
+        }))
+        .filter((entry) => entry.title.length > 0)
+        .slice(0, 16);
+
+      if (validEntries.length === 0) {
+        return 0;
+      }
+
+      setState((prev) => {
+        const sortedIdsBySlot = [...prev.songs]
+          .sort((a, b) => a.slotNumber - b.slotNumber)
+          .map((song) => song.id);
+        const entryBySongId = new Map<string, (typeof validEntries)[number]>();
+
+        validEntries.forEach((entry, index) => {
+          const targetSongId = sortedIdsBySlot[index];
+          if (targetSongId) {
+            entryBySongId.set(targetSongId, entry);
+          }
+        });
+
+        return {
+          ...prev,
+          songs: prev.songs.map((song) => {
+            const imported = entryBySongId.get(song.id);
+            if (!imported) return song;
+
+            const nextGenre = imported.genre
+              ? /suno\s*ai/i.test(imported.genre)
+                ? imported.genre
+                : `${imported.genre} · SUNO AI`
+              : song.genre;
+            const nextVibe = imported.vibe || song.vibe;
+            const nextClue =
+              imported.clue ||
+              `Propuesta navideña enviada desde Discord y creada en SUNO AI (${nextGenre}).`;
+            const nextFunFact =
+              imported.funFact ||
+              `Enviada por ${imported.discordAuthor} en Discord y creada con SUNO AI para Operación Temazo: Edición Navidad.`;
+
+            return {
+              ...song,
+              title: imported.title,
+              discordAuthor: imported.discordAuthor,
+              artist: `${imported.discordAuthor} · SUNO AI`,
+              genre: nextGenre,
+              vibe: nextVibe,
+              clue: nextClue,
+              funFact: nextFunFact,
+              sunoUrl: imported.sunoUrl,
+              youtubeQuery: `${imported.discordAuthor} ${imported.title} SUNO AI`,
+              revealStage: 0 as RevealStage,
+              ariScore: null,
+              chatAvg: null,
+              chatVotes: 0,
+            };
+          }),
+        };
+      });
+
+      return validEntries.length;
+    },
+    [],
+  );
+
   const resetSongsToDefault = useCallback(() => {
     setState((prev) => ({
       ...prev,
@@ -489,18 +646,30 @@ export function useTournament(): UseTournamentReturn {
 
   const setAriScore = useCallback((matchId: string, slot: 'A' | 'B', score: number) => {
     const safeScore = round2(clamp(score, 0, 10));
-    setState((prev) => ({
-      ...prev,
-      matches: prev.matches.map((m) => {
-        if (m.id !== matchId || m.status === 'completed') return m;
-        return {
-          ...m,
-          ariScoreA: slot === 'A' ? safeScore : m.ariScoreA,
-          ariScoreB: slot === 'B' ? safeScore : m.ariScoreB,
-          tieBreakerWinner: null,
-        };
-      }),
-    }));
+    setState((prev) => {
+      const targetMatch = prev.matches.find((m) => m.id === matchId);
+      if (!targetMatch || targetMatch.status === 'completed') return prev;
+
+      const affectedSongId = slot === 'A' ? targetMatch.songAId : targetMatch.songBId;
+
+      return {
+        ...prev,
+        songs: affectedSongId
+          ? prev.songs.map((song) =>
+              song.id === affectedSongId ? { ...song, ariScore: safeScore } : song,
+            )
+          : prev.songs,
+        matches: prev.matches.map((m) => {
+          if (m.id !== matchId || m.status === 'completed') return m;
+          return {
+            ...m,
+            ariScoreA: slot === 'A' ? safeScore : m.ariScoreA,
+            ariScoreB: slot === 'B' ? safeScore : m.ariScoreB,
+            tieBreakerWinner: null,
+          };
+        }),
+      };
+    });
   }, []);
 
   const setAriDuelPick = useCallback(
@@ -533,39 +702,60 @@ export function useTournament(): UseTournamentReturn {
       target: 'songA' | 'songB' | 'duel-1-2',
       summary: VotingSummary,
     ) => {
-      setState((prev) => ({
-        ...prev,
-        matches: prev.matches.map((m) => {
-          if (m.id !== matchId || m.status === 'completed') return m;
-          if (target === 'duel-1-2') {
-            return {
-              ...m,
-              scoringMode: 'duel-1-2',
-              chatVotesA: Math.max(0, Math.floor(summary.votesFor1)),
-              chatVotesB: Math.max(0, Math.floor(summary.votesFor2)),
-              tieBreakerWinner: null,
-            };
-          }
-          if (target === 'songA') {
+      setState((prev) => {
+        const targetMatch = prev.matches.find((m) => m.id === matchId);
+        if (!targetMatch || targetMatch.status === 'completed') return prev;
+
+        const safeAvg =
+          summary.average !== null ? round2(clamp(summary.average, 0, 10)) : null;
+        const safeTotalVotes = Math.max(0, Math.floor(summary.totalVotes));
+        const affectedSongId =
+          target === 'songA'
+            ? targetMatch.songAId
+            : target === 'songB'
+              ? targetMatch.songBId
+              : null;
+
+        return {
+          ...prev,
+          songs:
+            affectedSongId && (target === 'songA' || target === 'songB')
+              ? prev.songs.map((song) =>
+                  song.id === affectedSongId
+                    ? { ...song, chatAvg: safeAvg, chatVotes: safeTotalVotes }
+                    : song,
+                )
+              : prev.songs,
+          matches: prev.matches.map((m) => {
+            if (m.id !== matchId || m.status === 'completed') return m;
+            if (target === 'duel-1-2') {
+              return {
+                ...m,
+                scoringMode: 'duel-1-2',
+                chatVotesA: Math.max(0, Math.floor(summary.votesFor1)),
+                chatVotesB: Math.max(0, Math.floor(summary.votesFor2)),
+                tieBreakerWinner: null,
+              };
+            }
+            if (target === 'songA') {
+              return {
+                ...m,
+                scoringMode: 'rating-1-10',
+                chatAvgA: safeAvg,
+                chatVotesA: safeTotalVotes,
+                tieBreakerWinner: null,
+              };
+            }
             return {
               ...m,
               scoringMode: 'rating-1-10',
-              chatAvgA:
-                summary.average !== null ? round2(clamp(summary.average, 0, 10)) : null,
-              chatVotesA: Math.max(0, Math.floor(summary.totalVotes)),
+              chatAvgB: safeAvg,
+              chatVotesB: safeTotalVotes,
               tieBreakerWinner: null,
             };
-          }
-          return {
-            ...m,
-            scoringMode: 'rating-1-10',
-            chatAvgB:
-              summary.average !== null ? round2(clamp(summary.average, 0, 10)) : null,
-            chatVotesB: Math.max(0, Math.floor(summary.totalVotes)),
-            tieBreakerWinner: null,
-          };
-        }),
-      }));
+          }),
+        };
+      });
     },
     [],
   );
@@ -761,6 +951,9 @@ export function useTournament(): UseTournamentReturn {
     revealAllSongs,
     hideAllSongs,
     updateSong,
+    setSongAriScore,
+    applyChatVotesToSong,
+    importDiscordSongs,
     resetSongsToDefault,
     shuffleOctavos,
     selectMatch,
