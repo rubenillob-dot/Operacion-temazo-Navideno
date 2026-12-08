@@ -253,6 +253,162 @@
   }
 }
 
+/* ==========================================================================
+   Coreografía Lenta de Apertura Directa (1er Clic · ~1.5s–1.8s · GPU-Only)
+   ========================================================================== */
+
+/* Elevación y asentamiento ceremonial de la tarjeta al abrirse */
+@keyframes gift-slow-unwrap-card {
+  0% {
+    transform: scale(0.985) translate3d(0, 6px, 0);
+  }
+  30% {
+    transform: scale(1.018) translate3d(0, -3px, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+/* Despegue lento y elegante de la tapa superior hacia arriba */
+@keyframes gift-lid-fly-open {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  35% {
+    transform: translate3d(0, -18px, 0) rotate(-2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, -125%, 0) rotate(-7deg);
+    opacity: 0;
+  }
+}
+
+/* Apertura de telón de papel de regalo hacia los laterales */
+@keyframes gift-curtain-part-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  18% {
+    transform: translate3d(-4%, 0, 0);
+    opacity: 1;
+  }
+  78% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(-108%, 0, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes gift-curtain-part-right {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  18% {
+    transform: translate3d(4%, 0, 0);
+    opacity: 1;
+  }
+  78% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(108%, 0, 0);
+    opacity: 0;
+  }
+}
+
+/* El lazo se desata, se eleva suavemente y se disuelve */
+@keyframes gift-bow-untie {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  30% {
+    transform: translate3d(0, -8px, 0) scale(1.16) rotate(-10deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(0, -48px, 0) scale(0.72) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+/* Destello cálido navideño dorado/blanco/carmesí de larga duración */
+@keyframes gift-slow-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.72) translate3d(-14%, -8%, 0);
+  }
+  20% {
+    opacity: 0.94;
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  58% {
+    opacity: 0.56;
+    transform: scale(1.15) translate3d(10%, 4%, 0);
+  }
+  84% {
+    opacity: 0.18;
+    transform: scale(1.22) translate3d(18%, 6%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.28) translate3d(24%, 8%, 0);
+  }
+}
+
+/* Micro-chispas lentas flotantes y desvanecimiento fluido */
+@keyframes gift-slow-spark {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.28) rotate(0deg);
+  }
+  16% {
+    opacity: 1;
+    transform: translate3d(
+        calc(var(--sx, 0px) * 0.28),
+        calc(var(--sy, -48px) * 0.28),
+        0
+      )
+      scale(var(--sc, 1.12))
+      rotate(calc(var(--sr, 45deg) * 0.3));
+  }
+  74% {
+    opacity: 0.86;
+    transform: translate3d(
+        calc(var(--sx, 0px) * 0.86),
+        calc(var(--sy, -48px) * 0.86),
+        0
+      )
+      scale(calc(var(--sc, 1) * 0.88))
+      rotate(calc(var(--sr, 45deg) * 0.84));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--sx, 0px), var(--sy, -48px), 0)
+      scale(0.18)
+      rotate(var(--sr, 45deg));
+  }
+}
+
+/* Ascenso editorial suave para los bloques internos de la canción revelada */
+@keyframes song-slow-reveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 /* Entrada de modales */
 @keyframes modal-backdrop-in {
   from {
@@ -397,12 +553,20 @@
   .chat-star-node,
   .song-card__gift-bow,
   .song-card--just-opened,
-  .song-card--revealing {
+  .song-card--revealing,
+  .song-card--grand-reveal {
     animation: none !important;
   }
 
+  .song-card__unwrap-stage,
+  .song-card__unwrap-door,
+  .song-card__unwrap-door--left,
+  .song-card__unwrap-door--right,
+  .song-card__unwrap-lid,
+  .song-card__unwrap-bow,
   .song-card__reveal-fx,
   .song-card__reveal-flash,
+  .song-card__reveal-flash::after,
   .song-card__reveal-spark {
     display: none !important;
     animation: none !important;

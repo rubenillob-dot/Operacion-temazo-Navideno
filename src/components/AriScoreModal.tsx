@@ -70,10 +70,10 @@ export const AriScoreModal = memo(function AriScoreModal({
             />
             <div>
               <h3 id="ari-modal-title" className="gala-modal__title">
-                Puntuación de Ari (60%)
+                Voto del Trineo de Ari (60%)
               </h3>
               <p className="gala-modal__subtitle">
-                #{String(song.numero).padStart(2, '0')} · {song.titulo} — {song.autor}
+                Regalo #{String(song.numero).padStart(2, '0')} · {song.titulo} — {song.autor}
               </p>
             </div>
           </div>
@@ -82,7 +82,7 @@ export const AriScoreModal = memo(function AriScoreModal({
             type="button"
             className="gala-modal__close"
             onClick={onClose}
-            aria-label="Cerrar modal de puntuación de Ari"
+            aria-label="Cerrar modal del Voto del Trineo de Ari"
           >
             <X size={18} aria-hidden="true" />
           </button>
@@ -103,7 +103,7 @@ export const AriScoreModal = memo(function AriScoreModal({
               step={0.1}
               value={score}
               onChange={(e) => setScore(Number(e.target.value))}
-              aria-label={`Nota de Ari para ${song.titulo} de 0 a 10`}
+              aria-label={`Voto del Trineo de Ari para ${song.titulo} de 0 a 10`}
             />
 
             <div className="ari-modal__quick-marks" role="group" aria-label="Atajos de nota">
@@ -125,7 +125,7 @@ export const AriScoreModal = memo(function AriScoreModal({
 
         <div className="ari-modal__actions">
           <span className="gala-modal__subtitle">
-            Chat Twitch (40%):{' '}
+            Campanada del Chat (40%):{' '}
             <strong className="text-twitch">
               {song.notaChat !== null ? song.notaChat.toFixed(2) : 'Pendiente'}
             </strong>{' '}
@@ -141,7 +141,7 @@ export const AriScoreModal = memo(function AriScoreModal({
             </button>
             <button type="button" className="btn btn--gold" onClick={handleSave}>
               <Check size={16} aria-hidden="true" />
-              <span>Guardar nota de Ari</span>
+              <span>Guardar Voto del Trineo</span>
             </button>
           </div>
         </div>

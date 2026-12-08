@@ -28,9 +28,10 @@ export const Header = memo(function Header({ channel, twitchStatus }: HeaderProp
       <h1 className="gala-title">Operación Temazo</h1>
 
       <p className="gala-subtitle">
-        Gala navideña en directo con las 16 propuestas de la comunidad en Discord creadas con{' '}
-        <strong className="text-gold">SUNO AI</strong>, votación ponderada{' '}
-        <strong className="text-gold">60% Ari / 40% Chat</strong>, Fase Final 1vs1 y{' '}
+        Gala navideña en directo con los 16 Regalos de Adviento de la comunidad en Discord creados
+        con <strong className="text-gold">SUNO AI</strong>: Voto del Trineo de Ari{' '}
+        <strong className="text-gold">(60%)</strong>, Campanada del Chat{' '}
+        <strong className="text-twitch">(40%)</strong>, Duelos bajo el Muérdago y{' '}
         <strong className="text-emerald">Copa Villancico</strong>.
       </p>
 

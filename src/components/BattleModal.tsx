@@ -115,7 +115,7 @@ export const BattleModal = memo(function BattleModal({
 
         {totalVotes > 0 && (
           <p className="battle-card__author">
-            Votos chat (opción {optionNum}): <strong className="text-gold">{votes}</strong> (
+            Campanada del Chat (opción {optionNum}): <strong className="text-gold">{votes}</strong> (
             {side === 'a' ? pctA : pctB}%)
           </p>
         )}
@@ -130,7 +130,7 @@ export const BattleModal = memo(function BattleModal({
           }}
         >
           <Crown size={16} aria-hidden="true" />
-          <span>{isWinner ? 'Ganador actual ✓' : `Elegir ganador (Opción ${optionNum})`}</span>
+          <span>{isWinner ? 'Ganador actual ✓' : `Coronar ganador (Opción ${optionNum})`}</span>
         </button>
       </div>
     );
@@ -160,10 +160,11 @@ export const BattleModal = memo(function BattleModal({
                 style={{ display: 'inline', verticalAlign: '-3px', marginRight: '8px' }}
                 aria-hidden="true"
               />
-              {match.roundLabel} · Batalla #{match.matchNumber}
+              {match.roundLabel} · Duelo #{match.matchNumber}
             </h3>
             <p className="gala-modal__subtitle">
-              Escucha ambos temazos, abre votación 1 vs 2 en Twitch si quieres y elige al vencedor.
+              Escucha ambos temazos, abre la Campanada del Chat 1 vs 2 si quieres y corona al
+              vencedor del cruce.
             </p>
           </div>
 
@@ -171,7 +172,7 @@ export const BattleModal = memo(function BattleModal({
             type="button"
             className="gala-modal__close"
             onClick={onClose}
-            aria-label="Cerrar batalla"
+            aria-label="Cerrar duelo"
           >
             <X size={18} aria-hidden="true" />
           </button>
@@ -194,8 +195,8 @@ export const BattleModal = memo(function BattleModal({
 
         <div className="battle-modal__twitch-bar">
           <span className="gala-modal__subtitle" style={{ margin: 0 }}>
-            ¿Quieres que el chat de <strong>#imarixu</strong> vote <code>1</code> o <code>2</code>{' '}
-            durante 30 segundos?
+            ¿Quieres abrir la <strong>Campanada del Chat (1 vs 2)</strong> en{' '}
+            <strong>#imarixu</strong> durante 30 segundos?
           </span>
           <button
             type="button"
@@ -203,7 +204,7 @@ export const BattleModal = memo(function BattleModal({
             onClick={() => onStartDuelTwitchVote(match, songA, songB)}
           >
             <Radio size={15} aria-hidden="true" />
-            <span>Votación Twitch 1 vs 2 (30s)</span>
+            <span>Campanada del Chat 1 vs 2 (30s)</span>
           </button>
         </div>
       </div>

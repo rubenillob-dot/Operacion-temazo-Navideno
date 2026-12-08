@@ -38,17 +38,17 @@ export const HallOfFame = memo(function HallOfFame({ entries, source }: HallOfFa
 
   const eyebrow =
     source === 'tournament'
-      ? 'Podio Oficial de la Gala'
+      ? 'Podio Oficial de la Gala · Salón de la Fama'
       : source === 'live-ranking'
-        ? 'Top 3 Provisional en Directo'
-        : 'Salón de la Fama Navideño';
+        ? 'Top 3 Provisional en Directo · Salón de la Fama'
+        : 'Salón de la Fama · Podio Navideño';
 
   const subtitle =
     source === 'tournament'
-      ? 'Los tres grandes temazos coronados en esta Operación Temazo: Edición Navidad.'
+      ? 'Los tres grandes temazos coronados en el Árbol de los Campeones de Operación Temazo: Edición Navidad.'
       : source === 'live-ranking'
-        ? 'Clasificación provisional según las notas 60% Ari / 40% Chat registradas hasta ahora.'
-        : 'Escucha el podio destacado mientras comienzan las revelaciones y votaciones de la gala.';
+        ? 'Podio provisional según el Voto del Trineo de Ari (60%) y la Campanada del Chat (40%).'
+        : 'Escucha el podio destacado (1º Oro, 2º Plata, 3º Bronce) mientras comenzamos a abrir los Regalos de Adviento.';
 
   const handleTrackSeek = (
     event: MouseEvent<HTMLDivElement>,
@@ -79,7 +79,7 @@ export const HallOfFame = memo(function HallOfFame({ entries, source }: HallOfFa
             <span>{eyebrow}</span>
           </span>
           <h2 id="hall-of-fame-heading" className="section-heading__title">
-            Salón de la Fama
+            Árbol de los Campeones
           </h2>
           <p className="section-heading__subtitle">{subtitle}</p>
         </div>

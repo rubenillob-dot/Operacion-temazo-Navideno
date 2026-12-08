@@ -485,7 +485,7 @@ export const DEFAULT_HALL_OF_FAME: PodiumEntry[] = [
     caratula: './assets/imagen/cover-01.svg',
     audio: './assets/musica/cancion-01.mp3',
     notaFinal: 9.48,
-    badge: 'Oro · Salón de la Fama',
+    badge: 'Oro · Árbol de los Campeones',
   },
   {
     rank: 2,
@@ -495,7 +495,7 @@ export const DEFAULT_HALL_OF_FAME: PodiumEntry[] = [
     caratula: './assets/imagen/cover-02.svg',
     audio: './assets/musica/cancion-02.mp3',
     notaFinal: 9.12,
-    badge: 'Plata · Salón de la Fama',
+    badge: 'Plata · Árbol de los Campeones',
   },
   {
     rank: 3,
@@ -505,6 +505,6 @@ export const DEFAULT_HALL_OF_FAME: PodiumEntry[] = [
     caratula: './assets/imagen/cover-03.svg',
     audio: './assets/musica/cancion-03.mp3',
     notaFinal: 8.86,
-    badge: 'Bronce · Salón de la Fama',
+    badge: 'Bronce · Árbol de los Campeones',
   },
 ];

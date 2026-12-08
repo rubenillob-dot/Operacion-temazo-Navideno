@@ -112,7 +112,9 @@ export function TwitchVotingOverlay({ voting }: TwitchVotingOverlayProps) {
           <div className="twitch-overlay__heading">
             <span className="twitch-overlay__eyebrow">
               <Tv size={14} aria-hidden="true" />
-              {isDuel ? 'Batalla en Directo · Chat 1 vs 2' : 'Votación en Directo · Chat 0–10'}
+              {isDuel
+                ? 'Campanada del Chat · Duelo 1 vs 2'
+                : 'Campanada del Chat · Lluvia de Estrellas (40%)'}
             </span>
             <h2 id="twitch-voting-title" className="twitch-overlay__title">
               {activeSession.title}

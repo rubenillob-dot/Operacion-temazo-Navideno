@@ -220,8 +220,7 @@ export function useGalaState(): GalaStateStore {
       ...prev,
       songs: prev.songs.map((song) => {
         if (song.id !== songId) return song;
-        const nextStage = Math.min(3, song.revealStage + 1) as RevealStage;
-        return nextStage === song.revealStage ? song : { ...song, revealStage: nextStage };
+        return song.revealStage === 3 ? song : { ...song, revealStage: 3 as RevealStage };
       }),
     }));
   }, []);
@@ -231,8 +230,7 @@ export function useGalaState(): GalaStateStore {
       ...prev,
       songs: prev.songs.map((song) => {
         if (song.id !== songId) return song;
-        const nextStage = Math.max(0, song.revealStage - 1) as RevealStage;
-        return nextStage === song.revealStage ? song : { ...song, revealStage: nextStage };
+        return song.revealStage === 0 ? song : { ...song, revealStage: 0 as RevealStage };
       }),
     }));
   }, []);

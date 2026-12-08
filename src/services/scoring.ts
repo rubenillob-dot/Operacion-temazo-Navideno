@@ -160,9 +160,13 @@ function createSingleBracket(
   const semisRound: RoundId = isMain ? 'semis' : 'copa-semis';
   const finalRound: RoundId = isMain ? 'final' : 'copa-final';
 
-  const quartersLabel = isMain ? 'Cuartos de Final' : 'Cuartos · Copa Villancico';
-  const semisLabel = isMain ? 'Semifinales' : 'Semifinales · Copa Villancico';
-  const finalLabel = isMain ? 'Gran Final Navideña' : 'Final · Copa Villancico';
+  const quartersLabel = isMain
+    ? 'Duelos bajo el Muérdago · Cuartos'
+    : 'Copa Villancico · Cuartos Duendes';
+  const semisLabel = isMain
+    ? 'Duelos bajo el Muérdago · Semifinales'
+    : 'Copa Villancico · Semis Duendes';
+  const finalLabel = isMain ? 'Gran Final bajo el Muérdago' : 'Final · Copa Villancico';
 
   const pairs = buildQuarterfinalPairs(ids, shuffle);
 

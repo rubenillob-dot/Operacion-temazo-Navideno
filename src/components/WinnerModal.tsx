@@ -81,7 +81,7 @@ export const WinnerModal = memo(function WinnerModal({
             type="button"
             className="gala-modal__close"
             onClick={onClose}
-            aria-label="Cerrar modal de ganador"
+            aria-label="Cerrar modal de campeón"
           >
             <X size={18} aria-hidden="true" />
           </button>
@@ -92,7 +92,9 @@ export const WinnerModal = memo(function WinnerModal({
         </div>
 
         <span className="section-heading__eyebrow" style={{ marginInline: 'auto' }}>
-          {isMain ? 'Gran Campeón · Operación Temazo Navidad' : 'Campeón · Copa Villancico'}
+          {isMain
+            ? 'Gran Campeón · Árbol de los Campeones'
+            : 'Campeón · Copa Villancico (Torneo de los Duendes)'}
         </span>
 
         <img

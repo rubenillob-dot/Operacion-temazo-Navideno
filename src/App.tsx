@@ -58,10 +58,10 @@ export function App() {
         if (summary.average !== null && summary.totalVotes > 0) {
           gala.setTwitchScore(session.songId, summary.average, summary.totalVotes);
           showToast(
-            `Votación Twitch aplicada a "${session.title}": ${summary.average.toFixed(2)} (${summary.totalVotes} votos).`,
+            `Campanada del Chat (40%) aplicada a "${session.title}": ${summary.average.toFixed(2)} (${summary.totalVotes} votos).`,
           );
         } else {
-          showToast(`Votación finalizada para "${session.title}" sin votos registrados.`);
+          showToast(`Campanada del Chat finalizada para "${session.title}" sin votos registrados.`);
         }
         return;
       }
@@ -69,7 +69,7 @@ export function App() {
       if (session.mode === 'duel-1-2' && session.matchId) {
         gala.recordBattleVotes(session.matchId, summary.votesFor1, summary.votesFor2);
         showToast(
-          `Duelo Twitch cerrado: Opción 1 (${summary.votesFor1}) vs Opción 2 (${summary.votesFor2}).`,
+          `Campanada del Chat 1 vs 2 cerrada: Opción 1 (${summary.votesFor1}) vs Opción 2 (${summary.votesFor2}).`,
         );
       }
     },
@@ -90,7 +90,7 @@ export function App() {
       gala.setAriScore(songId, score);
       const song = gala.songsById[songId];
       showToast(
-        `Nota de Ari (60%) guardada para "${song?.titulo ?? 'canción'}": ${score.toFixed(1)} / 10.`,
+        `Voto del Trineo de Ari (60%) guardado para "${song?.titulo ?? 'canción'}": ${score.toFixed(1)} / 10.`,
       );
     },
     [gala, showToast],
@@ -107,7 +107,7 @@ export function App() {
           mode: 'rating-0-10',
           songId: song.id,
           title: song.titulo,
-          subtitle: `#${String(song.numero).padStart(2, '0')} · ${song.autor} · Chat 40% (0 a 10 con decimales)`,
+          subtitle: `Regalo #${String(song.numero).padStart(2, '0')} · ${song.autor} · Lluvia de Estrellas del Chat (40%, 0 a 10 con decimales)`,
         },
         true,
       );
@@ -121,8 +121,8 @@ export function App() {
         {
           mode: 'duel-1-2',
           matchId: match.id,
-          title: `${match.roundLabel} · Batalla #${match.matchNumber}`,
-          subtitle: 'Escribe 1 o 2 en el chat de #imarixu',
+          title: `${match.roundLabel} · Duelo #${match.matchNumber}`,
+          subtitle: 'Campanada del Chat: escribe 1 o 2 en #imarixu',
           songATitle: songA.titulo,
           songBTitle: songB.titulo,
         },
@@ -135,13 +135,15 @@ export function App() {
   const handleStartFinalPhase = useCallback(() => {
     playSfx('golden-pass');
     gala.startFinalPhase();
-    showToast('Fase Final iniciada: Top 8 en el Cuadro Principal y 8 canciones en la Copa Villancico.');
+    showToast(
+      'Árbol Final encendido: Top 8 en Duelos bajo el Muérdago y 8 canciones en la Copa Villancico · Torneo de los Duendes.',
+    );
   }, [gala, showToast]);
 
   const handleReshuffleFinalPhase = useCallback(() => {
     playSfx('reveal');
     gala.reshuffleFinalPhase();
-    showToast('Cruces recalculados y sorteados para el Top 8 y la Copa Villancico.');
+    showToast('Cruces recalculados para Duelos bajo el Muérdago y el Torneo de los Duendes.');
   }, [gala, showToast]);
 
   const handleResetGala = useCallback(() => {
@@ -151,7 +153,7 @@ export function App() {
     setLyricsModalSongId(null);
     setBattleMatchId(null);
     gala.resetGala();
-    showToast('Gala reiniciada: las 16 casillas navideñas vuelven a estar ocultas.');
+    showToast('Gala reiniciada: los 16 Regalos de Adviento vuelven a estar envueltos.');
   }, [gala, showToast, voting]);
 
   const activeAriSong = ariModalSongId ? gala.songsById[ariModalSongId] ?? null : null;

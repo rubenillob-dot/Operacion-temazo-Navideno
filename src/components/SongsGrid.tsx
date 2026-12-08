@@ -34,7 +34,7 @@ export const SongsGrid = memo(function SongsGrid({
   onOpenAriModal,
   onStartTwitchVote,
 }: SongsGridProps) {
-  const revealedCount = songs.filter((s) => s.revealStage === 3).length;
+  const revealedCount = songs.filter((s) => s.revealStage >= 3).length;
   const allRevealed = revealedCount === songs.length && songs.length > 0;
   const allHidden = songs.every((s) => s.revealStage === 0);
 
@@ -43,26 +43,31 @@ export const SongsGrid = memo(function SongsGrid({
       <div className="section-heading">
         <span className="section-heading__eyebrow">
           <Gift size={14} aria-hidden="true" />
-          <span>Calendario de Adviento · 16 Propuestas de Discord</span>
+          <span>16 Paquetes Sorpresa · Propuestas de Discord</span>
         </span>
         <h2 id="songs-heading" className="section-heading__title">
-          Las 16 Canciones Navideñas
+          Los 16 Regalos de Adviento
         </h2>
         <p className="section-heading__subtitle">
-          Haz clic sobre cada regalo para descubrir pista, autor de Discord con carátula y canción
-          completa. Puntúa con Ari (60%) y Twitch (40%) para clasificar al Top 8.
+          Pulsa sobre cualquier Regalo de Adviento para desenvolver el temazo completo de una sola
+          vez. Puntúalo con el Voto del Trineo de Ari (60%) y la Campanada del Chat (40%).
         </p>
       </div>
 
       <div className="songs-toolbar">
         <div className="songs-toolbar__stats">
           <span className="songs-toolbar__stat-pill">
-            Reveladas: {revealedCount}/{songs.length}
+            Regalos abiertos: {revealedCount}/{songs.length}
           </span>
           <span className="songs-toolbar__stat-pill">
-            Puntuadas: {scoredSongsCount}/{songs.length}
+            Puntuados: {scoredSongsCount}/{songs.length}
           </span>
-          <span className="songs-toolbar__stat-pill">Pases de Oro: {paseDeOroCount}</span>
+          <span
+            className="songs-toolbar__stat-pill"
+            title="Estrellas Mágicas activas (pase directo al Top 8)"
+          >
+            Estrellas Mágicas: {paseDeOroCount}
+          </span>
         </div>
 
         <div className="songs-toolbar__actions">
@@ -71,9 +76,10 @@ export const SongsGrid = memo(function SongsGrid({
             className="btn btn--emerald btn--sm"
             onClick={onRevealAll}
             disabled={allRevealed}
+            title="Desenvolver los 16 Regalos de Adviento a la vez"
           >
             <Eye size={15} aria-hidden="true" />
-            <span>Revelar todas</span>
+            <span>Abrir todos los regalos</span>
           </button>
 
           <button
@@ -81,9 +87,10 @@ export const SongsGrid = memo(function SongsGrid({
             className="btn btn--glass btn--sm"
             onClick={onHideAll}
             disabled={allHidden}
+            title="Volver a envolver los 16 Regalos de Adviento"
           >
             <EyeOff size={15} aria-hidden="true" />
-            <span>Ocultar todas</span>
+            <span>Envolver todos</span>
           </button>
         </div>
       </div>

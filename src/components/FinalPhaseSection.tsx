@@ -118,7 +118,7 @@ function BracketMatchCard({
           }}
         >
           <Swords size={14} aria-hidden="true" />
-          <span>{match.status === 'completed' ? 'Ver / Cambiar duelo' : 'Abrir Batalla 1vs1'}</span>
+          <span>{match.status === 'completed' ? 'Ver / Cambiar duelo' : 'Abrir Duelo 1vs1'}</span>
         </button>
       )}
     </div>
@@ -203,26 +203,26 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
 }: FinalPhaseSectionProps) {
   const mainColumns: BracketColumnSpec[] = [
     {
-      title: 'Cuartos de Final (8 → 4)',
+      title: 'Cuartos bajo el Muérdago (8 → 4)',
       matches: mainMatches.filter((m) => m.round === 'cuartos'),
     },
     {
-      title: 'Semifinales (4 → 2)',
+      title: 'Semis bajo el Muérdago (4 → 2)',
       matches: mainMatches.filter((m) => m.round === 'semis'),
     },
     {
-      title: 'Gran Final Navideña',
+      title: 'Gran Final bajo el Muérdago',
       matches: mainMatches.filter((m) => m.round === 'final'),
     },
   ];
 
   const consolationColumns: BracketColumnSpec[] = [
     {
-      title: 'Cuartos Villancico (8 → 4)',
+      title: 'Cuartos de los Duendes (8 → 4)',
       matches: consolationMatches.filter((m) => m.round === 'copa-cuartos'),
     },
     {
-      title: 'Semis Villancico (4 → 2)',
+      title: 'Semis de los Duendes (4 → 2)',
       matches: consolationMatches.filter((m) => m.round === 'copa-semis'),
     },
     {
@@ -242,14 +242,15 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
         <div className="section-heading">
           <span className="section-heading__eyebrow">
             <Crown size={14} aria-hidden="true" />
-            <span>Fase Final · Eliminatorias 1 vs 1</span>
+            <span>Fase Final · Bracket 1 vs 1 (Top 8)</span>
           </span>
           <h2 id="fase-final-heading" className="section-heading__title">
-            Gran Fase Final y Copa Villancico
+            Duelos bajo el Muérdago
           </h2>
           <p className="section-heading__subtitle">
-            Clasifica automáticamente a las 8 mejores canciones (respetando Pases de Oro) para el
-            cuadro 1vs1, y envía a las otras 8 a la Copa Villancico para que ninguna quede olvidada.
+            Clasifica automáticamente al Top 8 (respetando las Estrellas Mágicas) para los Duelos
+            bajo el Muérdago, y envía a las 8 canciones eliminadas a la Copa Villancico · Torneo de
+            los Duendes.
           </p>
         </div>
 
@@ -257,12 +258,17 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
           <div className="fase-final-cta">
             <Sparkles size={30} className="text-gold" aria-hidden="true" />
             <p className="section-heading__subtitle">
-              Cuando termines de puntuar las 16 propuestas navideñas (o cuando quieras generar los
-              cruces), pulsa el botón para sortear el Top 8 y la Copa Villancico.
+              Cuando termines de valorar los 16 Regalos de Adviento (o cuando quieras generar los
+              emparejamientos), pulsa el botón para iniciar la Fase Final 1vs1 y la Copa Villancico.
             </p>
-            <button type="button" className="btn-start-final" onClick={onStartFinalPhase}>
+            <button
+              type="button"
+              className="btn-start-final"
+              onClick={onStartFinalPhase}
+              title="Inicia la Fase Final 1vs1 con el Top 8 y la Copa Villancico con los 8 eliminados"
+            >
               <Swords size={20} aria-hidden="true" />
-              <span>EMPEZAR FASE FINAL</span>
+              <span>ENCENDER EL ÁRBOL FINAL</span>
             </button>
           </div>
         ) : (
@@ -270,10 +276,10 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
             <div className="songs-toolbar" style={{ marginBottom: '1.5rem' }}>
               <div className="songs-toolbar__stats">
                 <span className="songs-toolbar__stat-pill">
-                  Top 8 Clasificadas: {qualifiedSongs.length}
+                  Top 8 · Muérdago: {qualifiedSongs.length}
                 </span>
                 <span className="songs-toolbar__stat-pill">
-                  Copa Villancico: {eliminatedSongs.length}
+                  Torneo de los Duendes: {eliminatedSongs.length}
                 </span>
               </div>
 
@@ -282,6 +288,7 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
                   type="button"
                   className="btn btn--glass btn--sm"
                   onClick={onReshuffleFinalPhase}
+                  title="Recalcular clasificados según las notas actuales y sortear nuevos cruces"
                 >
                   <Shuffle size={15} aria-hidden="true" />
                   <span>Recalcular y sortear cruces</span>
@@ -293,11 +300,11 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
               columns={mainColumns}
               songsById={songsById}
               champion={mainChampion}
-              championBadge="Campeón Operación Temazo Navidad"
+              championBadge="Campeón · Árbol de los Campeones"
               onOpenBattle={onOpenBattle}
             />
 
-            {/* Sección especial para los 8 eliminados: Copa Villancico */}
+            {/* Sección especial para los 8 eliminados: Copa Villancico · Torneo de los Duendes */}
             <div className="consolation-section" aria-labelledby="copa-villancico-heading">
               <div className="section-heading">
                 <span className="section-heading__eyebrow">
@@ -305,15 +312,18 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
                   <span>Los 8 Eliminados · Segunda Oportunidad Navideña</span>
                 </span>
                 <h3 id="copa-villancico-heading" className="section-heading__title">
-                  Copa Villancico
+                  Copa Villancico · Torneo de los Duendes
                 </h3>
                 <p className="section-heading__subtitle">
-                  Ningún temazo de la comunidad se queda olvidado: las 8 canciones que no entraron
-                  al Top 8 compiten aquí por el título honorífico de la Copa Villancico.
+                  Ningún temazo se queda fuera de la fiesta: las 8 canciones eliminadas en la primera
+                  fase compiten aquí en su propio cuadro 1vs1 para alzar la Copa Villancico.
                 </p>
               </div>
 
-              <div className="consolation-eliminated-list" aria-label="Las 8 canciones de la Copa Villancico">
+              <div
+                className="consolation-eliminated-list"
+                aria-label="Las 8 canciones del Torneo de los Duendes"
+              >
                 {eliminatedSongs.map((song, idx) => {
                   const score = calculateFinalScore(song.notaAri, song.notaChat);
                   return (
@@ -335,7 +345,7 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
                 columns={consolationColumns}
                 songsById={songsById}
                 champion={consolationChampion}
-                championBadge="Campeón Copa Villancico"
+                championBadge="Campeón · Copa Villancico (Duendes)"
                 onOpenBattle={onOpenBattle}
               />
             </div>

@@ -26,7 +26,7 @@ export const TopControls = memo(function TopControls({
             ) : (
               <Volume2 size={18} className="text-gold" aria-hidden="true" />
             )}
-            <span>Volumen general</span>
+            <span>Volumen del Trineo</span>
           </label>
 
           <input
@@ -50,16 +50,17 @@ export const TopControls = memo(function TopControls({
             className="btn btn--glass btn--sm"
             onClick={onToggleFloaters}
             aria-pressed={floatersEnabled}
+            title="Activar o pausar la nieve y notas musicales de fondo"
           >
             <Snowflake size={15} aria-hidden="true" />
-            <span>{floatersEnabled ? 'Efectos: Activos' : 'Efectos: Pausados'}</span>
+            <span>{floatersEnabled ? 'Nieve y notas: On' : 'Nieve y notas: Off'}</span>
           </button>
 
           <button
             type="button"
             className="btn btn--glass btn--sm"
             onClick={onResetGala}
-            title="Reiniciar revelaciones, notas y torneo"
+            title="Volver a envolver los 16 Regalos de Adviento y reiniciar notas y torneo"
           >
             <RotateCcw size={15} aria-hidden="true" />
             <span>Reiniciar gala</span>
