@@ -65,7 +65,7 @@
 }
 
 /* ==========================================================================
-   2. Tarjeta de Canción (.song-card) & Temas Navideños
+   2. Tarjeta de Canción (.song-card) & Cajas de Regalo Navideñas
    ========================================================================== */
 
 .song-card {
@@ -74,7 +74,22 @@
   --card-accent-border: var(--border-gold);
   --card-ribbon: rgba(217, 169, 78, 0.36);
 
+  /* Tokens de caja de regalo (envoltura, tapa y cinta satinada) */
+  --gift-wrap-top: rgba(58, 40, 12, 0.94);
+  --gift-wrap-mid: rgba(31, 22, 10, 0.96);
+  --gift-wrap-bottom: rgba(10, 16, 22, 0.98);
+  --gift-lid-top: rgba(128, 92, 28, 0.96);
+  --gift-lid-bottom: rgba(74, 50, 14, 0.98);
+  --gift-ribbon-edge: #7b1428;
+  --gift-ribbon-mid: #b71f3b;
+  --gift-ribbon-sheen: #e9536f;
+  --gift-ribbon-stitch: rgba(248, 226, 168, 0.78);
+  --gift-pattern-tint: rgba(244, 213, 141, 0.16);
+  --gift-glow-core: rgba(255, 236, 179, 0.72);
+  --gift-glow-mid: rgba(217, 169, 78, 0.32);
+
   position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -95,26 +110,56 @@
   transform: translateY(-4px);
 }
 
-/* Variantes cromáticas navideñas */
+/* Variantes cromáticas navideñas (oro champán, carmesí rubí, esmeralda abeto) */
 .song-card--gold {
   --card-accent: var(--gold-bright);
   --card-accent-soft: rgba(244, 213, 141, 0.16);
-  --card-accent-border: rgba(217, 169, 78, 0.42);
-  --card-ribbon: rgba(244, 213, 141, 0.34);
+  --card-accent-border: rgba(217, 169, 78, 0.46);
+  --card-ribbon: rgba(183, 31, 59, 0.85);
+  --gift-wrap-top: rgba(102, 72, 20, 0.95);
+  --gift-wrap-mid: rgba(56, 38, 12, 0.97);
+  --gift-wrap-bottom: rgba(18, 16, 14, 0.99);
+  --gift-lid-top: rgba(142, 102, 30, 0.96);
+  --gift-lid-bottom: rgba(84, 57, 15, 0.98);
+  --gift-ribbon-edge: #6d1022;
+  --gift-ribbon-mid: #b31e3a;
+  --gift-ribbon-sheen: #e64c69;
+  --gift-ribbon-stitch: rgba(244, 213, 141, 0.84);
+  --gift-pattern-tint: rgba(255, 232, 174, 0.16);
 }
 
 .song-card--crimson {
   --card-accent: #ff6b86;
   --card-accent-soft: rgba(217, 45, 75, 0.18);
-  --card-accent-border: rgba(217, 45, 75, 0.42);
-  --card-ribbon: rgba(217, 45, 75, 0.36);
+  --card-accent-border: rgba(217, 45, 75, 0.46);
+  --card-ribbon: rgba(217, 169, 78, 0.88);
+  --gift-wrap-top: rgba(114, 18, 38, 0.96);
+  --gift-wrap-mid: rgba(68, 10, 24, 0.97);
+  --gift-wrap-bottom: rgba(22, 8, 15, 0.99);
+  --gift-lid-top: rgba(144, 24, 48, 0.96);
+  --gift-lid-bottom: rgba(88, 14, 30, 0.98);
+  --gift-ribbon-edge: #8a6017;
+  --gift-ribbon-mid: #d3a145;
+  --gift-ribbon-sheen: #fae4a8;
+  --gift-ribbon-stitch: rgba(255, 249, 230, 0.82);
+  --gift-pattern-tint: rgba(244, 213, 141, 0.15);
 }
 
 .song-card--emerald {
   --card-accent: #5fe2ab;
   --card-accent-soft: rgba(34, 160, 107, 0.18);
-  --card-accent-border: rgba(34, 160, 107, 0.44);
-  --card-ribbon: rgba(34, 160, 107, 0.36);
+  --card-accent-border: rgba(34, 160, 107, 0.46);
+  --card-ribbon: rgba(217, 169, 78, 0.88);
+  --gift-wrap-top: rgba(18, 86, 60, 0.96);
+  --gift-wrap-mid: rgba(11, 52, 37, 0.97);
+  --gift-wrap-bottom: rgba(6, 20, 18, 0.99);
+  --gift-lid-top: rgba(24, 108, 75, 0.96);
+  --gift-lid-bottom: rgba(13, 66, 46, 0.98);
+  --gift-ribbon-edge: #8c6218;
+  --gift-ribbon-mid: #d6a549;
+  --gift-ribbon-sheen: #fbe6ae;
+  --gift-ribbon-stitch: rgba(255, 248, 224, 0.82);
+  --gift-pattern-tint: rgba(244, 213, 141, 0.14);
 }
 
 /* Pase de Oro (.song-card--golden-pass) */
@@ -135,11 +180,17 @@
   border-radius: inherit;
   border: 1px solid rgba(255, 244, 210, 0.48);
   pointer-events: none;
+  z-index: 3;
 }
 
 /* Animación de revelado paso a paso (GPU-only) */
 .song-card--revealing {
   animation: song-card-reveal 420ms var(--ease-gala) both;
+}
+
+.song-card--just-opened {
+  animation: gift-box-unwrap 460ms var(--ease-spring) both;
+  will-change: transform, opacity;
 }
 
 .song-card--playing {
@@ -148,12 +199,232 @@
 }
 
 /* ==========================================================================
+   2B. Anatomía de Caja de Regalo Navideña (Papel, Tapa, Luz, Cintas, Lazo)
+   Todas las capas decorativas llevan pointer-events: none y animan solo GPU
+   ========================================================================== */
+
+/* Textura metalizada de papel de regalo (brillo diagonal + micro-rombos) */
+.song-card__wrap-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 248, 226, 0.05) 0 2px,
+      transparent 2px 16px
+    ),
+    radial-gradient(circle at 2px 2px, var(--gift-pattern-tint) 1.35px, transparent 1.5px),
+    radial-gradient(circle at 14px 14px, rgba(255, 250, 232, 0.1) 1px, transparent 1.2px);
+  background-size: auto, 24px 24px, 24px 24px;
+  opacity: 0.9;
+  transition: opacity 420ms var(--ease-gala);
+}
+
+.song-card--stage-0 .song-card__wrap-pattern {
+  opacity: 0.9;
+}
+
+.song-card--stage-1 .song-card__wrap-pattern {
+  opacity: 0.45;
+}
+
+.song-card--stage-2 .song-card__wrap-pattern {
+  opacity: 0.2;
+}
+
+.song-card--stage-3 .song-card__wrap-pattern {
+  opacity: 0.08;
+}
+
+/* Resplandor cálido dorado que asoma bajo la tapa al abrirse */
+.song-card__gift-glow {
+  position: absolute;
+  top: 32px;
+  left: 6%;
+  right: 6%;
+  height: 46px;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 74% 100% at 50% 0%,
+    var(--gift-glow-core) 0%,
+    var(--gift-glow-mid) 46%,
+    transparent 78%
+  );
+  opacity: 0;
+  transform: translate3d(0, -6px, 0) scaleX(0.72);
+  transition: transform 440ms var(--ease-gala), opacity 380ms var(--ease-gala);
+  will-change: transform, opacity;
+}
+
+.song-card--stage-0:hover .song-card__gift-glow {
+  opacity: 0.34;
+  transform: translate3d(0, -2px, 0) scaleX(0.86);
+}
+
+.song-card--stage-1 .song-card__gift-glow {
+  opacity: 0.92;
+  transform: translate3d(0, 0, 0) scaleX(1);
+}
+
+.song-card--stage-2 .song-card__gift-glow {
+  opacity: 0.52;
+  transform: translate3d(0, -10px, 0) scaleX(1.06);
+}
+
+.song-card--stage-3 .song-card__gift-glow {
+  opacity: 0;
+  transform: translate3d(0, -18px, 0) scaleX(0.9);
+}
+
+/* Tapa superior de la caja de regalo con bisel metálico y sombra inferior */
+.song-card__gift-lid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 52px;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: var(--radius-xl) var(--radius-xl) 4px 4px;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 248, 226, 0.16) 0%,
+      transparent 28%,
+      rgba(2, 6, 12, 0.24) 100%
+    ),
+    linear-gradient(180deg, var(--gift-lid-top) 0%, var(--gift-lid-bottom) 100%);
+  border-bottom: 2px solid rgba(244, 213, 141, 0.64);
+  box-shadow:
+    0 9px 18px rgba(2, 6, 12, 0.56),
+    inset 0 1px 0 rgba(255, 248, 226, 0.32);
+  transform-origin: 18% 0%;
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition: transform 460ms var(--ease-gala), opacity 380ms var(--ease-gala);
+  will-change: transform, opacity;
+}
+
+/* Filigrana dorada inferior y continuidad de cinta vertical sobre la tapa */
+.song-card__gift-lid::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 244, 210, 0.42) 20%,
+    rgba(244, 213, 141, 0.8) 50%,
+    rgba(255, 244, 210, 0.42) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.song-card__gift-lid::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 24px;
+  transform: translate3d(-50%, 0, 0);
+  background: linear-gradient(
+    90deg,
+    var(--gift-ribbon-edge) 0%,
+    var(--gift-ribbon-mid) 26%,
+    var(--gift-ribbon-sheen) 50%,
+    var(--gift-ribbon-mid) 74%,
+    var(--gift-ribbon-edge) 100%
+  );
+  border-left: 1px dashed var(--gift-ribbon-stitch);
+  border-right: 1px dashed var(--gift-ribbon-stitch);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.song-card--stage-0 .song-card__gift-lid {
+  transform: translate3d(0, 0, 0) rotate(0deg);
+  opacity: 1;
+}
+
+.song-card--stage-0:hover .song-card__gift-lid {
+  transform: translate3d(0, -3px, 0) rotate(-0.35deg);
+}
+
+.song-card--stage-1 .song-card__gift-lid {
+  transform: translate3d(0, -10px, 0) rotate(-0.8deg);
+  opacity: 0.94;
+}
+
+.song-card--stage-2 .song-card__gift-lid {
+  transform: translate3d(0, -28px, 0) rotate(-2.5deg);
+  opacity: 0.45;
+}
+
+.song-card--stage-3 .song-card__gift-lid {
+  transform: translate3d(0, -56px, 0) rotate(-3deg);
+  opacity: 0;
+}
+
+/* Lazo SVG esculpido sobre la intersección de cinta y tapa */
+.song-card__gift-bow {
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  z-index: 3;
+  width: 74px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transform: translate3d(-50%, -50%, 0) scale(1);
+  opacity: 1;
+  transition: transform 440ms var(--ease-spring), opacity 340ms var(--ease-gala);
+  will-change: transform, opacity;
+}
+
+.song-card__gift-bow svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(2, 6, 12, 0.56));
+}
+
+.song-card--stage-0:hover .song-card__gift-bow {
+  transform: translate3d(-50%, -54%, 0) scale(1.06) rotate(-2deg);
+}
+
+.song-card--stage-1 .song-card__gift-bow {
+  opacity: 0.76;
+  transform: translate3d(-50%, -62%, 0) scale(0.88) rotate(-8deg);
+  animation: gift-bow-sway 3.2s ease-in-out infinite;
+}
+
+.song-card--stage-2 .song-card__gift-bow,
+.song-card--stage-3 .song-card__gift-bow {
+  opacity: 0;
+  transform: translate3d(-50%, -92%, 0) scale(0.7) rotate(-14deg);
+  animation: none;
+}
+
+/* ==========================================================================
    3. Barra Superior de Tarjeta (Slot, Progreso de 3 Estrellas, Step Back)
+   Siempre en z-index: 4 por encima de tapas/lazos para mantener clics libres
    ========================================================================== */
 
 .song-card__top-bar {
   position: relative;
-  z-index: 3;
+  z-index: 4;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -233,62 +504,208 @@
 .song-card--stage-0 {
   cursor: pointer;
   background:
-    radial-gradient(circle at 50% 48%, var(--card-accent-soft), transparent 64%),
-    linear-gradient(155deg, rgba(16, 36, 48, 0.92), rgba(7, 15, 22, 0.98));
+    radial-gradient(circle at 50% 42%, var(--card-accent-soft), transparent 66%),
+    linear-gradient(
+      165deg,
+      var(--gift-wrap-top) 0%,
+      var(--gift-wrap-mid) 52%,
+      var(--gift-wrap-bottom) 100%
+    );
 }
 
+/* Cintas satinadas metálicas con pespunte dorado */
 .song-card__ribbon-h,
 .song-card__ribbon-v {
   position: absolute;
   pointer-events: none;
   z-index: 1;
+  opacity: 0.95;
+  transition: transform 440ms var(--ease-gala), opacity 360ms var(--ease-gala);
+  will-change: transform, opacity;
 }
 
 .song-card__ribbon-h {
   left: 0;
   right: 0;
   top: 50%;
-  height: 20px;
-  transform: translateY(-50%);
+  height: 24px;
+  transform: translate3d(0, -50%, 0);
   background: linear-gradient(
     180deg,
-    rgba(255, 248, 226, 0.14) 0%,
-    var(--card-ribbon) 22%,
-    var(--card-ribbon) 78%,
-    rgba(255, 248, 226, 0.14) 100%
+    var(--gift-ribbon-edge) 0%,
+    var(--gift-ribbon-mid) 22%,
+    var(--gift-ribbon-sheen) 50%,
+    var(--gift-ribbon-mid) 78%,
+    var(--gift-ribbon-edge) 100%
   );
-  border-top: 1px solid rgba(244, 213, 141, 0.34);
-  border-bottom: 1px solid rgba(244, 213, 141, 0.34);
+  border-top: 1px solid rgba(255, 246, 222, 0.45);
+  border-bottom: 1px solid rgba(255, 246, 222, 0.45);
+  box-shadow: 0 4px 12px rgba(2, 6, 12, 0.42);
+}
+
+.song-card__ribbon-h::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 3px;
+  bottom: 3px;
+  border-top: 1px dashed var(--gift-ribbon-stitch);
+  border-bottom: 1px dashed var(--gift-ribbon-stitch);
+  pointer-events: none;
 }
 
 .song-card__ribbon-v {
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 20px;
-  transform: translateX(-50%);
+  width: 24px;
+  transform: translate3d(-50%, 0, 0);
   background: linear-gradient(
     90deg,
-    rgba(255, 248, 226, 0.14) 0%,
-    var(--card-ribbon) 22%,
-    var(--card-ribbon) 78%,
-    rgba(255, 248, 226, 0.14) 100%
+    var(--gift-ribbon-edge) 0%,
+    var(--gift-ribbon-mid) 22%,
+    var(--gift-ribbon-sheen) 50%,
+    var(--gift-ribbon-mid) 78%,
+    var(--gift-ribbon-edge) 100%
   );
-  border-left: 1px solid rgba(244, 213, 141, 0.34);
-  border-right: 1px solid rgba(244, 213, 141, 0.34);
+  border-left: 1px solid rgba(255, 246, 222, 0.45);
+  border-right: 1px solid rgba(255, 246, 222, 0.45);
+  box-shadow: 0 0 14px rgba(2, 6, 12, 0.42);
+}
+
+.song-card__ribbon-v::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 3px;
+  right: 3px;
+  border-left: 1px dashed var(--gift-ribbon-stitch);
+  border-right: 1px dashed var(--gift-ribbon-stitch);
+  pointer-events: none;
+}
+
+/* Stage 1: las cintas se aflojan y se apartan suavemente */
+.song-card--stage-1 .song-card__ribbon-h {
+  opacity: 0.55;
+  transform: translate3d(0, calc(-50% + 14px), 0) rotate(-1.2deg) scaleY(0.92);
+}
+
+.song-card--stage-1 .song-card__ribbon-v {
+  opacity: 0.55;
+  transform: translate3d(calc(-50% + 12px), 0, 0) rotate(1.1deg) scaleX(0.92);
+}
+
+/* Stage 2 & 3: cintas fuera del camino */
+.song-card--stage-2 .song-card__ribbon-h,
+.song-card--stage-2 .song-card__ribbon-v,
+.song-card--stage-3 .song-card__ribbon-h,
+.song-card--stage-3 .song-card__ribbon-v {
+  opacity: 0;
 }
 
 .song-card__gift {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 0.95rem;
-  padding: 1rem 0.5rem;
+  gap: 0.85rem;
+  padding: 1.55rem 0.5rem 0.75rem;
+}
+
+/* Etiqueta colgante navideña (#01..#16 + adorno festivo) */
+.song-card__gift-tag {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.16rem;
+  min-width: 104px;
+  padding: 1.1rem 1.25rem 0.78rem;
+  border-radius: 12px 12px 14px 14px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.72), transparent 62%),
+    linear-gradient(155deg, #fcf5e5 0%, #f0dfb9 56%, #e0bf84 100%);
+  border: 1.5px solid rgba(217, 169, 78, 0.9);
+  box-shadow:
+    0 10px 24px rgba(2, 7, 12, 0.54),
+    inset 0 0 0 3px rgba(148, 27, 49, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  color: #2c1215;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  transform: rotate(-2deg);
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+
+/* Ojal perforado de la etiqueta */
+.song-card__gift-tag::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translate3d(-50%, 0, 0);
+  border-radius: 50%;
+  background: var(--bg-night-deep);
+  border: 1.5px solid #b5832c;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+
+/* Cordel dorado colgante */
+.song-card__gift-tag::after {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  width: 2px;
+  height: 22px;
+  transform: translate3d(-50%, 0, 0);
+  background: linear-gradient(180deg, rgba(244, 213, 141, 0.38), #f4d58d 75%, #b5832c);
+  pointer-events: none;
+}
+
+.song-card--emerald .song-card__gift-tag {
+  box-shadow:
+    0 10px 24px rgba(2, 7, 12, 0.54),
+    inset 0 0 0 3px rgba(20, 92, 64, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  color: #103224;
+}
+
+.song-card--gold .song-card__gift-tag {
+  box-shadow:
+    0 10px 24px rgba(2, 7, 12, 0.54),
+    inset 0 0 0 3px rgba(148, 27, 49, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  color: #35160e;
+}
+
+.song-card--stage-0:hover .song-card__gift-tag {
+  transform: rotate(0deg) translate3d(0, -3px, 0) scale(1.04);
+}
+
+.song-card__gift-tag-ornament {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.song-card__gift-tag-number {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 900;
+  line-height: 1.08;
 }
 
 .song-card__seal {
@@ -329,18 +746,20 @@
   font-size: 1.06rem;
   font-weight: 700;
   color: var(--text-ivory);
-  background: rgba(5, 13, 20, 0.78);
-  padding: 0.3rem 0.85rem;
+  background: rgba(5, 13, 20, 0.84);
+  padding: 0.32rem 0.9rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-sm);
 }
 
 .song-card__gift-hint {
   font-size: 0.8rem;
   color: var(--text-warm);
-  background: rgba(5, 13, 20, 0.74);
-  padding: 0.22rem 0.72rem;
+  background: rgba(5, 13, 20, 0.8);
+  padding: 0.24rem 0.78rem;
   border-radius: var(--radius-pill);
+  border: 1px solid rgba(251, 247, 239, 0.12);
 }
 
 /* ==========================================================================
@@ -349,9 +768,14 @@
 
 .song-card--stage-1 {
   cursor: pointer;
+  background:
+    radial-gradient(circle at 50% 18%, var(--card-accent-soft), transparent 62%),
+    linear-gradient(175deg, rgba(16, 30, 42, 0.94), rgba(7, 15, 22, 0.97));
 }
 
 .song-card__clue-wrap {
+  position: relative;
+  z-index: 3;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -359,7 +783,7 @@
   justify-content: center;
   text-align: center;
   gap: 0.95rem;
-  padding: 0.85rem 0.5rem;
+  padding: 1.35rem 0.5rem 0.75rem;
 }
 
 .song-card__tag {
@@ -404,6 +828,8 @@
 }
 
 .song-card__preview {
+  position: relative;
+  z-index: 3;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -461,6 +887,8 @@
 }
 
 .song-card__header {
+  position: relative;
+  z-index: 3;
   display: flex;
   align-items: flex-start;
   gap: 0.85rem;
@@ -531,6 +959,8 @@
 
 /* Reproductor de Audio (.audio-player) */
 .audio-player {
+  position: relative;
+  z-index: 3;
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -595,6 +1025,8 @@
 
 /* Botones de Acción (Letra, Nota Ari, Voto Twitch) */
 .song-card__actions {
+  position: relative;
+  z-index: 3;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.45rem;
@@ -671,6 +1103,8 @@
 
 /* Badges de Puntuación (.score-badges) */
 .score-badges {
+  position: relative;
+  z-index: 3;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.45rem;
@@ -733,6 +1167,106 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
+}
+
+/* ==========================================================================
+   7B. Efectos GPU de Revelado (.song-card__reveal-fx) & Grand Reveal Stage 3
+   60 FPS: únicamente transform y opacity, pointer-events: none en overlays
+   ========================================================================== */
+
+.song-card__reveal-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.song-card__reveal-flash {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(255, 251, 236, 0.86) 0%,
+    rgba(244, 213, 141, 0.56) 26%,
+    rgba(217, 45, 75, 0.28) 54%,
+    transparent 74%
+  );
+  will-change: transform, opacity;
+  animation: gift-reveal-flash 680ms var(--ease-gala) forwards;
+}
+
+.song-card__reveal-flash::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 24%,
+    rgba(255, 250, 232, 0.54) 48%,
+    rgba(244, 213, 141, 0.34) 56%,
+    transparent 74%
+  );
+  will-change: transform, opacity;
+  animation: gift-reveal-sheen 680ms var(--ease-gala) forwards;
+}
+
+.song-card__reveal-spark {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  margin-left: -7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  line-height: 1;
+  color: var(--spark-color, var(--gold-bright));
+  text-shadow: 0 0 8px rgba(244, 213, 141, 0.72);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: gift-spark-burst 720ms var(--ease-gala) var(--sd, 0ms) forwards;
+}
+
+.song-card__reveal-spark:empty {
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fffdf4 0%,
+    var(--spark-color, var(--gold-bright)) 54%,
+    transparent 100%
+  );
+}
+
+/* Coreografía escalonada de entrada al revelar Stage 3 (canción completa) */
+.song-card--grand-reveal .song-card__reveal-cover {
+  animation: song-part-reveal 420ms ease-out 40ms both;
+}
+
+.song-card--grand-reveal .song-card__reveal-meta {
+  animation: song-part-reveal 420ms ease-out 110ms both;
+}
+
+.song-card--grand-reveal .song-card__reveal-player {
+  animation: song-part-reveal 420ms ease-out 180ms both;
+}
+
+.song-card--grand-reveal .song-card__reveal-actions {
+  animation: song-part-reveal 420ms ease-out 250ms both;
+}
+
+.song-card--grand-reveal .song-card__reveal-scores {
+  animation: song-part-reveal 420ms ease-out 320ms both;
 }
 
 /* ==========================================================================

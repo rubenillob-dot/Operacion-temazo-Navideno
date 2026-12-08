@@ -38,11 +38,11 @@
   0%,
   100% {
     transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.72;
+    opacity: 0.44;
   }
   50% {
     transform: translate3d(18px, -14px, 0) scale(1.06);
-    opacity: 0.92;
+    opacity: 0.62;
   }
 }
 
@@ -50,11 +50,11 @@
   0%,
   100% {
     transform: translate3d(0, 0, 0) scale(1.04);
-    opacity: 0.68;
+    opacity: 0.42;
   }
   50% {
     transform: translate3d(-16px, 16px, 0) scale(0.96);
-    opacity: 0.88;
+    opacity: 0.58;
   }
 }
 
@@ -135,6 +135,121 @@
   100% {
     transform: scale(1) translate3d(0, 0, 0);
     opacity: 1;
+  }
+}
+
+/* Rebote elástico GPU al abrir una caja de regalo navideño */
+@keyframes gift-box-unwrap {
+  0% {
+    transform: scale(0.95) translate3d(0, 8px, 0);
+    opacity: 0.72;
+  }
+  44% {
+    transform: scale(1.028) translate3d(0, -4px, 0);
+    opacity: 1;
+  }
+  74% {
+    transform: scale(0.994) translate3d(0, 1px, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+/* Balanceo sutil del lazo aflojado en Stage 1 */
+@keyframes gift-bow-sway {
+  0%,
+  100% {
+    transform: translate3d(-50%, -62%, 0) scale(0.88) rotate(-8deg);
+  }
+  50% {
+    transform: translate3d(-50%, -60%, 0) scale(0.88) rotate(-4.5deg);
+  }
+}
+
+/* Destello dorado/carmesí al abrir cada etapa del regalo (GPU-only) */
+@keyframes gift-reveal-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.66) translate3d(-18%, -10%, 0);
+  }
+  22% {
+    opacity: 0.92;
+    transform: scale(1.04) translate3d(0, 0, 0);
+  }
+  64% {
+    opacity: 0.44;
+    transform: scale(1.16) translate3d(14%, 5%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.26) translate3d(26%, 8%, 0);
+  }
+}
+
+/* Barrido diagonal de brillo festivo dentro del flash */
+@keyframes gift-reveal-sheen {
+  0% {
+    opacity: 0;
+    transform: translate3d(-115%, 0, 0) skewX(-18deg);
+  }
+  26% {
+    opacity: 0.82;
+  }
+  75% {
+    opacity: 0.34;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(135%, 0, 0) skewX(-18deg);
+  }
+}
+
+/* Estallido de micro-chispas y estrellas navideñas (GPU-only) */
+@keyframes gift-spark-burst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.25) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(
+        calc(var(--sx, 0px) * 0.35),
+        calc(var(--sy, -44px) * 0.35),
+        0
+      )
+      scale(var(--sc, 1.1))
+      rotate(calc(var(--sr, 45deg) * 0.35));
+  }
+  72% {
+    opacity: 0.88;
+    transform: translate3d(
+        calc(var(--sx, 0px) * 0.88),
+        calc(var(--sy, -44px) * 0.88),
+        0
+      )
+      scale(calc(var(--sc, 1) * 0.85))
+      rotate(calc(var(--sr, 45deg) * 0.85));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--sx, 0px), var(--sy, -44px), 0)
+      scale(0.15)
+      rotate(var(--sr, 45deg));
+  }
+}
+
+/* Entrada escalonada de elementos al revelar el temazo completo (Stage 3) */
+@keyframes song-part-reveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -279,8 +394,28 @@
   .gala-badge::after,
   .gala-title::after,
   .empecemos-banner__text::after,
-  .chat-star-node {
+  .chat-star-node,
+  .song-card__gift-bow,
+  .song-card--just-opened,
+  .song-card--revealing {
     animation: none !important;
+  }
+
+  .song-card__reveal-fx,
+  .song-card__reveal-flash,
+  .song-card__reveal-spark {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .song-card--grand-reveal .song-card__reveal-cover,
+  .song-card--grand-reveal .song-card__reveal-meta,
+  .song-card--grand-reveal .song-card__reveal-player,
+  .song-card--grand-reveal .song-card__reveal-actions,
+  .song-card--grand-reveal .song-card__reveal-scores {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .ambient-floaters {

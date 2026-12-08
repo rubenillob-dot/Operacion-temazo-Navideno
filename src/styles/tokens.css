@@ -192,7 +192,6 @@ body {
     radial-gradient(ellipse 90% 60% at 50% -10%, rgba(11, 33, 26, 0.68), transparent 65%),
     radial-gradient(ellipse 70% 50% at 100% 10%, rgba(36, 9, 18, 0.55), transparent 60%),
     linear-gradient(180deg, #050d14 0%, #08141c 42%, #061118 76%, #050d14 100%);
-  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;

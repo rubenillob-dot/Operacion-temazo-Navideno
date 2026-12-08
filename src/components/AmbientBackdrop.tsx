@@ -46,6 +46,15 @@ export const AmbientBackdrop = memo(function AmbientBackdrop({
   return (
     <>
       <div className="ambient-backdrop" aria-hidden="true">
+        <img
+          className="ambient-bg-photo"
+          src="./assets/imagen/navidad-bg.jpg"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          fetchPriority="high"
+        />
+        <div className="ambient-bg-vignette" aria-hidden="true" />
         <span className="ambient-orb ambient-orb--gold" />
         <span className="ambient-orb ambient-orb--crimson" />
         <span className="ambient-orb ambient-orb--emerald" />
