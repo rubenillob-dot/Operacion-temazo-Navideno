@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Sparkles } from 'lucide-react';
+import { Cookie, Sparkles } from 'lucide-react';
 import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { AriScoreModal } from './components/AriScoreModal';
 import { BattleModal } from './components/BattleModal';
 import { ChatStarsOverlay } from './components/ChatStarsOverlay';
+import { ChristmasCookieBanner } from './components/ChristmasCookieBanner';
 import { CreditsSection } from './components/CreditsSection';
 import { EmpecemosBanner } from './components/EmpecemosBanner';
 import { FinalPhaseSection } from './components/FinalPhaseSection';
@@ -16,6 +17,7 @@ import { SongsGrid } from './components/SongsGrid';
 import { TopControls } from './components/TopControls';
 import { TwitchVotingOverlay } from './components/TwitchVotingOverlay';
 import { WinnerModal } from './components/WinnerModal';
+import { useCookieConsent } from './hooks/useCookieConsent';
 import { useGalaState } from './hooks/useGalaState';
 import { useTwitchVoting } from './hooks/useTwitchVoting';
 import { playSfx, stop as stopAudio } from './services/audioEngine';
@@ -23,6 +25,7 @@ import type { ActiveVotingSession, DuelMatch, GalaSong, VotingSummary } from './
 
 export function App() {
   const gala = useGalaState();
+  const cookies = useCookieConsent();
   const [floatersEnabled, setFloatersEnabled] = useState(true);
   const [ariModalSongId, setAriModalSongId] = useState<string | null>(null);
   const [lyricsModalSongId, setLyricsModalSongId] = useState<string | null>(null);
@@ -251,8 +254,38 @@ export function App() {
             </a>{' '}
             · Ponderación oficial 60% Ari / 40% Chat.
           </p>
+          <button
+            type="button"
+            className="footer-cookie-btn"
+            onClick={cookies.reopenPreferences}
+            title="Abrir o cambiar las preferencias de Galletas Navideñas (cookies locales)"
+          >
+            <Cookie size={14} className="text-gold" aria-hidden="true" />
+            <span>
+              Galletas Navideñas (Cookies)
+              {cookies.choice
+                ? ` · ${cookies.choice === 'accepted' ? 'Aceptadas' : 'Solo esenciales'}`
+                : ''}
+            </span>
+          </button>
         </div>
       </footer>
+
+      {/* Aviso navideño de cookies (no intrusivo, debajo de modales) */}
+      <ChristmasCookieBanner
+        isVisible={cookies.isVisible}
+        isClosing={cookies.isClosing}
+        currentChoice={cookies.choice}
+        onAcceptAll={() => {
+          cookies.acceptAll();
+          showToast('¡Galletas Navideñas aceptadas! Preferencias guardadas en tu navegador.');
+        }}
+        onAcceptEssential={() => {
+          cookies.acceptEssential();
+          showToast('Preferencia guardada: solo galletas esenciales del taller.');
+        }}
+        onDismiss={cookies.dismissWithoutChange}
+      />
 
       {/* Modales interactivos y Overlay de votación Twitch */}
       <AriScoreModal

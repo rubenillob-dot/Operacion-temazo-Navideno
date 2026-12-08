@@ -528,6 +528,29 @@
   }
 }
 
+/* Entrada y salida suave del aviso de Galletas Navideñas (GPU-only) */
+@keyframes cookie-banner-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 26px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+}
+
+@keyframes cookie-banner-out {
+  0% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, 22px, 0) scale(0.98);
+  }
+}
+
 /* ==========================================================================
    Accesibilidad: Preferencia de Movimiento Reducido
    ========================================================================== */
@@ -554,7 +577,9 @@
   .song-card__gift-bow,
   .song-card--just-opened,
   .song-card--revealing,
-  .song-card--grand-reveal {
+  .song-card--grand-reveal,
+  .cookie-banner,
+  .cookie-banner--closing {
     animation: none !important;
   }
 
