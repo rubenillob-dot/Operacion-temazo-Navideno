@@ -1537,716 +1537,971 @@
 }
 
 /* ==========================================================================
-   8B. Tablero de Rondas Escalonadas (.bracket-board) — Muérdago y Duendes
-   Sin desbordamiento horizontal, ganador inequívoco y conectores claros
+   8B. Árboles de Navidad Ascendentes (.christmas-tree) — Muérdago y Duendes
+   Base Cuartos (4) ↑ Semifinales (2) ↑ La Copa (1) ↑ Estrella + Tronco
+   Simétrico, 60 FPS GPU-only, contraste nítido y cero desbordamiento
    ========================================================================== */
 
-.bracket-board {
-  --bracket-accent: var(--gold-bright);
-  --bracket-accent-soft: rgba(244, 213, 141, 0.14);
-  --bracket-accent-border: rgba(244, 213, 141, 0.45);
-  --bracket-line: rgba(244, 213, 141, 0.34);
-  --bracket-line-active: rgba(244, 213, 141, 0.78);
+.christmas-tree {
+  --tree-accent: var(--gold-bright);
+  --tree-accent-strong: #ffe39e;
+  --tree-accent-soft: rgba(244, 213, 141, 0.16);
+  --tree-accent-border: rgba(244, 213, 141, 0.48);
+  --tree-line: rgba(244, 213, 141, 0.38);
+  --tree-line-active: rgba(244, 213, 141, 0.86);
+  --tree-trim: rgba(217, 45, 75, 0.52);
+  --tree-winner-grad: linear-gradient(
+    95deg,
+    rgba(244, 213, 141, 0.24) 0%,
+    rgba(34, 160, 107, 0.18) 60%,
+    rgba(7, 17, 25, 0.94) 100%
+  );
+  --tree-star-halo: rgba(244, 213, 141, 0.34);
 
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   width: 100%;
-}
-
-.bracket-board--consolation {
-  --bracket-accent: #79ebb9;
-  --bracket-accent-soft: rgba(34, 160, 107, 0.16);
-  --bracket-accent-border: rgba(34, 160, 107, 0.52);
-  --bracket-line: rgba(34, 160, 107, 0.38);
-  --bracket-line-active: rgba(121, 235, 185, 0.8);
-}
-
-/* Barra de progreso de fases */
-.bracket-stepper {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem 0.65rem;
-  margin: 0 0 1.35rem;
-  padding: 0.75rem 1rem;
-  border-radius: var(--radius-lg);
-  background: rgba(5, 13, 20, 0.72);
-  border: 1px solid var(--border-subtle);
-}
-
-.bracket-stepper__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.34rem 0.78rem;
-  border-radius: var(--radius-pill);
-  background: rgba(12, 27, 38, 0.72);
-  border: 1px solid var(--border-subtle);
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--text-muted);
-}
-
-.bracket-stepper__item--current {
-  border-color: var(--bracket-accent-border);
-  background: var(--bracket-accent-soft);
-  color: var(--text-ivory);
-}
-
-.bracket-stepper__item--done {
-  border-color: rgba(34, 160, 107, 0.58);
-  background: rgba(20, 92, 64, 0.34);
-  color: #8bf0c3;
-}
-
-.bracket-stepper__num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: rgba(5, 13, 20, 0.72);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--bracket-accent);
-}
-
-.bracket-stepper__count {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--bracket-accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.bracket-stepper__arrow {
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  opacity: 0.7;
-}
-
-/* Cabecera de cada ronda */
-.bracket-stage {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.bracket-stage__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.45rem 1rem;
-  padding: 0.65rem 1.05rem;
-  border-radius: var(--radius-md);
-  background: rgba(5, 13, 20, 0.78);
-  border: 1px solid var(--bracket-accent-border);
-}
-
-.bracket-stage__title {
-  font-family: var(--font-display);
-  font-size: clamp(0.88rem, 1.5vw, 1.04rem);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--bracket-accent);
-}
-
-.bracket-stage__hint {
-  font-size: 0.82rem;
-  color: var(--text-warm);
-}
-
-/* Agrupación de Cuartos por Rama A / Rama B */
-.bracket-branches-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 2.2vw, 1.65rem);
-  align-items: start;
-}
-
-.bracket-branch-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  padding: clamp(0.85rem, 1.8vw, 1.15rem);
   border-radius: var(--radius-xl);
-  background: rgba(5, 13, 20, 0.46);
-  border: 1px solid rgba(251, 247, 239, 0.1);
+  padding: clamp(1.5rem, 3.2vw, 2.5rem) clamp(0.85rem, 2vw, 1.75rem)
+    clamp(1.5rem, 3vw, 2.25rem);
+  background: #040d12;
+  border: 1px solid rgba(244, 213, 141, 0.34);
+  box-shadow: var(--shadow-lg), var(--shadow-inset-light);
 }
 
-.bracket-branch-group__label {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  padding: 0.24rem 0.72rem;
-  border-radius: var(--radius-pill);
-  background: var(--bracket-accent-soft);
-  border: 1px solid var(--bracket-accent-border);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--bracket-accent);
+.christmas-tree--muerdago {
+  border-color: rgba(244, 213, 141, 0.42);
+  box-shadow:
+    0 0 0 1px rgba(244, 213, 141, 0.16),
+    var(--shadow-lg),
+    var(--shadow-inset-light);
 }
 
-.bracket-branch-group__cards {
-  display: flex;
-  flex-direction: column;
-  gap: 0.95rem;
+.christmas-tree--duendes {
+  --tree-accent: #79ebb9;
+  --tree-accent-strong: #b4f7d9;
+  --tree-accent-soft: rgba(34, 160, 107, 0.18);
+  --tree-accent-border: rgba(121, 235, 185, 0.5);
+  --tree-line: rgba(121, 235, 185, 0.38);
+  --tree-line-active: rgba(121, 235, 185, 0.88);
+  --tree-trim: rgba(230, 57, 86, 0.58);
+  --tree-winner-grad: linear-gradient(
+    95deg,
+    rgba(34, 160, 107, 0.28) 0%,
+    rgba(244, 213, 141, 0.15) 62%,
+    rgba(7, 19, 22, 0.94) 100%
+  );
+  --tree-star-halo: rgba(121, 235, 185, 0.34);
+
+  border-color: rgba(121, 235, 185, 0.38);
+  box-shadow:
+    0 0 0 1px rgba(34, 160, 107, 0.2),
+    var(--shadow-emerald),
+    var(--shadow-inset-light);
 }
 
-/* Semifinales (2 columnas amplias) y Gran Final (centrada y protagonista) */
-.bracket-semis-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 2.2vw, 1.65rem);
-  align-items: stretch;
-}
-
-.bracket-final-wrap {
+/* Ilustración SVG del árbol + velo de contraste */
+.christmas-tree__bg {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  max-width: 760px;
-  margin-inline: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
 }
 
-/* Tarjeta de enfrentamiento 1vs1 (.bracket-duel) */
-.bracket-duel {
+.christmas-tree__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(
+      ellipse 72% 46% at 50% 8%,
+      rgba(244, 213, 141, 0.08),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 86% 78% at 50% 52%,
+      rgba(4, 12, 18, 0.24) 0%,
+      rgba(4, 10, 16, 0.56) 72%,
+      rgba(3, 8, 13, 0.82) 100%
+    );
+}
+
+.christmas-tree--duendes .christmas-tree__scrim {
+  background:
+    radial-gradient(
+      ellipse 72% 46% at 50% 8%,
+      rgba(121, 235, 185, 0.09),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 86% 78% at 50% 52%,
+      rgba(4, 14, 16, 0.24) 0%,
+      rgba(4, 12, 15, 0.54) 72%,
+      rgba(3, 9, 13, 0.82) 100%
+    );
+}
+
+.christmas-tree__content {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  padding: clamp(1rem, 1.8vw, 1.25rem);
-  border-radius: var(--radius-lg);
-  background: rgba(8, 20, 28, 0.88);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-sm), var(--shadow-inset-light);
-  transition: transform var(--duration-fast) var(--ease-gala),
-    border-color var(--duration-fast) ease;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
 }
 
-.bracket-duel--ready {
-  border-color: var(--bracket-accent-border);
-  background:
-    radial-gradient(circle at 100% 0%, var(--bracket-accent-soft), transparent 58%),
-    rgba(10, 24, 34, 0.94);
-  box-shadow: var(--shadow-md);
-}
-
-.bracket-duel--ready:hover {
-  transform: translateY(-2px);
-}
-
-.bracket-duel--completed {
-  border-color: rgba(34, 160, 107, 0.45);
-  background: rgba(8, 22, 24, 0.9);
-}
-
-.bracket-duel--pending {
-  border-style: dashed;
-  border-color: rgba(251, 247, 239, 0.16);
-  background: rgba(6, 15, 22, 0.7);
-}
-
-.bracket-duel--final {
-  border-width: 2px;
-  border-color: var(--border-gold-strong);
-  box-shadow: var(--shadow-gold), var(--shadow-inset-light);
-}
-
-.bracket-duel__header {
+/* Barra compacta de progreso ascendente */
+.tree-stepper {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 0.75rem;
-  padding-bottom: 0.65rem;
-  border-bottom: 1px solid rgba(251, 247, 239, 0.08);
-}
-
-.bracket-duel__title-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem 0.65rem;
-}
-
-.bracket-duel__title {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-ivory);
-}
-
-.bracket-duel__route {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.16rem 0.55rem;
-  border-radius: var(--radius-pill);
-  background: rgba(251, 247, 239, 0.06);
-  border: 1px solid rgba(251, 247, 239, 0.12);
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--bracket-accent);
-}
-
-.bracket-duel__status {
-  padding: 0.18rem 0.6rem;
-  border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
-  font-size: 0.69rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.bracket-duel__status--ready {
-  background: var(--bracket-accent-soft);
-  border: 1px solid var(--bracket-accent-border);
-  color: var(--bracket-accent);
-}
-
-.bracket-duel__status--completed {
-  background: rgba(34, 160, 107, 0.2);
-  border: 1px solid rgba(34, 160, 107, 0.52);
-  color: #8bf0c3;
-}
-
-.bracket-duel__status--pending {
-  background: rgba(251, 247, 239, 0.06);
-  border: 1px solid rgba(251, 247, 239, 0.14);
-  color: var(--text-muted);
-}
-
-/* Contendientes con respiro y separador VS */
-.bracket-duel__contenders {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.bracket-duel__vs-divider {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding-inline: 0.25rem;
-}
-
-.bracket-duel__vs-line {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(244, 213, 141, 0.28), transparent);
-}
-
-.bracket-duel__vs-pill {
-  padding: 0.12rem 0.55rem;
-  border-radius: var(--radius-pill);
-  background: rgba(148, 27, 49, 0.34);
-  border: 1px solid rgba(217, 45, 75, 0.5);
-  font-family: var(--font-display);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--gold-bright);
-}
-
-/* Tarjeta individual de cada contendiente */
-.bracket-contender {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem 0.85rem;
-  padding: 0.7rem 0.85rem;
-  border-radius: var(--radius-md);
-  background: rgba(5, 13, 20, 0.78);
-  border: 1px solid rgba(251, 247, 239, 0.1);
-  border-left: 3px solid rgba(251, 247, 239, 0.22);
-  transition: transform var(--duration-fast) var(--ease-gala),
-    opacity var(--duration-fast) ease,
-    border-color var(--duration-fast) ease;
-}
-
-/* Ganador: inequívoco, luminoso y destacado */
-.bracket-contender--winner {
-  background:
-    linear-gradient(95deg, rgba(34, 160, 107, 0.24) 0%, rgba(244, 213, 141, 0.18) 65%, rgba(8, 22, 26, 0.92) 100%);
-  border-color: var(--border-gold-strong);
-  border-left: 4px solid var(--gold-bright);
-  box-shadow: 0 0 0 1px rgba(244, 213, 141, 0.22), 0 8px 20px rgba(2, 9, 14, 0.42);
-}
-
-/* Eliminado: atenuación controlada y etiqueta clara, texto 100% legible */
-.bracket-contender--eliminated {
-  opacity: 0.74;
-  background: rgba(18, 11, 16, 0.7);
-  border-color: rgba(217, 45, 75, 0.24);
-  border-left: 3px solid rgba(217, 45, 75, 0.58);
-}
-
-.bracket-contender--pending {
-  border-style: dashed;
-  border-left-style: dashed;
-  border-color: rgba(251, 247, 239, 0.14);
-  background: rgba(5, 13, 20, 0.46);
-}
-
-.bracket-contender__main {
-  display: flex;
-  align-items: center;
-  gap: 0.72rem;
-  flex: 1 1 210px;
-  min-width: 0;
-}
-
-.bracket-contender__seed {
-  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: rgba(251, 247, 239, 0.08);
-  border: 1px solid rgba(251, 247, 239, 0.16);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: var(--gold-bright);
-  flex-shrink: 0;
-}
-
-.bracket-contender--winner .bracket-contender__seed {
-  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-  border-color: #fff8e3;
-  color: var(--text-inverse);
-}
-
-.bracket-contender--eliminated .bracket-contender__seed {
-  color: var(--text-muted);
-  border-color: rgba(217, 45, 75, 0.35);
-}
-
-.bracket-contender__cover {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  object-fit: cover;
-  border: 1px solid var(--border-gold);
-  flex-shrink: 0;
-}
-
-.bracket-contender--winner .bracket-contender__cover {
-  border-width: 2px;
-  border-color: var(--gold-bright);
-}
-
-.bracket-contender--eliminated .bracket-contender__cover {
-  filter: saturate(0.55);
-}
-
-.bracket-contender__info {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.16rem;
-}
-
-.bracket-contender__title {
-  font-size: 0.94rem;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--text-ivory);
-  word-break: break-word;
-}
-
-.bracket-contender--winner .bracket-contender__title {
-  color: #fff6dc;
-}
-
-.bracket-contender--eliminated .bracket-contender__title {
-  color: var(--text-warm);
-}
-
-.bracket-contender__author {
-  font-size: 0.8rem;
-  line-height: 1.35;
-  color: var(--text-muted);
-  word-break: break-word;
-}
-
-.bracket-contender--winner .bracket-contender__author {
-  color: var(--gold-bright);
-}
-
-.bracket-contender__placeholder {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.bracket-contender__origin {
-  font-size: 0.76rem;
-  color: var(--bracket-accent);
-  opacity: 0.86;
-}
-
-.bracket-contender__aside {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  flex-shrink: 0;
-  margin-left: auto;
-}
-
-.bracket-contender__votes {
-  padding: 0.2rem 0.55rem;
+  gap: 0.4rem 0.55rem;
+  margin: 0 0 0.9rem;
+  padding: 0.55rem 0.9rem;
   border-radius: var(--radius-pill);
-  background: rgba(145, 70, 255, 0.2);
-  border: 1px solid rgba(185, 140, 255, 0.4);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: #dec8ff;
+  background: rgba(5, 13, 20, 0.84);
+  border: 1px solid rgba(251, 247, 239, 0.14);
+  box-shadow: var(--shadow-sm);
 }
 
-/* Etiquetas GANADOR · PASA / ELIMINADO */
-.bracket-result-badge {
+.tree-stepper__item {
   display: inline-flex;
   align-items: center;
-  gap: 0.32rem;
-  padding: 0.26rem 0.68rem;
+  gap: 0.4rem;
+  padding: 0.26rem 0.7rem;
   border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  background: rgba(12, 26, 36, 0.82);
+  border: 1px solid rgba(251, 247, 239, 0.1);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
   white-space: nowrap;
 }
 
-.bracket-result-badge--winner {
-  background: linear-gradient(135deg, rgba(244, 213, 141, 0.96), rgba(34, 160, 107, 0.92));
-  color: #061311;
-  border: 1px solid #fff8e2;
-  box-shadow: 0 4px 14px rgba(244, 213, 141, 0.26);
+.tree-stepper__item strong {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--tree-accent);
 }
 
-.bracket-result-badge--eliminated {
-  background: rgba(148, 27, 49, 0.34);
-  border: 1px solid rgba(217, 45, 75, 0.56);
-  color: #ff9eb0;
+.tree-stepper__item--current {
+  border-color: var(--tree-accent-border);
+  background: var(--tree-accent-soft);
+  color: var(--text-ivory);
 }
 
-.bracket-result-badge--waiting {
-  background: rgba(251, 247, 239, 0.06);
-  border: 1px solid rgba(251, 247, 239, 0.14);
-  color: var(--text-warm);
+.tree-stepper__item--done {
+  border-color: rgba(34, 160, 107, 0.62);
+  background: rgba(18, 86, 58, 0.42);
+  color: #a6f7d2;
 }
 
-/* Pie del duelo: resumen del resultado + botón sin apretar títulos */
-.bracket-duel__footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem 0.9rem;
-  padding-top: 0.65rem;
-  border-top: 1px solid rgba(251, 247, 239, 0.08);
-}
-
-.bracket-duel__summary {
-  flex: 1 1 200px;
+.tree-stepper__arrow {
   font-size: 0.8rem;
-  line-height: 1.45;
-  color: var(--text-warm);
+  font-weight: 700;
+  color: var(--tree-accent);
+  opacity: 0.72;
 }
 
-.bracket-duel__cta {
-  flex-shrink: 0;
+/* 1. CIMA — ESTRELLA DEL ÁRBOL (.tree-star-summit) */
+.tree-star-summit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 480px;
 }
 
-/* Conectores visuales entre rondas (Cuartos -> Semis -> Final -> Campeón) */
-.bracket-connector {
-  padding-block: 0.35rem;
-}
-
-.bracket-connector__pair-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 2.2vw, 1.65rem);
-}
-
-.bracket-connector__merge {
+.tree-star-summit__star-wrap {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-inline: 14%;
-}
-
-.bracket-connector__merge--wide {
-  padding-inline: 22%;
-}
-
-.bracket-connector__stem-top {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  height: 16px;
-  border-left: 2px solid var(--bracket-line);
-  border-right: 2px solid var(--bracket-line);
-}
-
-.bracket-connector__bar {
-  width: 100%;
-  height: 2px;
-  background: var(--bracket-line);
-}
-
-.bracket-connector__stem-bottom {
-  width: 2px;
-  height: 18px;
-  background: var(--bracket-line);
-}
-
-.bracket-connector__single {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.bracket-connector__pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.2rem 0.78rem;
-  border-radius: var(--radius-pill);
-  background: rgba(5, 13, 20, 0.86);
-  border: 1px solid var(--bracket-line);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: var(--text-warm);
-  text-align: center;
-}
-
-.bracket-connector--active .bracket-connector__stem-top {
-  border-color: var(--bracket-line-active);
-}
-
-.bracket-connector--active .bracket-connector__bar,
-.bracket-connector--active .bracket-connector__stem-bottom {
-  background: var(--bracket-line-active);
-}
-
-.bracket-connector--active .bracket-connector__pill {
-  border-color: var(--bracket-line-active);
-  color: var(--bracket-accent);
-  background: var(--bracket-accent-soft);
-}
-
-/* Tarjeta horizontal del Campeón al final del árbol */
-.bracket-champion-banner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: center;
-  gap: 1rem 1.35rem;
-  width: 100%;
-  max-width: 760px;
-  margin-inline: auto;
-  padding: 1.35rem 1.65rem;
-  border-radius: var(--radius-xl);
-  background:
-    radial-gradient(circle at 50% 0%, var(--bracket-accent-soft), transparent 65%),
-    linear-gradient(175deg, rgba(40, 24, 12, 0.82), rgba(8, 20, 28, 0.95));
-  border: 1px dashed var(--bracket-accent-border);
-  box-shadow: var(--shadow-md), var(--shadow-inset-light);
+  width: 96px;
+  height: 96px;
 }
 
-.bracket-champion-banner--crowned {
-  border-style: solid;
-  border-width: 2px;
-  border-color: var(--border-gold-strong);
-  box-shadow: var(--shadow-gold-strong), var(--shadow-inset-light);
+.tree-star-summit__star-wrap::before {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--tree-star-halo) 0%,
+    rgba(244, 213, 141, 0.1) 46%,
+    transparent 72%
+  );
+  animation: festive-pulse 3.2s ease-in-out infinite;
+  pointer-events: none;
 }
 
-.bracket-board--consolation .bracket-champion-banner {
-  background:
-    radial-gradient(circle at 50% 0%, rgba(34, 160, 107, 0.24), transparent 64%),
-    linear-gradient(175deg, rgba(34, 12, 20, 0.78), rgba(10, 30, 24, 0.95));
-}
-
-.bracket-champion-banner__crest {
-  font-size: 2.3rem;
-  line-height: 1;
+.tree-star-summit__svg {
+  position: relative;
+  z-index: 1;
+  width: 84px;
+  height: 84px;
   animation: festive-pulse 3.2s ease-in-out infinite;
 }
 
-.bracket-champion-banner__cover {
-  width: 82px;
-  height: 82px;
-  border-radius: var(--radius-lg);
+.tree-star-summit__card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at 50% 0%, var(--tree-accent-soft), transparent 68%),
+    rgba(6, 16, 24, 0.92);
+  border: 1px dashed var(--tree-accent-border);
+  box-shadow: var(--shadow-md), var(--shadow-inset-light);
+  text-align: center;
+}
+
+.tree-star-summit__card--crowned {
+  border-style: solid;
+  border-width: 2px;
+  border-color: var(--border-gold-strong);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(244, 213, 141, 0.24), transparent 66%),
+    linear-gradient(180deg, rgba(36, 24, 11, 0.88), rgba(7, 17, 25, 0.96));
+  box-shadow: var(--shadow-gold-strong), var(--shadow-inset-light);
+}
+
+.christmas-tree--duendes .tree-star-summit__card--crowned {
+  border-color: rgba(121, 235, 185, 0.78);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(121, 235, 185, 0.24), transparent 66%),
+    linear-gradient(180deg, rgba(16, 48, 36, 0.9), rgba(7, 17, 24, 0.96));
+  box-shadow:
+    0 0 0 1px rgba(121, 235, 185, 0.48),
+    0 0 34px rgba(34, 160, 107, 0.26),
+    var(--shadow-lg);
+}
+
+.tree-star-summit__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background: var(--tree-accent-soft);
+  border: 1px solid var(--tree-accent-border);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--tree-accent-strong);
+}
+
+.tree-star-summit__winner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.95rem;
+  width: 100%;
+  text-align: left;
+}
+
+.tree-star-summit__cover {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-md);
   object-fit: cover;
-  border: 2px solid var(--gold-bright);
+  border: 2px solid var(--tree-accent);
   box-shadow: var(--shadow-gold);
   flex-shrink: 0;
 }
 
-.bracket-champion-banner__info {
+.tree-star-summit__info {
   display: flex;
   flex-direction: column;
-  gap: 0.28rem;
-  text-align: left;
+  gap: 0.24rem;
   min-width: 0;
+  flex: 1;
 }
 
-.bracket-champion-banner__badge {
-  font-family: var(--font-mono);
-  font-size: 0.73rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--bracket-accent);
-}
-
-.bracket-champion-banner__title {
+.tree-star-summit__title {
   font-family: var(--font-editorial);
-  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-size: clamp(1.1rem, 2vw, 1.38rem);
   font-weight: 700;
-  color: var(--gold-bright);
-  line-height: 1.2;
+  line-height: 1.22;
+  color: #fff6de;
+  overflow-wrap: anywhere;
 }
 
-.bracket-champion-banner__author {
-  font-size: 0.9rem;
+.tree-star-summit__author {
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--text-warm);
+  overflow-wrap: anywhere;
+}
+
+.tree-star-summit__empty {
+  font-size: 0.84rem;
+  line-height: 1.45;
   color: var(--text-warm);
 }
 
+/* 2. CONECTORES ASCENDENTES DE GUIRNALDA (.tree-up-connector) */
+.tree-up-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding-block: 0.15rem;
+}
+
+.tree-up-connector--star {
+  max-width: 320px;
+}
+
+.tree-up-connector--final {
+  max-width: 960px;
+}
+
+.tree-up-connector--semis {
+  max-width: 100%;
+}
+
+.tree-up-connector__stem {
+  width: 2px;
+  height: 15px;
+  background: var(--tree-line);
+  border-radius: 2px;
+}
+
+.tree-up-connector__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.18rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: rgba(5, 13, 20, 0.9);
+  border: 1px solid var(--tree-line);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-warm);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tree-up-connector__bar {
+  width: 50%;
+  height: 2px;
+  background: var(--tree-line);
+  margin-top: 2px;
+}
+
+.tree-up-connector__legs {
+  display: flex;
+  justify-content: space-between;
+  width: 50%;
+}
+
+.tree-up-connector__leg {
+  width: 2px;
+  height: 15px;
+  background: var(--tree-line);
+}
+
+.tree-up-connector__pair-branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.3vw, 1rem);
+  width: 100%;
+}
+
+.tree-up-connector__branch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+/* Estado iluminado cuando la ronda inferior avanza hacia arriba */
+.tree-up-connector--active .tree-up-connector__stem,
+.tree-up-connector--active .tree-up-connector__bar,
+.tree-up-connector--active .tree-up-connector__leg {
+  background: var(--tree-line-active);
+}
+
+.tree-up-connector--active .tree-up-connector__pill {
+  border-color: var(--tree-line-active);
+  background: rgba(8, 22, 26, 0.94);
+  color: var(--tree-accent-strong);
+  box-shadow: 0 0 14px rgba(244, 213, 141, 0.14);
+}
+
+.christmas-tree--duendes .tree-up-connector--active .tree-up-connector__pill {
+  box-shadow: 0 0 14px rgba(121, 235, 185, 0.16);
+}
+
+/* 3. NIVELES PIRAMIDALES DEL ÁRBOL (.tree-tier) */
+.tree-tier {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tree-tier__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.28rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: rgba(5, 14, 21, 0.9);
+  border: 1px solid var(--tree-accent-border);
+  font-family: var(--font-display);
+  font-size: clamp(0.72rem, 1.15vw, 0.84rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tree-accent-strong);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.tree-tier__grid {
+  width: 100%;
+}
+
+.tree-tier__grid--final {
+  max-width: 560px;
+}
+
+.tree-tier__grid--semis {
+  max-width: 960px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.95rem, 2vw, 1.5rem);
+  align-items: stretch;
+}
+
+.tree-tier__grid--quarters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.3vw, 1rem);
+  align-items: stretch;
+}
+
+/* 4. MINI-TARJETA DE DUELO 1vs1 (.tree-duel) */
+.tree-duel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.85rem 0.9rem;
+  border-radius: var(--radius-lg);
+  background: rgba(7, 17, 25, 0.92);
+  border: 1px solid rgba(251, 247, 239, 0.14);
+  box-shadow: var(--shadow-md), var(--shadow-inset-light);
+  transition: transform var(--duration-fast) var(--ease-gala),
+    border-color var(--duration-fast) ease;
+}
+
+.tree-duel--compact {
+  padding: 0.75rem 0.78rem;
+  gap: 0.55rem;
+}
+
+.tree-duel--ready {
+  border-color: var(--tree-accent-border);
+  background:
+    radial-gradient(circle at 100% 0%, var(--tree-accent-soft), transparent 62%),
+    rgba(7, 18, 27, 0.94);
+}
+
+.tree-duel--ready:hover,
+.tree-duel--completed:hover {
+  transform: translateY(-2px);
+}
+
+.tree-duel--completed {
+  border-color: rgba(34, 160, 107, 0.52);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(34, 160, 107, 0.14), transparent 58%),
+    rgba(7, 19, 23, 0.94);
+}
+
+.tree-duel--pending {
+  border-style: dashed;
+  border-color: rgba(251, 247, 239, 0.18);
+  background: rgba(6, 15, 22, 0.82);
+}
+
+.tree-duel--final {
+  border-width: 2px;
+  border-color: var(--border-gold-strong);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow-gold), var(--shadow-inset-light);
+}
+
+.christmas-tree--duendes .tree-duel--final {
+  border-color: rgba(121, 235, 185, 0.72);
+  box-shadow:
+    0 0 0 1px rgba(121, 235, 185, 0.34),
+    var(--shadow-emerald),
+    var(--shadow-inset-light);
+}
+
+.tree-duel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.5rem;
+  padding-bottom: 0.48rem;
+  border-bottom: 1px solid rgba(251, 247, 239, 0.09);
+}
+
+.tree-duel__title {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-ivory);
+}
+
+.tree-duel__dest {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.14rem 0.48rem;
+  border-radius: var(--radius-pill);
+  background: var(--tree-accent-soft);
+  border: 1px solid var(--tree-accent-border);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--tree-accent-strong);
+  white-space: nowrap;
+}
+
+.tree-duel__status {
+  padding: 0.14rem 0.52rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tree-duel__status--ready {
+  background: var(--tree-accent-soft);
+  border: 1px solid var(--tree-accent-border);
+  color: var(--tree-accent-strong);
+}
+
+.tree-duel__status--completed {
+  background: rgba(34, 160, 107, 0.22);
+  border: 1px solid rgba(34, 160, 107, 0.56);
+  color: #9bf5cd;
+}
+
+.tree-duel__status--pending {
+  background: rgba(251, 247, 239, 0.06);
+  border: 1px solid rgba(251, 247, 239, 0.14);
+  color: var(--text-muted);
+}
+
+/* Pareja de contendientes + separador VS */
+.tree-duel__pair {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+  flex: 1;
+}
+
+.tree-duel__vs {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-inline: 0.15rem;
+}
+
+.tree-duel__vs-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--tree-line), transparent);
+}
+
+.tree-duel__vs-pill {
+  padding: 0.08rem 0.46rem;
+  border-radius: var(--radius-pill);
+  background: rgba(148, 27, 49, 0.42);
+  border: 1px solid var(--tree-trim);
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #ffe8ad;
+}
+
+/* Contendiente individual (.tree-contender) */
+.tree-contender {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--radius-md);
+  background: rgba(5, 13, 20, 0.86);
+  border: 1px solid rgba(251, 247, 239, 0.1);
+  border-left: 3px solid rgba(251, 247, 239, 0.22);
+  min-width: 0;
+  transition: opacity var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.tree-duel--compact .tree-contender {
+  padding: 0.52rem 0.58rem;
+}
+
+.tree-contender--winner {
+  background: var(--tree-winner-grad);
+  border-color: var(--tree-accent-border);
+  border-left: 3.5px solid var(--tree-accent);
+  box-shadow: 0 0 0 1px rgba(244, 213, 141, 0.16), 0 6px 16px rgba(2, 9, 14, 0.44);
+}
+
+.tree-contender--eliminated {
+  opacity: 0.74;
+  background: rgba(20, 11, 16, 0.78);
+  border-color: rgba(217, 45, 75, 0.28);
+  border-left: 3px solid rgba(217, 45, 75, 0.62);
+}
+
+.tree-contender--pending {
+  border-style: dashed;
+  border-left-style: dashed;
+  border-color: rgba(251, 247, 239, 0.15);
+  background: rgba(5, 13, 20, 0.54);
+}
+
+.tree-contender__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.58rem;
+  min-width: 0;
+}
+
+.tree-contender__cover {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  object-fit: cover;
+  border: 1px solid var(--border-gold);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.tree-duel--compact .tree-contender__cover {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+
+.tree-contender--winner .tree-contender__cover {
+  border-width: 2px;
+  border-color: var(--tree-accent);
+}
+
+.tree-contender--eliminated .tree-contender__cover {
+  filter: saturate(0.55);
+}
+
+.tree-contender__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.tree-contender__title {
+  font-size: 0.87rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--text-ivory);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.tree-duel--compact .tree-contender__title {
+  font-size: 0.82rem;
+}
+
+.tree-contender--winner .tree-contender__title {
+  color: #fff7df;
+}
+
+.tree-contender--eliminated .tree-contender__title {
+  color: var(--text-warm);
+}
+
+.tree-contender__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.45rem;
+  font-size: 0.74rem;
+  line-height: 1.3;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.tree-contender--winner .tree-contender__meta {
+  color: var(--tree-accent-strong);
+}
+
+.tree-contender__score {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.06rem 0.38rem;
+  border-radius: var(--radius-xs);
+  background: rgba(251, 247, 239, 0.08);
+  border: 1px solid rgba(251, 247, 239, 0.14);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--tree-accent);
+  white-space: nowrap;
+}
+
+.tree-contender__pending-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.tree-contender__origin {
+  font-size: 0.72rem;
+  line-height: 1.32;
+  color: var(--tree-accent);
+  opacity: 0.9;
+}
+
+/* Badges de resultado (PASA · GANADOR / ELIMINADO / votos chat) */
+.tree-contender__badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.tree-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tree-badge--winner {
+  background: linear-gradient(135deg, rgba(244, 213, 141, 0.98), rgba(34, 160, 107, 0.92));
+  color: #061410;
+  border: 1px solid #fff8e2;
+  box-shadow: 0 3px 10px rgba(244, 213, 141, 0.24);
+}
+
+.christmas-tree--duendes .tree-badge--winner {
+  background: linear-gradient(135deg, #8bf0c3, #f4d58d);
+  color: #05140e;
+}
+
+.tree-badge--eliminated {
+  background: rgba(148, 27, 49, 0.38);
+  border: 1px solid rgba(217, 45, 75, 0.58);
+  color: #ffa8b8;
+}
+
+.tree-badge--votes {
+  background: rgba(145, 70, 255, 0.22);
+  border: 1px solid rgba(185, 140, 255, 0.44);
+  color: #e2ceff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pie de tarjeta del duelo */
+.tree-duel__foot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(251, 247, 239, 0.08);
+}
+
+.tree-duel__btn {
+  width: 100%;
+  justify-content: center;
+  font-size: 0.78rem;
+  padding-inline: 0.75rem;
+}
+
+.tree-duel__waiting {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding-block: 0.22rem;
+}
+
+/* 5. TRONCO INFERIOR ESCULPIDO (.tree-trunk) */
+.tree-trunk {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin-top: 0.85rem;
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Cuello de madera que une la base del follaje con la placa del tronco */
+.tree-trunk::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 112px;
+  height: 18px;
+  background: linear-gradient(90deg, #1b0d08 0%, #3d2115 48%, #1a0c07 100%);
+  border-left: 1px solid rgba(244, 213, 141, 0.24);
+  border-right: 1px solid rgba(244, 213, 141, 0.24);
+  border-radius: 3px 3px 0 0;
+}
+
+.christmas-tree--duendes .tree-trunk::before {
+  background: linear-gradient(90deg, #25130a 0%, #522d1a 48%, #221109 100%);
+  border-left-color: rgba(121, 235, 185, 0.28);
+  border-right-color: rgba(121, 235, 185, 0.28);
+}
+
+.tree-trunk__plaque {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.95rem 1.25rem;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(180deg, rgba(64, 34, 21, 0.94) 0%, rgba(34, 16, 10, 0.96) 100%);
+  border: 1.5px solid rgba(244, 213, 141, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 200, 0.22),
+    inset 0 -4px 12px rgba(10, 4, 2, 0.55),
+    0 12px 28px rgba(2, 7, 12, 0.62);
+}
+
+/* Detalle rubí y oro en el tronco del Muérdago */
+.christmas-tree--muerdago .tree-trunk__plaque::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: calc(var(--radius-lg) - 4px);
+  border: 1px solid rgba(217, 45, 75, 0.34);
+  pointer-events: none;
+}
+
+/* Tronco cálido cedro-pino + detalle caramelo/esmeralda para los Duendes */
+.christmas-tree--duendes .tree-trunk__plaque {
+  background:
+    linear-gradient(180deg, rgba(78, 43, 25, 0.94) 0%, rgba(42, 21, 12, 0.96) 100%);
+  border-color: rgba(121, 235, 185, 0.52);
+  box-shadow:
+    inset 0 1px 0 rgba(206, 255, 232, 0.2),
+    inset 0 -4px 12px rgba(14, 6, 3, 0.52),
+    0 12px 28px rgba(2, 9, 12, 0.62);
+}
+
+.christmas-tree--duendes .tree-trunk__plaque::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: calc(var(--radius-lg) - 4px);
+  border: 1px dashed rgba(230, 57, 86, 0.44);
+  pointer-events: none;
+}
+
+.tree-trunk__info {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.tree-trunk__title {
+  font-family: var(--font-display);
+  font-size: clamp(0.86rem, 1.35vw, 0.98rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #fff5d8;
+}
+
+.tree-trunk__subtitle {
+  font-size: 0.76rem;
+  color: var(--text-warm);
+}
+
+.tree-trunk__btn {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  border-color: var(--tree-accent-border);
+  background: rgba(8, 20, 26, 0.84);
+}
+
 /* ==========================================================================
-   9. Copa Villancico — Los 8 Eliminados (.consolation-section)
-   Estética festiva abeto · dorado cálido · burdeos con dignidad de gala
+   9. Copa Villancico · Torneo de los Duendes (.consolation-section)
+   Estética festiva esmeralda · caramelo rojo/blanco · oro navideño
    ========================================================================== */
 
 .consolation-section {
   position: relative;
   margin-top: clamp(2.5rem, 5vw, 3.75rem);
-  padding: clamp(1.65rem, 3.8vw, 2.75rem);
+  padding: clamp(1.4rem, 3.4vw, 2.5rem);
   border-radius: var(--radius-xl);
   background:
-    radial-gradient(circle at 0% 0%, rgba(34, 160, 107, 0.16), transparent 46%),
-    radial-gradient(circle at 100% 0%, rgba(148, 27, 49, 0.18), transparent 46%),
-    radial-gradient(circle at 50% 100%, rgba(217, 169, 78, 0.12), transparent 52%),
-    linear-gradient(180deg, rgba(11, 33, 26, 0.72), rgba(14, 15, 22, 0.92));
-  border: 1px solid rgba(34, 160, 107, 0.42);
+    radial-gradient(circle at 0% 0%, rgba(34, 160, 107, 0.2), transparent 46%),
+    radial-gradient(circle at 100% 0%, rgba(230, 57, 86, 0.18), transparent 46%),
+    radial-gradient(circle at 50% 100%, rgba(244, 213, 141, 0.12), transparent 54%),
+    linear-gradient(180deg, rgba(10, 34, 26, 0.8), rgba(10, 16, 22, 0.94));
+  border: 1px solid rgba(121, 235, 185, 0.42);
   box-shadow: var(--shadow-emerald), var(--shadow-inset-light);
 }
 
@@ -2263,18 +2518,21 @@
   gap: 0.65rem;
   padding: 0.65rem 0.85rem;
   border-radius: var(--radius-md);
-  background: rgba(6, 18, 16, 0.78);
-  border: 1px solid rgba(217, 169, 78, 0.26);
+  background: rgba(6, 20, 18, 0.84);
+  border: 1px solid rgba(121, 235, 185, 0.26);
+  border-left: 3px solid rgba(230, 57, 86, 0.62);
 }
 
 .consolation-eliminated-item__rank {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--gold-bright);
-  padding: 0.18rem 0.45rem;
+  font-weight: 800;
+  color: #fff6ec;
+  padding: 0.18rem 0.48rem;
   border-radius: var(--radius-xs);
-  background: rgba(217, 169, 78, 0.14);
+  background: linear-gradient(135deg, rgba(230, 57, 86, 0.78), rgba(168, 29, 55, 0.88));
+  border: 1px solid rgba(255, 246, 236, 0.34);
+  flex-shrink: 0;
 }
 
 .consolation-eliminated-item__info {
@@ -2287,11 +2545,13 @@
   font-weight: 700;
   color: var(--text-ivory);
   line-height: 1.28;
+  overflow-wrap: anywhere;
 }
 
 .consolation-eliminated-item__author {
   font-size: 0.75rem;
   color: var(--text-muted);
+  overflow-wrap: anywhere;
 }
 
 .consolation-eliminated-item__score {
@@ -2299,12 +2559,32 @@
   font-size: 0.8rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: #79ebb9;
+  color: #8bf0c3;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
-   10. Responsive Breakpoints (16 Song Cards & Brackets sin overflow)
+   10. Responsive Breakpoints (16 Song Cards & Árboles sin overflow horizontal)
    ========================================================================== */
+
+@media (max-width: 1139px) {
+  .tree-tier__grid--quarters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 960px;
+  }
+
+  .tree-up-connector--semis {
+    max-width: 960px;
+  }
+
+  .tree-duel--compact {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .tree-duel--compact .tree-contender__title {
+    font-size: 0.86rem;
+  }
+}
 
 @media (max-width: 1080px) {
   .songs-grid {
@@ -2312,16 +2592,26 @@
   }
 }
 
-@media (max-width: 900px) {
-  .bracket-branches-grid,
-  .bracket-semis-grid,
-  .bracket-connector__pair-grid {
+@media (max-width: 820px) {
+  .tree-tier__grid--semis {
     grid-template-columns: 1fr;
+    max-width: 560px;
   }
 
-  .bracket-connector__merge,
-  .bracket-connector__merge--wide {
-    padding-inline: 8%;
+  .tree-up-connector--final .tree-up-connector__bar,
+  .tree-up-connector--final .tree-up-connector__legs {
+    display: none;
+  }
+
+  .tree-up-connector__pair-branches {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+    max-width: 560px;
+  }
+
+  .tree-up-connector__branch .tree-up-connector__bar,
+  .tree-up-connector__branch .tree-up-connector__legs {
+    display: none;
   }
 }
 
@@ -2338,21 +2628,33 @@
     padding: 0.85rem 1rem;
   }
 
-  .bracket-duel__footer {
+  .tree-tier__grid--quarters {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+
+  .tree-stepper {
+    border-radius: var(--radius-lg);
+    padding: 0.55rem 0.65rem;
+  }
+
+  .tree-star-summit__winner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .tree-star-summit__info {
+    align-items: center;
+  }
+
+  .tree-trunk__plaque {
     flex-direction: column;
     align-items: stretch;
+    text-align: center;
   }
 
-  .bracket-duel__cta {
+  .tree-trunk__btn {
     width: 100%;
-  }
-
-  .bracket-champion-banner {
-    text-align: center;
-  }
-
-  .bracket-champion-banner__info {
-    text-align: center;
-    align-items: center;
+    justify-content: center;
   }
 }
