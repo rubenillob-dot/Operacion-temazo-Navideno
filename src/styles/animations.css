@@ -1,0 +1,151 @@
+/* ==========================================================================
+   Operación Temazo: Edición Navidad — Animaciones GPU (60 FPS: transform & opacity)
+   ========================================================================== */
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--flake-opacity, 0.55);
+  }
+  50% {
+    transform: translate3d(var(--flake-drift, 18px), 48vh, 0) rotate(140deg);
+    opacity: var(--flake-opacity, 0.55);
+  }
+  90% {
+    opacity: var(--flake-opacity, 0.55);
+  }
+  100% {
+    transform: translate3d(calc(var(--flake-drift, 18px) * -0.4), 108vh, 0) rotate(300deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkleTwinkle {
+  0%,
+  100% {
+    opacity: 0.14;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.12) rotate(45deg);
+  }
+}
+
+@keyframes cardStageReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.965);
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ribbonUnwrap {
+  0% {
+    opacity: 0;
+    transform: translate3d(-130%, 0, 0) skewX(-22deg);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(160%, 0, 0) skewX(-22deg);
+  }
+}
+
+@keyframes sparkleBurst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.35) rotate(0deg);
+  }
+  25% {
+    opacity: 1;
+    transform: translate3d(calc(var(--burst-x, 0px) * 0.45), calc(var(--burst-y, 0px) * 0.45), 0)
+      scale(1.15) rotate(40deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--burst-x, 0px), var(--burst-y, 0px), 0) scale(0.2) rotate(110deg);
+  }
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes pulseOpacity {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes liveBeacon {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .snow-overlay {
+    display: none !important;
+  }
+}

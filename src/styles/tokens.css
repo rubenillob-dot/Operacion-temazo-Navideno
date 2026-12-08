@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Operación Temazo: Edición Navidad — Design Tokens
+   Paleta editorial de gala navideña invernal para Twitch (ImArixu)
+   ========================================================================== */
+
+:root {
+  /* Fondos noche invernal */
+  --bg-night-deep: #060e12;
+  --bg-night: #0a171c;
+  --bg-card: #102229;
+  --bg-card-elevated: #152d36;
+  --bg-glass: rgba(12, 27, 33, 0.84);
+  --bg-glass-strong: rgba(7, 17, 22, 0.94);
+  --bg-surface-soft: rgba(21, 45, 54, 0.56);
+
+  /* Verdes abeto aterciopelados */
+  --pine-dark: #0c2e23;
+  --pine-mid: #134a38;
+  --pine-bright: #1e6f54;
+  --pine-glow: rgba(30, 111, 84, 0.34);
+
+  /* Rojos rubí / vino profundos */
+  --crimson-dark: #5c101d;
+  --crimson-mid: #8b1a2d;
+  --crimson-bright: #c42843;
+  --crimson-glow: rgba(196, 40, 67, 0.32);
+
+  /* Dorados champán cálidos */
+  --gold-dim: #9c7635;
+  --gold: #d9b25f;
+  --gold-bright: #f5db96;
+  --gold-glow: rgba(217, 178, 95, 0.32);
+  --champagne: #ead8b1;
+  --champagne-glow: rgba(234, 216, 177, 0.28);
+
+  /* Textos legibles */
+  --text-ivory: #faf5ea;
+  --text-warm: #dcd2bf;
+  --text-muted: #98a9ad;
+
+  /* Bordes y filigranas */
+  --border-subtle: rgba(250, 245, 234, 0.09);
+  --border-gold: rgba(217, 178, 95, 0.24);
+  --border-gold-strong: rgba(245, 219, 150, 0.58);
+  --border-crimson: rgba(196, 40, 67, 0.42);
+  --border-pine: rgba(30, 111, 84, 0.46);
+
+  /* Escala de espaciados generosos */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-7: 1.75rem;   /* 28px */
+  --space-8: 2rem;      /* 32px */
+  --space-9: 2.5rem;    /* 40px */
+  --space-10: 3rem;     /* 48px */
+  --space-11: 3.5rem;   /* 56px */
+  --space-12: 4.5rem;   /* 72px */
+
+  /* Radios */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-2xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Sombras editoriales */
+  --shadow-sm: 0 4px 14px rgba(2, 6, 9, 0.36);
+  --shadow-md: 0 12px 30px rgba(2, 6, 9, 0.48);
+  --shadow-lg: 0 24px 56px rgba(1, 5, 8, 0.68);
+  --shadow-gold:
+    0 0 0 1px rgba(217, 178, 95, 0.22),
+    0 12px 32px rgba(217, 178, 95, 0.14),
+    0 18px 42px rgba(2, 6, 9, 0.54);
+  --shadow-gold-strong:
+    0 0 0 1px rgba(245, 219, 150, 0.52),
+    0 0 34px rgba(217, 178, 95, 0.24),
+    0 20px 46px rgba(2, 6, 9, 0.64);
+  --shadow-inset-gold: inset 0 1px 0 rgba(245, 219, 150, 0.22);
+
+  /* Capas z-index */
+  --z-snow: 1;
+  --z-content: 10;
+  --z-header: 30;
+  --z-modal: 60;
+  --z-voting: 70;
+  --z-toast: 85;
+  --z-stars: 90;
+
+  /* Layout */
+  --container-max: 1400px;
+  --container-gutter: clamp(1rem, 2.8vw, 2.5rem);
+
+  /* Curvas y tiempos */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 180ms;
+  --duration-base: 300ms;
+  --duration-slow: 520ms;
+}

@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Operación Temazo: Edición Navidad — Tipografía Editorial
+   Armonización: Cinzel Decorative + Playfair Display + Plus Jakarta Sans + JetBrains Mono
+   ========================================================================== */
+
+:root {
+  --font-display: 'Cinzel Decorative', 'Playfair Display', Georgia, serif;
+  --font-editorial: 'Playfair Display', Georgia, serif;
+  --font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Jerarquía editorial */
+.text-gala-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.035em;
+  text-wrap: balance;
+}
+
+.text-section-title {
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.text-editorial-quote {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.005em;
+}
+
+.text-kicker {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.text-mono-metric {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(
+    135deg,
+    #fff4cf 0%,
+    var(--gold-bright) 34%,
+    var(--gold) 68%,
+    #c69644 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-ivory {
+  color: var(--text-ivory);
+}
+
+.text-warm {
+  color: var(--text-warm);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
