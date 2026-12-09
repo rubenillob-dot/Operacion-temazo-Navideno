@@ -15,6 +15,7 @@ import type { DuelMatch, GalaSong } from '../types/gala';
 
 export interface FinalPhaseSectionProps {
   finalPhaseStarted: boolean;
+  copaPhaseStarted: boolean;
   mainMatches: DuelMatch[];
   consolationMatches: DuelMatch[];
   qualifiedSongs: GalaSong[];
@@ -24,6 +25,8 @@ export interface FinalPhaseSectionProps {
   consolationChampion: GalaSong | null;
   onStartFinalPhase: () => void;
   onReshuffleFinalPhase: () => void;
+  onStartCopaPhase: () => void;
+  onReshuffleCopaPhase: () => void;
   onOpenBattle: (match: DuelMatch) => void;
 }
 
@@ -610,6 +613,7 @@ function ChristmasTreeBracket({
 
 export const FinalPhaseSection = memo(function FinalPhaseSection({
   finalPhaseStarted,
+  copaPhaseStarted,
   mainMatches,
   consolationMatches,
   qualifiedSongs,
@@ -619,6 +623,8 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
   consolationChampion,
   onStartFinalPhase,
   onReshuffleFinalPhase,
+  onStartCopaPhase,
+  onReshuffleCopaPhase,
   onOpenBattle,
 }: FinalPhaseSectionProps) {
   const mainQuarters = mainMatches.filter((m) => m.round === 'cuartos');
@@ -632,49 +638,49 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
   const magicStarCount = qualifiedSongs.filter((s) => s.paseDeOro).length;
 
   return (
-    <section className="gala-section" id="fase-final" aria-labelledby="fase-final-heading">
-      <div className="fase-final-section illuminated-box">
-        <span className="corner-glow corner-glow--tl" aria-hidden="true" />
-        <span className="corner-glow corner-glow--tr" aria-hidden="true" />
-        <span className="corner-glow corner-glow--bl" aria-hidden="true" />
-        <span className="corner-glow corner-glow--br" aria-hidden="true" />
+    <>
+      {/* SECCIÓN 1: FASE FINAL PRINCIPAL — ÁRBOL DEL MUÉRDAGO */}
+      <section className="gala-section" id="fase-final" aria-labelledby="fase-final-heading">
+        <div className="fase-final-section illuminated-box">
+          <span className="corner-glow corner-glow--tl" aria-hidden="true" />
+          <span className="corner-glow corner-glow--tr" aria-hidden="true" />
+          <span className="corner-glow corner-glow--bl" aria-hidden="true" />
+          <span className="corner-glow corner-glow--br" aria-hidden="true" />
 
-        <div className="section-heading">
-          <span className="section-heading__eyebrow">
-            <Crown size={14} aria-hidden="true" />
-            <span>Fase Final · Árboles de Navidad 1 vs 1</span>
-          </span>
-          <h2 id="fase-final-heading" className="section-heading__title">
-            Duelos bajo el Muérdago
-          </h2>
-          <p className="section-heading__subtitle">
-            Las canciones con <strong>Estrella Mágica</strong> (máx. 2) tienen prioridad absoluta y
-            pasan directamente a <strong>Semifinales</strong> de forma distribuida sin necesidad de
-            nota; el resto de clasificadas por nota luchan en Cuartos para retarlas, mientras las 8
-            mejores no clasificadas disputan la Copa Villancico.
-          </p>
-        </div>
-
-        {!finalPhaseStarted ? (
-          <div className="fase-final-cta">
-            <Sparkles size={30} className="text-gold" aria-hidden="true" />
+          <div className="section-heading">
+            <span className="section-heading__eyebrow">
+              <Crown size={14} aria-hidden="true" />
+              <span>Fase Final · Árbol del Muérdago 1 vs 1</span>
+            </span>
+            <h2 id="fase-final-heading" className="section-heading__title">
+              Duelos bajo el Muérdago
+            </h2>
             <p className="section-heading__subtitle">
-              Cuando termines de puntuar los 16 Regalos de Adviento (o cuando quieras generar los
-              cruces), pulsa el botón para encender ambos árboles navideños.
+              Las canciones con <strong>Estrella Mágica</strong> (máx. 2) tienen prioridad absoluta y
+              pasan directamente a <strong>Semifinales</strong> de forma distribuida sin necesidad de
+              nota; el resto de clasificadas por nota luchan en Cuartos para retarlas hasta coronar
+              al gran campeón navideño.
             </p>
-            <button
-              type="button"
-              className="btn-start-final"
-              onClick={onStartFinalPhase}
-              title="Inicia el Árbol del Muérdago (Top 8) y el Árbol de los Duendes (8 eliminados)"
-            >
-              <Swords size={20} aria-hidden="true" />
-              <span>ENCENDER EL ÁRBOL FINAL</span>
-            </button>
           </div>
-        ) : (
-          <>
-            {/* ÁRBOL 1: ÁRBOL DEL MUÉRDAGO (FASE FINAL PRINCIPAL) */}
+
+          {!finalPhaseStarted ? (
+            <div className="fase-final-cta">
+              <Sparkles size={30} className="text-gold" aria-hidden="true" />
+              <p className="section-heading__subtitle">
+                Cuando termines de puntuar los Regalos de Adviento y asignar las Estrellas Mágicas,
+                pulsa el botón para revelar el Árbol del Muérdago.
+              </p>
+              <button
+                type="button"
+                className="btn-start-final"
+                onClick={onStartFinalPhase}
+                title="Revela e inicia el Árbol del Muérdago (Duelos bajo el Muérdago)"
+              >
+                <Swords size={20} aria-hidden="true" />
+                <span>ENCENDER EL ÁRBOL FINAL</span>
+              </button>
+            </div>
+          ) : (
             <ChristmasTreeBracket
               variant="muerdago"
               treeTitle="Árbol del Muérdago · Fase Final"
@@ -692,23 +698,52 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
               onOpenBattle={onOpenBattle}
               onReshuffle={onReshuffleFinalPhase}
             />
+          )}
+        </div>
+      </section>
 
-            {/* ÁRBOL 2: COPA VILLANCICO / ÁRBOL DE LOS DUENDES (8 ELIMINADOS) */}
-            <div className="consolation-section" aria-labelledby="copa-villancico-heading">
-              <div className="section-heading">
-                <span className="section-heading__eyebrow">
-                  <Trophy size={14} aria-hidden="true" />
-                  <span>Los 8 Eliminados · Segunda Oportunidad Navideña</span>
-                </span>
-                <h3 id="copa-villancico-heading" className="section-heading__title">
-                  Copa Villancico · Árbol de los Duendes
-                </h3>
-                <p className="section-heading__subtitle">
-                  Los 8 temazos eliminados en la primera fase escalan su propio Árbol de los Duendes
-                  hasta coronar al campeón de la Copa Villancico.
-                </p>
-              </div>
+      {/* SECCIÓN 2 (SEPARADA): COPA VILLANCICO · ÁRBOL DE LOS DUENDES */}
+      <section className="gala-section" id="copa-villancico" aria-labelledby="copa-villancico-heading">
+        <div className="consolation-section illuminated-box">
+          <span className="corner-glow corner-glow--tl" aria-hidden="true" />
+          <span className="corner-glow corner-glow--tr" aria-hidden="true" />
+          <span className="corner-glow corner-glow--bl" aria-hidden="true" />
+          <span className="corner-glow corner-glow--br" aria-hidden="true" />
 
+          <div className="section-heading">
+            <span className="section-heading__eyebrow">
+              <Trophy size={14} aria-hidden="true" />
+              <span>Competición Independiente · Segunda Oportunidad Navideña</span>
+            </span>
+            <h2 id="copa-villancico-heading" className="section-heading__title">
+              Copa Villancico · Árbol de los Duendes
+            </h2>
+            <p className="section-heading__subtitle">
+              Un torneo propio para que ningún temazo quede olvidado: las 8 canciones que no
+              entraron en el Árbol del Muérdago disputan su propio Árbol de los Duendes en duelos
+              1vs1 hasta alzar la Copa Villancico.
+            </p>
+          </div>
+
+          {!copaPhaseStarted ? (
+            <div className="fase-final-cta fase-final-cta--copa">
+              <Trophy size={32} className="text-emerald" aria-hidden="true" />
+              <p className="section-heading__subtitle">
+                Esta competición se revela por separado para mantener el suspense. Cuando quieras
+                descubrir los 8 participantes y abrir sus cruces, pulsa el botón.
+              </p>
+              <button
+                type="button"
+                className="btn-start-final btn-start-copa"
+                onClick={onStartCopaPhase}
+                title="Revela los 8 participantes y enciende el Árbol de los Duendes (Copa Villancico)"
+              >
+                <Trophy size={20} aria-hidden="true" />
+                <span>REVELAR COPA VILLANCICO</span>
+              </button>
+            </div>
+          ) : (
+            <>
               <div
                 className="consolation-eliminated-list"
                 aria-label="Las 8 canciones del Árbol de los Duendes"
@@ -743,12 +778,12 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
                 champion={consolationChampion}
                 championBadge="Estrella de los Duendes · Copa Villancico"
                 onOpenBattle={onOpenBattle}
-                onReshuffle={onReshuffleFinalPhase}
+                onReshuffle={onReshuffleCopaPhase}
               />
-            </div>
-          </>
-        )}
-      </div>
-    </section>
+            </>
+          )}
+        </div>
+      </section>
+    </>
   );
 });

@@ -170,15 +170,27 @@ export function App() {
       gala.paseDeOroCount > 0
         ? ` Las ${gala.paseDeOroCount} Estrella${gala.paseDeOroCount === 1 ? '' : 's'} Mágica${gala.paseDeOroCount === 1 ? '' : 's'} pasan directas a Semifinales.`
         : '';
-    showToast(
-      `Árbol Final encendido: Duelos bajo el Muérdago y Copa Villancico listos.${starNotice}`,
-    );
+    showToast(`¡Árbol del Muérdago encendido! Duelos bajo el Muérdago listos.${starNotice}`);
   }, [gala, showToast]);
 
   const handleReshuffleFinalPhase = useCallback(() => {
     playSfx('reveal');
     gala.reshuffleFinalPhase();
-    showToast('Cruces recalculados para Duelos bajo el Muérdago y el Torneo de los Duendes.');
+    showToast('Cruces recalculados para Duelos bajo el Muérdago.');
+  }, [gala, showToast]);
+
+  const handleStartCopaPhase = useCallback(() => {
+    playSfx('golden-pass');
+    gala.startCopaPhase();
+    showToast(
+      '¡Copa Villancico revelada! Los 8 temazos del Árbol de los Duendes ya están listos para competir.',
+    );
+  }, [gala, showToast]);
+
+  const handleReshuffleCopaPhase = useCallback(() => {
+    playSfx('reveal');
+    gala.reshuffleCopaPhase();
+    showToast('Cruces recalculados para la Copa Villancico · Árbol de los Duendes.');
   }, [gala, showToast]);
 
   const handleResetGala = useCallback(() => {
@@ -252,9 +264,10 @@ export function App() {
             onStartTwitchVote={handleStartSongTwitchVote}
           />
 
-          {/* 9. Sección Fase Final + Bracket 1vs1 + Copa Villancico (8 eliminados) */}
+          {/* 9. Sección Fase Final (Árbol del Muérdago) + Sección independiente Copa Villancico */}
           <FinalPhaseSection
             finalPhaseStarted={gala.finalPhaseStarted}
+            copaPhaseStarted={gala.copaPhaseStarted}
             mainMatches={gala.mainMatches}
             consolationMatches={gala.consolationMatches}
             qualifiedSongs={gala.qualifiedSongs}
@@ -264,6 +277,8 @@ export function App() {
             consolationChampion={gala.consolationChampion}
             onStartFinalPhase={handleStartFinalPhase}
             onReshuffleFinalPhase={handleReshuffleFinalPhase}
+            onStartCopaPhase={handleStartCopaPhase}
+            onReshuffleCopaPhase={handleReshuffleCopaPhase}
             onOpenBattle={(match) => setBattleMatchId(match.id)}
           />
         </main>

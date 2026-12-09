@@ -318,10 +318,32 @@ function createSingleBracket(
 }
 
 /**
+ * Crea los 7 nodos del cuadro principal **Árbol del Muérdago** (`cua-1..cua-4`, `sem-1..sem-2`, `fin-1`),
+ * colocando las canciones con Estrella Mágica (`goldenPassIds`) directamente en Semifinales de forma
+ * distribuida (una por semifinal) y marcando su rama de Cuartos como `isBye`.
+ */
+export function createMainBracketMatches(
+  qualifiedIds: string[],
+  shuffle = false,
+  goldenPassIds: string[] = [],
+): DuelMatch[] {
+  return createSingleBracket(qualifiedIds, 'main', shuffle, goldenPassIds);
+}
+
+/**
+ * Crea los 7 duelos del cuadro de consolación **Copa Villancico · Árbol de los Duendes**
+ * con las 8 mejores canciones no clasificadas al cuadro principal.
+ */
+export function createConsolationBracketMatches(
+  eliminatedIds: string[],
+  shuffle = false,
+): DuelMatch[] {
+  return createSingleBracket(eliminatedIds.slice(0, QUALIFIED_COUNT), 'consolation', shuffle);
+}
+
+/**
  * Crea los 14 duelos de la Fase Final:
- * - 7 nodos del cuadro principal (`cua-1..cua-4`, `sem-1..sem-2`, `fin-1`),
- *   colocando las canciones con Estrella Mágica (`goldenPassIds`) directamente en
- *   Semifinales de forma distribuida (una por semifinal) y marcando su rama de Cuartos como `isBye`.
+ * - 7 nodos del cuadro principal (`cua-1..cua-4`, `sem-1..sem-2`, `fin-1`)
  * - 7 duelos de consolación **Copa Villancico** con los 8 mejores eliminados (`copa-cua-1..copa-fin-1`).
  */
 export function createBracketMatches(
@@ -331,8 +353,8 @@ export function createBracketMatches(
   goldenPassIds: string[] = [],
 ): DuelMatch[] {
   return [
-    ...createSingleBracket(qualifiedIds, 'main', shuffle, goldenPassIds),
-    ...createSingleBracket(eliminatedIds.slice(0, QUALIFIED_COUNT), 'consolation', shuffle),
+    ...createMainBracketMatches(qualifiedIds, shuffle, goldenPassIds),
+    ...createConsolationBracketMatches(eliminatedIds, shuffle),
   ];
 }
 

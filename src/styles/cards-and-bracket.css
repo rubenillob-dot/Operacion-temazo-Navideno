@@ -1507,6 +1507,14 @@
   border: 1px dashed var(--border-gold);
 }
 
+.fase-final-cta--copa {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(34, 160, 107, 0.2), transparent 62%),
+    radial-gradient(circle at 50% 100%, rgba(244, 213, 141, 0.1), transparent 60%),
+    rgba(6, 18, 17, 0.74);
+  border-color: rgba(121, 235, 185, 0.45);
+}
+
 .btn-start-final {
   display: inline-flex;
   align-items: center;
@@ -1526,6 +1534,15 @@
   box-shadow: var(--shadow-gold-strong);
   transition: transform var(--duration-base) var(--ease-gala),
     opacity var(--duration-fast) ease;
+}
+
+.btn-start-copa {
+  background: linear-gradient(135deg, #22a06b 0%, #167a52 46%, #d9a94e 100%);
+  border-color: rgba(168, 250, 212, 0.7);
+  box-shadow:
+    0 0 0 1px rgba(121, 235, 185, 0.42),
+    0 0 32px rgba(34, 160, 107, 0.28),
+    0 20px 46px rgba(2, 7, 12, 0.64);
 }
 
 .btn-start-final:hover:not(:disabled) {
@@ -2544,8 +2561,7 @@
 
 .consolation-section {
   position: relative;
-  margin-top: clamp(2.5rem, 5vw, 3.75rem);
-  padding: clamp(1.4rem, 3.4vw, 2.5rem);
+  padding: clamp(1.75rem, 4vw, 3rem);
   border-radius: var(--radius-xl);
   background:
     radial-gradient(circle at 0% 0%, rgba(34, 160, 107, 0.2), transparent 46%),
