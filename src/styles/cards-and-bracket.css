@@ -85,6 +85,11 @@
   --gift-ribbon-sheen: #e9536f;
   --gift-ribbon-stitch: rgba(248, 226, 168, 0.78);
   --gift-pattern-tint: rgba(244, 213, 141, 0.16);
+  --gift-trim: rgba(244, 213, 141, 0.64);
+  --gift-trim-soft: rgba(255, 244, 210, 0.42);
+  --gift-trim-strong: rgba(244, 213, 141, 0.8);
+  --gift-tag-ring: rgba(148, 27, 49, 0.18);
+  --gift-tag-ink: #2c1215;
   --gift-glow-core: rgba(255, 236, 179, 0.72);
   --gift-glow-mid: rgba(217, 169, 78, 0.32);
 
@@ -110,22 +115,24 @@
   transform: translateY(-4px);
 }
 
-/* Variantes cromáticas navideñas (oro champán, carmesí rubí, esmeralda abeto) */
+/* Variantes cromáticas navideñas (16 envoltorios únicos para los 16 Regalos de Adviento) */
 .song-card--gold {
   --card-accent: var(--gold-bright);
   --card-accent-soft: rgba(244, 213, 141, 0.16);
   --card-accent-border: rgba(217, 169, 78, 0.46);
   --card-ribbon: rgba(183, 31, 59, 0.85);
-  --gift-wrap-top: rgba(102, 72, 20, 0.95);
-  --gift-wrap-mid: rgba(56, 38, 12, 0.97);
+  --gift-wrap-top: rgba(108, 76, 20, 0.95);
+  --gift-wrap-mid: rgba(58, 40, 12, 0.97);
   --gift-wrap-bottom: rgba(18, 16, 14, 0.99);
-  --gift-lid-top: rgba(142, 102, 30, 0.96);
-  --gift-lid-bottom: rgba(84, 57, 15, 0.98);
+  --gift-lid-top: rgba(146, 106, 30, 0.96);
+  --gift-lid-bottom: rgba(86, 58, 16, 0.98);
   --gift-ribbon-edge: #6d1022;
   --gift-ribbon-mid: #b31e3a;
   --gift-ribbon-sheen: #e64c69;
   --gift-ribbon-stitch: rgba(244, 213, 141, 0.84);
   --gift-pattern-tint: rgba(255, 232, 174, 0.16);
+  --gift-tag-ring: rgba(148, 27, 49, 0.2);
+  --gift-tag-ink: #35160e;
 }
 
 .song-card--crimson {
@@ -133,16 +140,18 @@
   --card-accent-soft: rgba(217, 45, 75, 0.18);
   --card-accent-border: rgba(217, 45, 75, 0.46);
   --card-ribbon: rgba(217, 169, 78, 0.88);
-  --gift-wrap-top: rgba(114, 18, 38, 0.96);
-  --gift-wrap-mid: rgba(68, 10, 24, 0.97);
-  --gift-wrap-bottom: rgba(22, 8, 15, 0.99);
-  --gift-lid-top: rgba(144, 24, 48, 0.96);
-  --gift-lid-bottom: rgba(88, 14, 30, 0.98);
+  --gift-wrap-top: rgba(128, 20, 42, 0.96);
+  --gift-wrap-mid: rgba(74, 11, 26, 0.97);
+  --gift-wrap-bottom: rgba(24, 8, 15, 0.99);
+  --gift-lid-top: rgba(156, 26, 52, 0.96);
+  --gift-lid-bottom: rgba(94, 15, 32, 0.98);
   --gift-ribbon-edge: #8a6017;
   --gift-ribbon-mid: #d3a145;
   --gift-ribbon-sheen: #fae4a8;
   --gift-ribbon-stitch: rgba(255, 249, 230, 0.82);
   --gift-pattern-tint: rgba(244, 213, 141, 0.15);
+  --gift-tag-ring: rgba(148, 27, 49, 0.2);
+  --gift-tag-ink: #2c1215;
 }
 
 .song-card--emerald {
@@ -150,16 +159,286 @@
   --card-accent-soft: rgba(34, 160, 107, 0.18);
   --card-accent-border: rgba(34, 160, 107, 0.46);
   --card-ribbon: rgba(217, 169, 78, 0.88);
-  --gift-wrap-top: rgba(18, 86, 60, 0.96);
-  --gift-wrap-mid: rgba(11, 52, 37, 0.97);
+  --gift-wrap-top: rgba(18, 92, 64, 0.96);
+  --gift-wrap-mid: rgba(11, 56, 39, 0.97);
   --gift-wrap-bottom: rgba(6, 20, 18, 0.99);
-  --gift-lid-top: rgba(24, 108, 75, 0.96);
-  --gift-lid-bottom: rgba(13, 66, 46, 0.98);
+  --gift-lid-top: rgba(24, 114, 79, 0.96);
+  --gift-lid-bottom: rgba(13, 68, 48, 0.98);
   --gift-ribbon-edge: #8c6218;
   --gift-ribbon-mid: #d6a549;
   --gift-ribbon-sheen: #fbe6ae;
   --gift-ribbon-stitch: rgba(255, 248, 224, 0.82);
   --gift-pattern-tint: rgba(244, 213, 141, 0.14);
+  --gift-tag-ring: rgba(20, 92, 64, 0.22);
+  --gift-tag-ink: #103224;
+}
+
+.song-card--sapphire {
+  --card-accent: #74b9ff;
+  --card-accent-soft: rgba(56, 132, 235, 0.2);
+  --card-accent-border: rgba(96, 168, 255, 0.5);
+  --card-ribbon: rgba(191, 209, 227, 0.88);
+  --gift-wrap-top: rgba(22, 66, 146, 0.96);
+  --gift-wrap-mid: rgba(14, 38, 92, 0.97);
+  --gift-wrap-bottom: rgba(8, 16, 38, 0.99);
+  --gift-lid-top: rgba(34, 92, 186, 0.96);
+  --gift-lid-bottom: rgba(18, 52, 118, 0.98);
+  --gift-ribbon-edge: #72879e;
+  --gift-ribbon-mid: #bfd1e3;
+  --gift-ribbon-sheen: #f4f9ff;
+  --gift-ribbon-stitch: rgba(255, 255, 255, 0.85);
+  --gift-pattern-tint: rgba(186, 224, 255, 0.18);
+  --gift-trim: rgba(202, 226, 248, 0.68);
+  --gift-trim-soft: rgba(232, 244, 255, 0.45);
+  --gift-trim-strong: rgba(212, 232, 252, 0.84);
+  --gift-tag-ring: rgba(22, 66, 146, 0.22);
+  --gift-tag-ink: #0e244d;
+}
+
+.song-card--amethyst {
+  --card-accent: #c594ff;
+  --card-accent-soft: rgba(148, 82, 236, 0.22);
+  --card-accent-border: rgba(176, 120, 255, 0.5);
+  --card-ribbon: rgba(217, 169, 78, 0.88);
+  --gift-wrap-top: rgba(92, 34, 146, 0.96);
+  --gift-wrap-mid: rgba(54, 18, 92, 0.97);
+  --gift-wrap-bottom: rgba(20, 9, 36, 0.99);
+  --gift-lid-top: rgba(116, 46, 178, 0.96);
+  --gift-lid-bottom: rgba(68, 24, 114, 0.98);
+  --gift-ribbon-edge: #8a6017;
+  --gift-ribbon-mid: #d6a549;
+  --gift-ribbon-sheen: #fbe6ae;
+  --gift-ribbon-stitch: rgba(255, 248, 224, 0.84);
+  --gift-pattern-tint: rgba(222, 194, 255, 0.17);
+  --gift-tag-ring: rgba(92, 34, 146, 0.22);
+  --gift-tag-ink: #2d114a;
+}
+
+.song-card--teal {
+  --card-accent: #4be3e8;
+  --card-accent-soft: rgba(20, 174, 184, 0.2);
+  --card-accent-border: rgba(56, 204, 214, 0.48);
+  --card-ribbon: rgba(217, 169, 78, 0.88);
+  --gift-wrap-top: rgba(14, 102, 114, 0.96);
+  --gift-wrap-mid: rgba(9, 60, 70, 0.97);
+  --gift-wrap-bottom: rgba(5, 24, 30, 0.99);
+  --gift-lid-top: rgba(20, 128, 140, 0.96);
+  --gift-lid-bottom: rgba(11, 78, 88, 0.98);
+  --gift-ribbon-edge: #8c6218;
+  --gift-ribbon-mid: #d6a549;
+  --gift-ribbon-sheen: #fbe6ae;
+  --gift-ribbon-stitch: rgba(255, 248, 224, 0.82);
+  --gift-pattern-tint: rgba(154, 246, 250, 0.16);
+  --gift-tag-ring: rgba(14, 102, 114, 0.22);
+  --gift-tag-ink: #0a353d;
+}
+
+.song-card--copper {
+  --card-accent: #ffab6b;
+  --card-accent-soft: rgba(228, 112, 42, 0.2);
+  --card-accent-border: rgba(240, 138, 66, 0.5);
+  --card-ribbon: rgba(219, 176, 90, 0.88);
+  --gift-wrap-top: rgba(152, 66, 22, 0.96);
+  --gift-wrap-mid: rgba(92, 38, 12, 0.97);
+  --gift-wrap-bottom: rgba(32, 14, 8, 0.99);
+  --gift-lid-top: rgba(182, 82, 28, 0.96);
+  --gift-lid-bottom: rgba(116, 48, 16, 0.98);
+  --gift-ribbon-edge: #8e651e;
+  --gift-ribbon-mid: #dbb05a;
+  --gift-ribbon-sheen: #fff0c4;
+  --gift-ribbon-stitch: rgba(255, 250, 232, 0.84);
+  --gift-pattern-tint: rgba(255, 212, 168, 0.17);
+  --gift-tag-ring: rgba(152, 66, 22, 0.22);
+  --gift-tag-ink: #471c08;
+}
+
+.song-card--frost {
+  --card-accent: #d7e8f8;
+  --card-accent-soft: rgba(186, 216, 244, 0.2);
+  --card-accent-border: rgba(196, 222, 248, 0.52);
+  --card-ribbon: rgba(189, 31, 62, 0.88);
+  --gift-wrap-top: rgba(108, 132, 158, 0.96);
+  --gift-wrap-mid: rgba(62, 80, 102, 0.97);
+  --gift-wrap-bottom: rgba(22, 32, 44, 0.99);
+  --gift-lid-top: rgba(136, 160, 188, 0.96);
+  --gift-lid-bottom: rgba(82, 102, 126, 0.98);
+  --gift-ribbon-edge: #6d1022;
+  --gift-ribbon-mid: #bd1f3e;
+  --gift-ribbon-sheen: #f05170;
+  --gift-ribbon-stitch: rgba(255, 244, 230, 0.84);
+  --gift-pattern-tint: rgba(240, 249, 255, 0.24);
+  --gift-trim: rgba(232, 244, 255, 0.72);
+  --gift-trim-soft: rgba(240, 248, 255, 0.48);
+  --gift-trim-strong: rgba(232, 244, 255, 0.86);
+  --gift-tag-ring: rgba(62, 80, 102, 0.24);
+  --gift-tag-ink: #18293b;
+}
+
+.song-card--magenta {
+  --card-accent: #ff78d4;
+  --card-accent-soft: rgba(222, 46, 154, 0.2);
+  --card-accent-border: rgba(240, 88, 184, 0.5);
+  --card-ribbon: rgba(196, 213, 230, 0.88);
+  --gift-wrap-top: rgba(142, 24, 102, 0.96);
+  --gift-wrap-mid: rgba(86, 14, 64, 0.97);
+  --gift-wrap-bottom: rgba(28, 8, 24, 0.99);
+  --gift-lid-top: rgba(174, 34, 126, 0.96);
+  --gift-lid-bottom: rgba(108, 18, 78, 0.98);
+  --gift-ribbon-edge: #72879e;
+  --gift-ribbon-mid: #c4d5e6;
+  --gift-ribbon-sheen: #f6faff;
+  --gift-ribbon-stitch: rgba(255, 255, 255, 0.85);
+  --gift-pattern-tint: rgba(255, 194, 236, 0.18);
+  --gift-trim: rgba(220, 236, 252, 0.68);
+  --gift-trim-soft: rgba(236, 246, 255, 0.46);
+  --gift-trim-strong: rgba(222, 238, 255, 0.84);
+  --gift-tag-ring: rgba(142, 24, 102, 0.22);
+  --gift-tag-ink: #470b33;
+}
+
+.song-card--cobalt {
+  --card-accent: #6ee0ff;
+  --card-accent-soft: rgba(38, 174, 228, 0.2);
+  --card-accent-border: rgba(74, 198, 246, 0.5);
+  --card-ribbon: rgba(189, 31, 62, 0.88);
+  --gift-wrap-top: rgba(24, 114, 162, 0.96);
+  --gift-wrap-mid: rgba(14, 68, 102, 0.97);
+  --gift-wrap-bottom: rgba(8, 26, 42, 0.99);
+  --gift-lid-top: rgba(36, 140, 194, 0.96);
+  --gift-lid-bottom: rgba(18, 86, 126, 0.98);
+  --gift-ribbon-edge: #6d1022;
+  --gift-ribbon-mid: #bd1f3e;
+  --gift-ribbon-sheen: #f05170;
+  --gift-ribbon-stitch: rgba(255, 244, 230, 0.84);
+  --gift-pattern-tint: rgba(184, 240, 255, 0.2);
+  --gift-trim: rgba(188, 238, 255, 0.66);
+  --gift-trim-soft: rgba(214, 246, 255, 0.44);
+  --gift-trim-strong: rgba(188, 238, 255, 0.84);
+  --gift-tag-ring: rgba(24, 114, 162, 0.22);
+  --gift-tag-ink: #0c3650;
+}
+
+.song-card--indigo {
+  --card-accent: #96a4ff;
+  --card-accent-soft: rgba(92, 104, 232, 0.22);
+  --card-accent-border: rgba(124, 138, 252, 0.5);
+  --card-ribbon: rgba(214, 165, 73, 0.88);
+  --gift-wrap-top: rgba(42, 48, 138, 0.96);
+  --gift-wrap-mid: rgba(24, 28, 86, 0.97);
+  --gift-wrap-bottom: rgba(10, 12, 34, 0.99);
+  --gift-lid-top: rgba(58, 66, 172, 0.96);
+  --gift-lid-bottom: rgba(32, 38, 110, 0.98);
+  --gift-ribbon-edge: #8a6017;
+  --gift-ribbon-mid: #d6a549;
+  --gift-ribbon-sheen: #fbe6ae;
+  --gift-ribbon-stitch: rgba(255, 248, 224, 0.84);
+  --gift-pattern-tint: rgba(196, 206, 255, 0.18);
+  --gift-tag-ring: rgba(42, 48, 138, 0.22);
+  --gift-tag-ink: #161a52;
+}
+
+.song-card--rose {
+  --card-accent: #ffa4bf;
+  --card-accent-soft: rgba(235, 116, 152, 0.2);
+  --card-accent-border: rgba(245, 144, 176, 0.5);
+  --card-ribbon: rgba(196, 213, 230, 0.88);
+  --gift-wrap-top: rgba(162, 68, 102, 0.96);
+  --gift-wrap-mid: rgba(102, 38, 64, 0.97);
+  --gift-wrap-bottom: rgba(34, 14, 24, 0.99);
+  --gift-lid-top: rgba(194, 88, 126, 0.96);
+  --gift-lid-bottom: rgba(124, 48, 78, 0.98);
+  --gift-ribbon-edge: #72879e;
+  --gift-ribbon-mid: #c4d5e6;
+  --gift-ribbon-sheen: #f6faff;
+  --gift-ribbon-stitch: rgba(255, 255, 255, 0.85);
+  --gift-pattern-tint: rgba(255, 214, 228, 0.2);
+  --gift-trim: rgba(232, 240, 250, 0.7);
+  --gift-trim-soft: rgba(242, 248, 255, 0.46);
+  --gift-trim-strong: rgba(232, 242, 252, 0.84);
+  --gift-tag-ring: rgba(162, 68, 102, 0.22);
+  --gift-tag-ink: #4d182d;
+}
+
+.song-card--plum {
+  --card-accent: #e098e6;
+  --card-accent-soft: rgba(168, 66, 152, 0.22);
+  --card-accent-border: rgba(198, 104, 184, 0.48);
+  --card-ribbon: rgba(212, 143, 135, 0.88);
+  --gift-wrap-top: rgba(104, 28, 76, 0.96);
+  --gift-wrap-mid: rgba(62, 16, 48, 0.97);
+  --gift-wrap-bottom: rgba(22, 8, 20, 0.99);
+  --gift-lid-top: rgba(130, 38, 96, 0.96);
+  --gift-lid-bottom: rgba(78, 20, 58, 0.98);
+  --gift-ribbon-edge: #8d4e4a;
+  --gift-ribbon-mid: #d48f87;
+  --gift-ribbon-sheen: #ffe0d8;
+  --gift-ribbon-stitch: rgba(255, 242, 236, 0.84);
+  --gift-pattern-tint: rgba(246, 198, 234, 0.16);
+  --gift-trim: rgba(245, 198, 188, 0.68);
+  --gift-trim-soft: rgba(255, 224, 216, 0.44);
+  --gift-trim-strong: rgba(245, 198, 188, 0.84);
+  --gift-tag-ring: rgba(104, 28, 76, 0.22);
+  --gift-tag-ink: #3d0e2c;
+}
+
+.song-card--coral {
+  --card-accent: #ff8e72;
+  --card-accent-soft: rgba(238, 94, 68, 0.2);
+  --card-accent-border: rgba(248, 122, 96, 0.5);
+  --card-ribbon: rgba(216, 168, 76, 0.88);
+  --gift-wrap-top: rgba(166, 52, 38, 0.96);
+  --gift-wrap-mid: rgba(102, 30, 22, 0.97);
+  --gift-wrap-bottom: rgba(34, 12, 10, 0.99);
+  --gift-lid-top: rgba(196, 66, 48, 0.96);
+  --gift-lid-bottom: rgba(124, 38, 28, 0.98);
+  --gift-ribbon-edge: #8c6218;
+  --gift-ribbon-mid: #d8a84c;
+  --gift-ribbon-sheen: #fce8b2;
+  --gift-ribbon-stitch: rgba(255, 248, 224, 0.84);
+  --gift-pattern-tint: rgba(255, 214, 194, 0.18);
+  --gift-tag-ring: rgba(166, 52, 38, 0.22);
+  --gift-tag-ink: #4d150e;
+}
+
+.song-card--mint {
+  --card-accent: #7df5cf;
+  --card-accent-soft: rgba(68, 206, 166, 0.2);
+  --card-accent-border: rgba(104, 226, 190, 0.5);
+  --card-ribbon: rgba(189, 31, 62, 0.88);
+  --gift-wrap-top: rgba(34, 128, 106, 0.96);
+  --gift-wrap-mid: rgba(20, 78, 66, 0.97);
+  --gift-wrap-bottom: rgba(9, 30, 28, 0.99);
+  --gift-lid-top: rgba(46, 156, 130, 0.96);
+  --gift-lid-bottom: rgba(26, 98, 82, 0.98);
+  --gift-ribbon-edge: #6d1022;
+  --gift-ribbon-mid: #bd1f3e;
+  --gift-ribbon-sheen: #f05170;
+  --gift-ribbon-stitch: rgba(255, 244, 230, 0.84);
+  --gift-pattern-tint: rgba(206, 255, 238, 0.2);
+  --gift-trim: rgba(182, 248, 224, 0.66);
+  --gift-trim-soft: rgba(212, 255, 238, 0.44);
+  --gift-trim-strong: rgba(182, 248, 224, 0.84);
+  --gift-tag-ring: rgba(34, 128, 106, 0.22);
+  --gift-tag-ink: #0e3d32;
+}
+
+.song-card--bronze {
+  --card-accent: #e6b384;
+  --card-accent-soft: rgba(184, 114, 62, 0.2);
+  --card-accent-border: rgba(206, 140, 88, 0.5);
+  --card-ribbon: rgba(216, 168, 76, 0.88);
+  --gift-wrap-top: rgba(104, 58, 30, 0.96);
+  --gift-wrap-mid: rgba(62, 34, 18, 0.97);
+  --gift-wrap-bottom: rgba(22, 13, 9, 0.99);
+  --gift-lid-top: rgba(130, 74, 38, 0.96);
+  --gift-lid-bottom: rgba(78, 44, 22, 0.98);
+  --gift-ribbon-edge: #8c6218;
+  --gift-ribbon-mid: #d8a84c;
+  --gift-ribbon-sheen: #fce8b2;
+  --gift-ribbon-stitch: rgba(255, 248, 224, 0.84);
+  --gift-pattern-tint: rgba(244, 212, 178, 0.16);
+  --gift-tag-ring: rgba(104, 58, 30, 0.22);
+  --gift-tag-ink: #381d0c;
 }
 
 /* Pase de Oro (.song-card--golden-pass) */
@@ -299,7 +578,7 @@
       rgba(2, 6, 12, 0.24) 100%
     ),
     linear-gradient(180deg, var(--gift-lid-top) 0%, var(--gift-lid-bottom) 100%);
-  border-bottom: 2px solid rgba(244, 213, 141, 0.64);
+  border-bottom: 2px solid var(--gift-trim);
   box-shadow:
     0 9px 18px rgba(2, 6, 12, 0.56),
     inset 0 1px 0 rgba(255, 248, 226, 0.32);
@@ -310,7 +589,7 @@
   will-change: transform, opacity;
 }
 
-/* Filigrana dorada inferior y continuidad de cinta vertical sobre la tapa */
+/* Filigrana metálica inferior y continuidad de cinta vertical sobre la tapa */
 .song-card__gift-lid::before {
   content: '';
   position: absolute;
@@ -321,9 +600,9 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 244, 210, 0.42) 20%,
-    rgba(244, 213, 141, 0.8) 50%,
-    rgba(255, 244, 210, 0.42) 80%,
+    var(--gift-trim-soft) 20%,
+    var(--gift-trim-strong) 50%,
+    var(--gift-trim-soft) 80%,
     transparent 100%
   );
   pointer-events: none;
@@ -635,9 +914,9 @@
   border: 1.5px solid rgba(217, 169, 78, 0.9);
   box-shadow:
     0 10px 24px rgba(2, 7, 12, 0.54),
-    inset 0 0 0 3px rgba(148, 27, 49, 0.16),
+    inset 0 0 0 3px var(--gift-tag-ring),
     inset 0 1px 0 rgba(255, 255, 255, 0.82);
-  color: #2c1215;
+  color: var(--gift-tag-ink);
   font-family: var(--font-display);
   font-size: 1.32rem;
   font-weight: 800;
@@ -674,22 +953,6 @@
   transform: translate3d(-50%, 0, 0);
   background: linear-gradient(180deg, rgba(244, 213, 141, 0.38), #f4d58d 75%, #b5832c);
   pointer-events: none;
-}
-
-.song-card--emerald .song-card__gift-tag {
-  box-shadow:
-    0 10px 24px rgba(2, 7, 12, 0.54),
-    inset 0 0 0 3px rgba(20, 92, 64, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.82);
-  color: #103224;
-}
-
-.song-card--gold .song-card__gift-tag {
-  box-shadow:
-    0 10px 24px rgba(2, 7, 12, 0.54),
-    inset 0 0 0 3px rgba(148, 27, 49, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.82);
-  color: #35160e;
 }
 
 .song-card--stage-0:hover .song-card__gift-tag {
@@ -1296,7 +1559,7 @@
       rgba(2, 6, 12, 0.24) 100%
     ),
     linear-gradient(180deg, var(--gift-lid-top) 0%, var(--gift-lid-bottom) 100%);
-  border-bottom: 2px solid rgba(244, 213, 141, 0.64);
+  border-bottom: 2px solid var(--gift-trim);
   box-shadow:
     0 9px 18px rgba(2, 6, 12, 0.56),
     inset 0 1px 0 rgba(255, 248, 226, 0.32);
@@ -1315,9 +1578,9 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 244, 210, 0.42) 20%,
-    rgba(244, 213, 141, 0.8) 50%,
-    rgba(255, 244, 210, 0.42) 80%,
+    var(--gift-trim-soft) 20%,
+    var(--gift-trim-strong) 50%,
+    var(--gift-trim-soft) 80%,
     transparent 100%
   );
   pointer-events: none;

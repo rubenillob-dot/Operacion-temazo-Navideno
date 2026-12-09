@@ -320,5 +320,7 @@ describe('Initial 16-song catalog integrity', () => {
       expect(song.letra.length).toBeGreaterThan(80);
       expect(song.pista.length).toBeGreaterThan(15);
     });
+
+    expect(new Set(songsB.map((song) => song.accent)).size).toBe(16);
   });
 });

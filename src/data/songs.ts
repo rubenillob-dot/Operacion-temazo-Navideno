@@ -12,7 +12,24 @@ import type { GalaSong, OrnamentKind, PodiumEntry, SongAccent } from '../types/g
  * ============================================================================
  */
 
-const ACCENT_CYCLE: readonly SongAccent[] = ['gold', 'crimson', 'emerald'];
+const ACCENT_CYCLE: readonly SongAccent[] = [
+  'sapphire',
+  'crimson',
+  'teal',
+  'amethyst',
+  'copper',
+  'frost',
+  'emerald',
+  'magenta',
+  'cobalt',
+  'indigo',
+  'gold',
+  'rose',
+  'plum',
+  'coral',
+  'mint',
+  'bronze',
+];
 const ORNAMENT_CYCLE: readonly OrnamentKind[] = [
   'star',
   'bauble',

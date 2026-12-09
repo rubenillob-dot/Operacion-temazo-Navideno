@@ -1,6 +1,22 @@
 export type RevealStage = 0 | 1 | 2 | 3;
 
-export type SongAccent = 'gold' | 'crimson' | 'emerald';
+export type SongAccent =
+  | 'gold'
+  | 'crimson'
+  | 'emerald'
+  | 'sapphire'
+  | 'amethyst'
+  | 'teal'
+  | 'copper'
+  | 'frost'
+  | 'magenta'
+  | 'cobalt'
+  | 'indigo'
+  | 'rose'
+  | 'plum'
+  | 'coral'
+  | 'mint'
+  | 'bronze';
 
 export type OrnamentKind = 'star' | 'bauble' | 'snowflake' | 'bell' | 'wreath' | 'gift';
 

@@ -11,7 +11,7 @@ import {
 import { FileText, Pause, Play, RotateCcw } from 'lucide-react';
 import { formatAudioTime, playSfx, useAudioState } from '../services/audioEngine';
 import { calculateFinalScore } from '../services/scoring';
-import type { GalaSong, OrnamentKind } from '../types/gala';
+import type { GalaSong, OrnamentKind, SongAccent } from '../types/gala';
 
 export interface SongCardProps {
   song: GalaSong;
@@ -72,48 +72,114 @@ function getOrnamentGlyph(ornament: OrnamentKind): string {
   }
 }
 
-function FestiveBowSvg({ gradientId }: { gradientId: string }) {
+type BowTone = 'gold' | 'silver' | 'crimson' | 'rosegold';
+
+interface BowPalette {
+  stops: readonly [string, string, string, string];
+  tailStroke: string;
+  loopStroke: string;
+  innerShadow: string;
+  knotStroke: string;
+  dotFill: string;
+}
+
+const BOW_PALETTES: Record<BowTone, BowPalette> = {
+  gold: {
+    stops: ['#fff7df', '#f4d58d', '#d9a94e', '#a87624'],
+    tailStroke: 'rgba(255, 248, 224, 0.55)',
+    loopStroke: 'rgba(255, 250, 232, 0.72)',
+    innerShadow: 'rgba(122, 22, 42, 0.32)',
+    knotStroke: '#fff9e6',
+    dotFill: '#fffdf6',
+  },
+  silver: {
+    stops: ['#ffffff', '#e4eef8', '#b4c8dc', '#778fa8'],
+    tailStroke: 'rgba(244, 250, 255, 0.65)',
+    loopStroke: 'rgba(250, 253, 255, 0.82)',
+    innerShadow: 'rgba(22, 44, 76, 0.34)',
+    knotStroke: '#f4faff',
+    dotFill: '#ffffff',
+  },
+  crimson: {
+    stops: ['#ffd7e0', '#f45876', '#be1f3d', '#750e23'],
+    tailStroke: 'rgba(255, 226, 234, 0.58)',
+    loopStroke: 'rgba(255, 232, 238, 0.74)',
+    innerShadow: 'rgba(64, 5, 18, 0.42)',
+    knotStroke: '#ffe6ec',
+    dotFill: '#fff5f7',
+  },
+  rosegold: {
+    stops: ['#fff1ec', '#f6c2b8', '#d78f85', '#9c5651'],
+    tailStroke: 'rgba(255, 238, 232, 0.6)',
+    loopStroke: 'rgba(255, 242, 236, 0.78)',
+    innerShadow: 'rgba(88, 24, 34, 0.36)',
+    knotStroke: '#fff2ee',
+    dotFill: '#fffaf8',
+  },
+};
+
+const ACCENT_BOW_TONE: Record<SongAccent, BowTone> = {
+  gold: 'crimson',
+  crimson: 'gold',
+  emerald: 'gold',
+  sapphire: 'silver',
+  amethyst: 'gold',
+  teal: 'gold',
+  copper: 'gold',
+  frost: 'crimson',
+  magenta: 'silver',
+  cobalt: 'crimson',
+  indigo: 'gold',
+  rose: 'silver',
+  plum: 'rosegold',
+  coral: 'gold',
+  mint: 'crimson',
+  bronze: 'gold',
+};
+
+function FestiveBowSvg({ gradientId, accent }: { gradientId: string; accent: SongAccent }) {
+  const palette = BOW_PALETTES[ACCENT_BOW_TONE[accent] ?? 'gold'];
   return (
     <svg viewBox="0 0 120 72" width="112" height="68" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#fff7df" />
-          <stop offset="42%" stopColor="#f4d58d" />
-          <stop offset="82%" stopColor="#d9a94e" />
-          <stop offset="100%" stopColor="#a87624" />
+          <stop offset="0%" stopColor={palette.stops[0]} />
+          <stop offset="42%" stopColor={palette.stops[1]} />
+          <stop offset="82%" stopColor={palette.stops[2]} />
+          <stop offset="100%" stopColor={palette.stops[3]} />
         </linearGradient>
       </defs>
       <path
         d="M54 39 L34 66 L44 61 L50 69 L60 44 Z"
         fill={`url(#${gradientId})`}
-        stroke="rgba(255, 248, 224, 0.55)"
+        stroke={palette.tailStroke}
         strokeWidth="1.1"
       />
       <path
         d="M66 39 L86 66 L76 61 L70 69 L60 44 Z"
         fill={`url(#${gradientId})`}
-        stroke="rgba(255, 248, 224, 0.55)"
+        stroke={palette.tailStroke}
         strokeWidth="1.1"
       />
       <path
         d="M56 34 C44 10, 14 10, 12 29 C10 46, 38 47, 55 37 Z"
         fill={`url(#${gradientId})`}
-        stroke="rgba(255, 250, 232, 0.72)"
+        stroke={palette.loopStroke}
         strokeWidth="1.4"
       />
       <path
         d="M52 33 C42 21, 24 21, 23 30 C22 38, 39 39, 51 35 Z"
-        fill="rgba(122, 22, 42, 0.32)"
+        fill={palette.innerShadow}
       />
       <path
         d="M64 34 C76 10, 106 10, 108 29 C110 46, 82 47, 65 37 Z"
         fill={`url(#${gradientId})`}
-        stroke="rgba(255, 250, 232, 0.72)"
+        stroke={palette.loopStroke}
         strokeWidth="1.4"
       />
       <path
         d="M68 33 C78 21, 96 21, 97 30 C98 38, 81 39, 69 35 Z"
-        fill="rgba(122, 22, 42, 0.32)"
+        fill={palette.innerShadow}
       />
       <rect
         x="51"
@@ -122,10 +188,10 @@ function FestiveBowSvg({ gradientId }: { gradientId: string }) {
         height="18"
         rx="6"
         fill={`url(#${gradientId})`}
-        stroke="#fff9e6"
+        stroke={palette.knotStroke}
         strokeWidth="1.4"
       />
-      <circle cx="60" cy="35" r="3" fill="#fffdf6" opacity="0.88" />
+      <circle cx="60" cy="35" r="3" fill={palette.dotFill} opacity="0.88" />
     </svg>
   );
 }
@@ -246,7 +312,7 @@ export const SongCard = memo(function SongCard({
           <span className="song-card__ribbon-h" aria-hidden="true" />
           <span className="song-card__ribbon-v" aria-hidden="true" />
           <div className="song-card__gift-bow" aria-hidden="true">
-            <FestiveBowSvg gradientId={bowGradId} />
+            <FestiveBowSvg gradientId={bowGradId} accent={song.accent} />
           </div>
         </>
       )}
@@ -259,7 +325,7 @@ export const SongCard = memo(function SongCard({
             <span className="song-card__unwrap-door song-card__unwrap-door--right" />
             <div className="song-card__unwrap-lid" />
             <div className="song-card__unwrap-bow">
-              <FestiveBowSvg gradientId={`${bowGradId}-unwrap`} />
+              <FestiveBowSvg gradientId={`${bowGradId}-unwrap`} accent={song.accent} />
             </div>
           </div>
 
