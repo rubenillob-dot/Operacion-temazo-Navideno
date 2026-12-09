@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Cookie, Sparkles } from 'lucide-react';
+import { Cookie, ShieldCheck, Sparkles } from 'lucide-react';
 import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { AriScoreModal } from './components/AriScoreModal';
 import { BattleModal } from './components/BattleModal';
@@ -352,6 +352,56 @@ export function App() {
                 : ''}
             </span>
           </button>
+
+          <div className="gala-footer__legal" aria-label="Aviso de copyright y propiedad intelectual">
+            <span className="gala-footer__legal-badge">
+              <ShieldCheck size={14} className="text-gold" aria-hidden="true" />
+              <span>Proyecto Oficial · Propiedad Intelectual Registrada</span>
+            </span>
+
+            <p className="gala-footer__copyright">
+              © {new Date().getFullYear()}{' '}
+              <a
+                href="https://github.com/rubenillob-dot"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="gala-footer__legal-link"
+              >
+                rubenillob-dot
+              </a>{' '}
+              — Operación Temazo: Edición Navidad. Todos los derechos reservados.
+            </p>
+
+            <p className="gala-footer__legal-text">
+              Esta aplicación web, su código fuente, diseño visual, sistema interactivo y recursos
+              originales son propiedad oficial y exclusiva de{' '}
+              <a
+                href="https://github.com/rubenillob-dot"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="gala-footer__legal-link"
+              >
+                rubenillob-dot
+              </a>{' '}
+              en GitHub, con autoría, historial de desarrollo y titularidad acreditados públicamente
+              en el repositorio oficial{' '}
+              <a
+                href="https://github.com/rubenillob-dot/Operacion-temazo-Navideno"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="gala-footer__legal-link"
+              >
+                github.com/rubenillob-dot/Operacion-temazo-Navideno
+              </a>
+              . Queda prohibida la reproducción, copia, redistribución o uso comercial total o
+              parcial sin autorización previa y expresa de su autor.
+            </p>
+
+            <p className="gala-footer__disclaimer">
+              Las canciones participantes corresponden a sus respectivos creadores de la comunidad.
+              Twitch, Discord y SUNO AI son marcas registradas de sus respectivos propietarios.
+            </p>
+          </div>
         </div>
       </footer>
 

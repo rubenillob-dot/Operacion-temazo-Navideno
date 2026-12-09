@@ -1391,6 +1391,67 @@
   max-width: 60ch;
 }
 
+.gala-footer__legal {
+  width: 100%;
+  max-width: 78ch;
+  margin-top: 0.9rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(217, 169, 78, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.gala-footer__legal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.22rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: rgba(217, 169, 78, 0.08);
+  border: 1px solid rgba(217, 169, 78, 0.28);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.gala-footer__copyright {
+  margin: 0.15rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-warm);
+}
+
+.gala-footer__legal-text {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.gala-footer__disclaimer {
+  margin: 0.1rem 0 0;
+  font-size: 0.71rem;
+  line-height: 1.5;
+  color: rgba(150, 168, 176, 0.75);
+}
+
+.gala-footer__legal-link {
+  color: var(--gold-bright);
+  text-decoration: underline;
+  text-decoration-color: rgba(244, 213, 141, 0.4);
+  text-underline-offset: 2px;
+  transition: color var(--duration-fast) ease, text-decoration-color var(--duration-fast) ease;
+}
+
+.gala-footer__legal-link:hover {
+  color: #fff6dc;
+  text-decoration-color: var(--gold-bright);
+}
+
 /* ==========================================================================
    12. Responsive Breakpoints (Layout)
    ========================================================================== */
