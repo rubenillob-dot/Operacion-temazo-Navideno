@@ -266,19 +266,16 @@ export function App() {
             onResetGala={handleResetGala}
           />
 
-          {/* 4. Primera Fase (Reglas) */}
-          <RulesSection />
-
-          {/* 5. Créditos */}
-          <CreditsSection />
-
-          {/* 6. Transición "EMPECEMOS" */}
-          <EmpecemosBanner />
-
-          {/* 7. Apartado de Instrucciones */}
+          {/* 2. Cómo participar y requisitos de las canciones (SUNO AI, máx. 3 min, Discord) */}
           <InstructionsSection />
 
-          {/* 8. Grid de 16 Canciones (3/2/1) */}
+          {/* 3. Normas de la gala, sistema 60/40 y guía de la Estrella Mágica */}
+          <RulesSection />
+
+          {/* 4. Transición "EMPECEMOS" justo antes del concurso */}
+          <EmpecemosBanner />
+
+          {/* 5. Grid de 16 Canciones (Regalos de Adviento) */}
           <SongsGrid
             songs={gala.songs}
             paseDeOroCount={gala.paseDeOroCount}
@@ -295,7 +292,7 @@ export function App() {
             onStartTwitchVote={handleStartSongTwitchVote}
           />
 
-          {/* 9. Sección Fase Final (Árbol del Muérdago) + Sección independiente Copa Villancico */}
+          {/* 6. Fase Final (Árbol del Muérdago) + Sección independiente Copa Villancico */}
           <FinalPhaseSection
             finalPhaseStarted={gala.finalPhaseStarted}
             copaPhaseStarted={gala.copaPhaseStarted}
@@ -317,6 +314,9 @@ export function App() {
             onHideAllMatches={gala.hideAllBracketMatches}
             onOpenBattle={(match) => setBattleMatchId(match.id)}
           />
+
+          {/* 7. Créditos de la gala */}
+          <CreditsSection />
         </main>
       </div>
 

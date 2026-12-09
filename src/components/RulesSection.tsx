@@ -1,9 +1,9 @@
 import { memo } from 'react';
-import { Award, Gift, Info, Scale, Sparkles, Star, Swords, Users } from 'lucide-react';
+import { Gift, Info, Scale, Sparkles, Star, Swords, Trophy, Users } from 'lucide-react';
 
 export const RulesSection = memo(function RulesSection() {
   return (
-    <section className="gala-section" aria-labelledby="rules-heading">
+    <section className="gala-section" id="normas" aria-labelledby="rules-heading">
       <div className="rules-container illuminated-box">
         <span className="corner-glow corner-glow--tl" aria-hidden="true" />
         <span className="corner-glow corner-glow--tr" aria-hidden="true" />
@@ -13,14 +13,14 @@ export const RulesSection = memo(function RulesSection() {
         <div className="section-heading">
           <span className="section-heading__eyebrow">
             <Scale size={14} aria-hidden="true" />
-            <span>Primera Fase · Normas de la Gala Navideña</span>
+            <span>Sistema del Directo · Normas de la Gala</span>
           </span>
           <h2 id="rules-heading" className="section-heading__title">
             El Pergamino de Papá Noel
           </h2>
           <p className="section-heading__subtitle">
-            Las reglas oficiales de la noche: 16 canciones navideñas, ponderación 60/40 en directo,
-            Estrella Mágica y doble torneo para que ningún temazo quede olvidado.
+            Cómo se revelan las 16 canciones, cómo funciona la votación 60/40 en Twitch y cómo se
+            deciden los dos árboles del torneo.
           </p>
         </div>
 
@@ -30,13 +30,13 @@ export const RulesSection = memo(function RulesSection() {
               <span className="rule-card__icon" aria-hidden="true">
                 <Gift size={24} className="text-crimson" />
               </span>
-              <span className="rule-pill">16 Regalos de Adviento</span>
+              <span className="rule-pill">16 Regalos · Anti-spoilers</span>
             </div>
             <h3 className="rule-card__title">Un clic para desenvolver cada temazo</h3>
             <p className="rule-card__text">
               Las <strong>16 canciones</strong> comienzan envueltas como Paquetes Sorpresa. Con un
-              solo clic se abre suavemente el regalo para mostrar su carátula, autor de Discord,
-              reproductor, letra y botones de puntuación.
+              clic se abre el regalo con su carátula, reproductor integrado y letra protegida con{' '}
+              <strong>cortina anti-spoilers</strong>.
             </p>
           </article>
 
@@ -45,14 +45,14 @@ export const RulesSection = memo(function RulesSection() {
               <span className="rule-card__icon" aria-hidden="true">
                 <Users size={24} className="text-twitch" />
               </span>
-              <span className="rule-pill">60% Ari · 40% Chat</span>
+              <span className="rule-pill">60% Ari · 40% Twitch</span>
             </div>
             <h3 className="rule-card__title">Voto del Trineo de Ari + Campanada del Chat</h3>
             <p className="rule-card__text">
-              Ari puntúa del <strong>0 al 10</strong> (paso 0.1) y{' '}
+              Ari puntúa del <strong>0 al 10</strong> (paso <code>0.1</code>) y{' '}
               <strong>los únicos votos del público que cuentan son los del chat de Twitch</strong>{' '}
-              (<strong>#imarixu</strong>), que vota durante 30 segundos admitiendo decimales (por
-              ejemplo <code>8,5</code> o <code>9.2</code>) mientras caen estrellas de colores.
+              (<strong>#imarixu</strong>) durante 30 segundos, admitiendo decimales como{' '}
+              <code>8,5</code> o <code>9.2</code>.
             </p>
             <span className="rule-card__formula">
               Nota Final = (Ari × 0.60) + (Chat × 0.40)
@@ -62,32 +62,30 @@ export const RulesSection = memo(function RulesSection() {
           <article className="rule-card">
             <div className="rule-card__head">
               <span className="rule-card__icon" aria-hidden="true">
-                <Award size={24} className="text-gold" />
+                <Swords size={24} className="text-gold" />
               </span>
-              <span className="rule-pill">Estrella Mágica · Máx. 2 en la gala</span>
+              <span className="rule-pill">Árbol del Muérdago · 1vs1</span>
             </div>
-            <h3 className="rule-card__title">Pase directo a Semifinales (sin nota)</h3>
+            <h3 className="rule-card__title">Duelos bajo el Muérdago</h3>
             <p className="rule-card__text">
-              Ari dispone de <strong>2 Estrellas Mágicas</strong> en todo el concurso. Las canciones
-              que la reciban <strong>no necesitan puntuación</strong>, tienen prioridad absoluta y
-              saltan los Cuartos para pasar <strong>directas a Semifinales</strong> de forma
-              distribuida.
+              Al pulsar <strong>«Revelar Duelos bajo el Muérdago»</strong>, las clasificadas suben
+              en eliminatorias <strong>1vs1</strong> (Cuartos → Semis → Gran Final). Cada duelo se
+              puede revelar o esconder de forma individual para mantener la emoción.
             </p>
           </article>
 
           <article className="rule-card">
             <div className="rule-card__head">
               <span className="rule-card__icon" aria-hidden="true">
-                <Swords size={24} className="text-emerald" />
+                <Trophy size={24} className="text-emerald" />
               </span>
-              <span className="rule-pill">Árbol del Muérdago + Copa Villancico</span>
+              <span className="rule-pill">Torneo Independiente</span>
             </div>
-            <h3 className="rule-card__title">Duelos bajo el Muérdago y Torneo de los Duendes</h3>
+            <h3 className="rule-card__title">Copa Villancico · Árbol de los Duendes</h3>
             <p className="rule-card__text">
-              Al pulsar <strong>Revelar Duelos bajo el Muérdago</strong>, las Estrellas Mágicas
-              ocupan su plaza directa en Semifinales, las mejores notas disputan Cuartos para
-              retarlas y los <strong>8 mejores no clasificados</strong> pasan a la{' '}
-              <strong>Copa Villancico · Torneo de los Duendes</strong>.
+              Las <strong>8 mejores canciones no clasificadas</strong> tienen su propia competición
+              separada con botón independiente (<strong>«Revelar Copa Villancico»</strong>) y
+              cruces revelables uno a uno hasta coronar al campeón de los Duendes.
             </p>
           </article>
         </div>
@@ -109,9 +107,9 @@ export const RulesSection = memo(function RulesSection() {
             </h3>
             <p className="magic-star-info__lead">
               La <strong>Estrella Mágica</strong> es el privilegio navideño más poderoso de{' '}
-              <em>Operación Temazo: Edición Navidad</em>. Está pensada para premiar al instante a
-              esos temazos que brillan por encima de todo desde la primera escucha, garantizándoles
-              un camino privilegiado hacia la Gran Final.
+              <em>Operación Temazo: Edición Navidad</em>. Premia al instante a esos temazos que
+              brillan por encima de todo desde la primera escucha, dándoles un camino directo hacia
+              la Gran Final.
             </p>
           </div>
 

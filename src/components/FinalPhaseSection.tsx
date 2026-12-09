@@ -799,10 +799,8 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
               Duelos bajo el Muérdago
             </h2>
             <p className="section-heading__subtitle">
-              Las canciones con <strong>Estrella Mágica</strong> (máx. 2) tienen prioridad absoluta y
-              pasan directamente a <strong>Semifinales</strong> de forma distribuida sin necesidad de
-              nota; el resto de clasificadas por nota luchan en Cuartos para retarlas hasta coronar
-              al gran campeón navideño.
+              Las canciones clasificadas (y las Estrellas Mágicas directas en Semifinales) escalan
+              el Árbol del Muérdago hasta la Estrella Dorada.
             </p>
           </div>
 
@@ -866,9 +864,8 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
               Copa Villancico · Árbol de los Duendes
             </h2>
             <p className="section-heading__subtitle">
-              Un torneo propio para que ningún temazo quede olvidado: las 8 canciones que no
-              entraron en el Árbol del Muérdago disputan su propio Árbol de los Duendes en duelos
-              1vs1 hasta alzar la Copa Villancico.
+              Segunda oportunidad navideña para los 8 mejores temazos no clasificados al Árbol del
+              Muérdago.
             </p>
           </div>
 

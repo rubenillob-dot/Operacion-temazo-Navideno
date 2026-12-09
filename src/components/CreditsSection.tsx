@@ -23,34 +23,34 @@ export const CreditsSection = memo(function CreditsSection() {
         <div className="credits-grid">
           <article className="credit-card credit-card--gold">
             <Crown size={24} className="text-gold" aria-hidden="true" />
-            <span className="credit-card__role">Host · Trineo 60%</span>
+            <span className="credit-card__role">Host · Presentadora</span>
             <h3 className="credit-card__name">ImArixu</h3>
             <span className="credit-card__handle">twitch.tv/imarixu</span>
             <p className="credit-card__desc">
-              Presentadora de Operación Temazo: Edición Navidad, dueña del Voto del Trineo de Ari
-              (60%) y guardiana de la Estrella Mágica.
+              Presentadora de la gala navideña, responsable del Voto del Trineo y guardiana de las
+              2 Estrellas Mágicas.
             </p>
           </article>
 
           <article className="credit-card credit-card--crimson">
             <MessageSquare size={24} className="text-crimson" aria-hidden="true" />
-            <span className="credit-card__role">Compositores</span>
-            <h3 className="credit-card__name">Comunidad Discord</h3>
+            <span className="credit-card__role">Compositores y Organización</span>
+            <h3 className="credit-card__name">Comunidad Discord &amp; Rubén</h3>
             <span className="credit-card__handle">16 Regalos de Adviento</span>
             <p className="credit-card__desc">
-              Autores de las letras, prompts, carátulas y propuestas navideñas enviadas por Discord
-              para competir en el directo.
+              Autores de las 16 propuestas navideñas y moderación de Rubén en Discord encargados de
+              dar vida al repertorio de la gala.
             </p>
           </article>
 
           <article className="credit-card credit-card--violet">
             <Radio size={24} className="text-twitch" aria-hidden="true" />
-            <span className="credit-card__role">Campanada 40%</span>
+            <span className="credit-card__role">Jurado Popular en Vivo</span>
             <h3 className="credit-card__name">Chat de Twitch</h3>
-            <span className="credit-card__handle">#imarixu en vivo</span>
+            <span className="credit-card__handle">#imarixu en directo</span>
             <p className="credit-card__desc">
-              Cada voto del 0 al 10 durante 30 segundos lanza una lluvia de estrellas de colores por
-              la pantalla y aporta el 40% de la nota final.
+              El público oficial del concurso que decide el 40% de cada nota y anima cada duelo
+              navideño en directo.
             </p>
           </article>
 
@@ -60,8 +60,8 @@ export const CreditsSection = memo(function CreditsSection() {
             <h3 className="credit-card__name">SUNO AI</h3>
             <span className="credit-card__handle">Taller sonoro navideño</span>
             <p className="credit-card__desc">
-              Motor creativo con el que se han producido las 16 canciones navideñas originales de la
-              comunidad.
+              Herramienta creativa utilizada por la comunidad para producir los temas originales de
+              esta edición.
             </p>
           </article>
         </div>

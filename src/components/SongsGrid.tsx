@@ -51,8 +51,8 @@ export const SongsGrid = memo(function SongsGrid({
           Los 16 Regalos de Adviento
         </h2>
         <p className="section-heading__subtitle">
-          Pulsa sobre cualquier Regalo de Adviento para desenvolver el temazo completo de una sola
-          vez. Puntúalo con el Voto del Trineo de Ari (60%) y la Campanada del Chat (40%).
+          Pulsa sobre cualquier paquete sorpresa para desenvolver el temazo, escucharlo y puntuarlo
+          en directo.
         </p>
       </div>
 
