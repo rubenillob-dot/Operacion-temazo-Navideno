@@ -170,7 +170,13 @@ export function App() {
       gala.paseDeOroCount > 0
         ? ` Las ${gala.paseDeOroCount} Estrella${gala.paseDeOroCount === 1 ? '' : 's'} Mágica${gala.paseDeOroCount === 1 ? '' : 's'} pasan directas a Semifinales.`
         : '';
-    showToast(`¡Árbol del Muérdago encendido! Duelos bajo el Muérdago listos.${starNotice}`);
+    showToast(`¡Duelos bajo el Muérdago revelados! El Árbol del Muérdago ya está listo.${starNotice}`);
+  }, [gala, showToast]);
+
+  const handleHideFinalPhase = useCallback(() => {
+    setBattleMatchId((prev) => (prev && !prev.startsWith('copa-') ? null : prev));
+    gala.hideFinalPhase();
+    showToast('Duelos bajo el Muérdago ocultados. Pulsa "Revelar Duelos bajo el Muérdago" cuando quieras abrirlos.');
   }, [gala, showToast]);
 
   const handleReshuffleFinalPhase = useCallback(() => {
@@ -187,11 +193,36 @@ export function App() {
     );
   }, [gala, showToast]);
 
+  const handleHideCopaPhase = useCallback(() => {
+    setBattleMatchId((prev) => (prev && prev.startsWith('copa-') ? null : prev));
+    gala.hideCopaPhase();
+    showToast('Copa Villancico ocultada. Pulsa "Revelar Copa Villancico" cuando quieras abrirla.');
+  }, [gala, showToast]);
+
   const handleReshuffleCopaPhase = useCallback(() => {
     playSfx('reveal');
     gala.reshuffleCopaPhase();
     showToast('Cruces recalculados para la Copa Villancico · Árbol de los Duendes.');
   }, [gala, showToast]);
+
+  const handleToggleMatchReveal = useCallback(
+    (matchId: string) => {
+      const target = gala.matches.find((m) => m.id === matchId);
+      if (target && !target.revealed) {
+        playSfx('reveal');
+      }
+      gala.toggleMatchReveal(matchId);
+    },
+    [gala],
+  );
+
+  const handleRevealAllBracketMatches = useCallback(
+    (bracket: 'main' | 'consolation') => {
+      playSfx('reveal');
+      gala.revealAllBracketMatches(bracket);
+    },
+    [gala],
+  );
 
   const handleResetGala = useCallback(() => {
     stopAudio();
@@ -276,9 +307,14 @@ export function App() {
             mainChampion={gala.mainChampion}
             consolationChampion={gala.consolationChampion}
             onStartFinalPhase={handleStartFinalPhase}
+            onHideFinalPhase={handleHideFinalPhase}
             onReshuffleFinalPhase={handleReshuffleFinalPhase}
             onStartCopaPhase={handleStartCopaPhase}
+            onHideCopaPhase={handleHideCopaPhase}
             onReshuffleCopaPhase={handleReshuffleCopaPhase}
+            onToggleMatchReveal={handleToggleMatchReveal}
+            onRevealAllMatches={handleRevealAllBracketMatches}
+            onHideAllMatches={gala.hideAllBracketMatches}
             onOpenBattle={(match) => setBattleMatchId(match.id)}
           />
         </main>

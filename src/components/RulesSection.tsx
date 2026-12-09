@@ -84,9 +84,9 @@ export const RulesSection = memo(function RulesSection() {
             </div>
             <h3 className="rule-card__title">Duelos bajo el Muérdago y Torneo de los Duendes</h3>
             <p className="rule-card__text">
-              Al <strong>Encender el Árbol Final</strong>, las Estrellas Mágicas ocupan su plaza
-              directa en Semifinales, las mejores notas disputan Cuartos para retarlas y los{' '}
-              <strong>8 mejores no clasificados</strong> pasan a la{' '}
+              Al pulsar <strong>Revelar Duelos bajo el Muérdago</strong>, las Estrellas Mágicas
+              ocupan su plaza directa en Semifinales, las mejores notas disputan Cuartos para
+              retarlas y los <strong>8 mejores no clasificados</strong> pasan a la{' '}
               <strong>Copa Villancico · Torneo de los Duendes</strong>.
             </p>
           </article>
@@ -146,9 +146,9 @@ export const RulesSection = memo(function RulesSection() {
                 <span>3 · Salta Cuartos directo a Semifinales</span>
               </span>
               <p className="magic-star-info__text">
-                Al pulsar <strong>«Encender el Árbol Final»</strong>, los temazos con Estrella
-                Mágica <strong>se saltan la ronda de Cuartos de Final</strong> y aparecen colocados
-                automáticamente en <strong>Semifinales</strong>, esperando a su rival.
+                Al pulsar <strong>«Revelar Duelos bajo el Muérdago»</strong>, los temazos con
+                Estrella Mágica <strong>se saltan la ronda de Cuartos de Final</strong> y aparecen
+                colocados automáticamente en <strong>Semifinales</strong>, esperando a su rival.
               </p>
             </div>
 

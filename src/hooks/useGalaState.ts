@@ -53,9 +53,14 @@ export interface GalaStateStore {
 
   // Acciones de Fase Final, Copa Villancico y duelos
   startFinalPhase: () => void;
+  hideFinalPhase: () => void;
   reshuffleFinalPhase: () => void;
   startCopaPhase: () => void;
+  hideCopaPhase: () => void;
   reshuffleCopaPhase: () => void;
+  toggleMatchReveal: (matchId: string) => void;
+  revealAllBracketMatches: (bracket: BracketType) => void;
+  hideAllBracketMatches: (bracket: BracketType) => void;
   recordBattleVotes: (matchId: string, votesA: number, votesB: number) => void;
   selectMatchWinner: (matchId: string, winnerId: string) => void;
   dismissChampionModal: () => void;
@@ -179,6 +184,7 @@ function loadPersistedState(): PersistedGalaState {
             typeof m.winnerId === 'string' && validSongIds.has(m.winnerId) ? m.winnerId : null,
           loserId: typeof m.loserId === 'string' && validSongIds.has(m.loserId) ? m.loserId : null,
           isBye: Boolean(m.isBye),
+          revealed: Boolean(m.revealed),
           battleVotesA: sanitizeNonNegativeInt(m.battleVotesA),
           battleVotesB: sanitizeNonNegativeInt(m.battleVotesB),
         }))
@@ -347,6 +353,18 @@ export function useGalaState(): GalaStateStore {
     });
   }, []);
 
+  const hideFinalPhase = useCallback(() => {
+    setState((prev) => ({
+      ...prev,
+      matches: prev.matches.filter((m) => m.bracket !== 'main'),
+      finalPhaseStarted: false,
+      qualifiedIds: [],
+      eliminatedIds: prev.copaPhaseStarted ? prev.eliminatedIds : [],
+      latestChampionModal:
+        prev.latestChampionModal?.bracket === 'main' ? null : prev.latestChampionModal,
+    }));
+  }, []);
+
   const reshuffleFinalPhase = useCallback(() => {
     setState((prev) => {
       const { qualified, eliminated } = rankSongsForFinalPhase(prev.songs);
@@ -391,6 +409,17 @@ export function useGalaState(): GalaStateStore {
     });
   }, []);
 
+  const hideCopaPhase = useCallback(() => {
+    setState((prev) => ({
+      ...prev,
+      matches: prev.matches.filter((m) => m.bracket !== 'consolation'),
+      copaPhaseStarted: false,
+      eliminatedIds: prev.finalPhaseStarted ? prev.eliminatedIds : [],
+      latestChampionModal:
+        prev.latestChampionModal?.bracket === 'consolation' ? null : prev.latestChampionModal,
+    }));
+  }, []);
+
   const reshuffleCopaPhase = useCallback(() => {
     setState((prev) => {
       const ranking = rankSongsForFinalPhase(prev.songs);
@@ -411,6 +440,33 @@ export function useGalaState(): GalaStateStore {
         latestChampionModal: null,
       };
     });
+  }, []);
+
+  const toggleMatchReveal = useCallback((matchId: string) => {
+    setState((prev) => ({
+      ...prev,
+      matches: prev.matches.map((match) =>
+        match.id === matchId ? { ...match, revealed: !match.revealed } : match,
+      ),
+    }));
+  }, []);
+
+  const revealAllBracketMatches = useCallback((bracket: BracketType) => {
+    setState((prev) => ({
+      ...prev,
+      matches: prev.matches.map((match) =>
+        match.bracket === bracket ? { ...match, revealed: true } : match,
+      ),
+    }));
+  }, []);
+
+  const hideAllBracketMatches = useCallback((bracket: BracketType) => {
+    setState((prev) => ({
+      ...prev,
+      matches: prev.matches.map((match) =>
+        match.bracket === bracket ? { ...match, revealed: false } : match,
+      ),
+    }));
   }, []);
 
   const recordBattleVotes = useCallback((matchId: string, votesA: number, votesB: number) => {
@@ -602,9 +658,14 @@ export function useGalaState(): GalaStateStore {
     setTwitchScore,
 
     startFinalPhase,
+    hideFinalPhase,
     reshuffleFinalPhase,
     startCopaPhase,
+    hideCopaPhase,
     reshuffleCopaPhase,
+    toggleMatchReveal,
+    revealAllBracketMatches,
+    hideAllBracketMatches,
     recordBattleVotes,
     selectMatchWinner,
     dismissChampionModal,

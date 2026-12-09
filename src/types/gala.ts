@@ -65,6 +65,8 @@ export interface DuelMatch {
   status: MatchStatus;
   /** True cuando el cruce de Cuartos se salta automáticamente por Estrella Mágica (pase directo a Semis) */
   isBye?: boolean;
+  /** True cuando el duelo concreto está revelado en el árbol (false = escondido sin spoilers) */
+  revealed?: boolean;
   /** Votos en vivo de batalla 1vs1 (opcional) */
   battleVotesA: number;
   battleVotesB: number;
