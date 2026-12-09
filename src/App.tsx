@@ -18,7 +18,7 @@ import { TopControls } from './components/TopControls';
 import { TwitchVotingOverlay } from './components/TwitchVotingOverlay';
 import { WinnerModal } from './components/WinnerModal';
 import { useCookieConsent } from './hooks/useCookieConsent';
-import { useGalaState } from './hooks/useGalaState';
+import { MAX_PASE_DE_ORO, useGalaState } from './hooks/useGalaState';
 import { useTwitchVoting } from './hooks/useTwitchVoting';
 import { playSfx, stop as stopAudio } from './services/audioEngine';
 import type { ActiveVotingSession, DuelMatch, GalaSong, VotingSummary } from './types/gala';
@@ -98,6 +98,35 @@ export function App() {
     [gala, showToast],
   );
 
+  const handleTogglePaseDeOro = useCallback(
+    (songId: string) => {
+      const song = gala.songsById[songId];
+      if (!song) return;
+
+      if (!song.paseDeOro && gala.paseDeOroCount >= MAX_PASE_DE_ORO) {
+        showToast(
+          `Ya has concedido las ${MAX_PASE_DE_ORO} Estrellas Mágicas del concurso. Quita una si quieres reasignarla.`,
+        );
+        return;
+      }
+
+      const willActivate = !song.paseDeOro;
+      gala.togglePaseDeOro(songId);
+      if (willActivate) {
+        const nextCount = gala.paseDeOroCount + 1;
+        showToast(
+          `Estrella Mágica concedida a "${song.titulo}" (${nextCount}/${MAX_PASE_DE_ORO}) · Pase directo a Semifinales sin necesidad de nota.`,
+        );
+      } else {
+        const nextCount = Math.max(0, gala.paseDeOroCount - 1);
+        showToast(
+          `Estrella Mágica retirada de "${song.titulo}" (${nextCount}/${MAX_PASE_DE_ORO}).`,
+        );
+      }
+    },
+    [gala, showToast],
+  );
+
   const handleOpenLyrics = useCallback((song: GalaSong) => {
     setLyricsModalSongId(song.id);
   }, []);
@@ -137,8 +166,12 @@ export function App() {
   const handleStartFinalPhase = useCallback(() => {
     playSfx('golden-pass');
     gala.startFinalPhase();
+    const starNotice =
+      gala.paseDeOroCount > 0
+        ? ` Las ${gala.paseDeOroCount} Estrella${gala.paseDeOroCount === 1 ? '' : 's'} Mágica${gala.paseDeOroCount === 1 ? '' : 's'} pasan directas a Semifinales.`
+        : '';
     showToast(
-      'Árbol Final encendido: Top 8 en Duelos bajo el Muérdago y 8 canciones en la Copa Villancico · Torneo de los Duendes.',
+      `Árbol Final encendido: Duelos bajo el Muérdago y Copa Villancico listos.${starNotice}`,
     );
   }, [gala, showToast]);
 
@@ -213,7 +246,7 @@ export function App() {
             onRevertReveal={gala.revertReveal}
             onRevealAll={gala.revealAll}
             onHideAll={gala.hideAll}
-            onTogglePaseDeOro={gala.togglePaseDeOro}
+            onTogglePaseDeOro={handleTogglePaseDeOro}
             onOpenLyrics={handleOpenLyrics}
             onOpenAriModal={handleOpenAriModal}
             onStartTwitchVote={handleStartSongTwitchVote}

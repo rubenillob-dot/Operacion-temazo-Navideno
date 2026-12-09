@@ -7,6 +7,7 @@ import {
   compareSongsByScore,
   createBracketMatches,
   derivePodium,
+  MAX_MAGIC_STARS,
   rankSongsForFinalPhase,
   round1,
   round2,
@@ -14,6 +15,7 @@ import {
 import type { BracketType, DuelMatch, GalaSong, PodiumEntry, RevealStage } from '../types/gala';
 
 export const GALA_STORAGE_KEY = 'operacion-temazo-navidad-v3';
+export const MAX_PASE_DE_ORO = MAX_MAGIC_STARS;
 
 export interface ChampionModalState {
   bracket: BracketType;
@@ -133,16 +135,22 @@ function loadPersistedState(): PersistedGalaState {
       }
     }
 
+    let hydratedGoldenPasses = 0;
     const hydratedSongs = createInitialSongs().map((baseSong) => {
       const saved = savedSongsById.get(baseSong.id);
       if (!saved) return baseSong;
+      const wantsGoldenPass = Boolean(saved.paseDeOro);
+      const paseDeOro = wantsGoldenPass && hydratedGoldenPasses < MAX_PASE_DE_ORO;
+      if (paseDeOro) {
+        hydratedGoldenPasses += 1;
+      }
       return {
         ...baseSong,
         revealStage: sanitizeRevealStage(saved.revealStage),
         notaAri: sanitizeOptionalScore(saved.notaAri, 1),
         notaChat: sanitizeOptionalScore(saved.notaChat, 2),
         votosChat: sanitizeNonNegativeInt(saved.votosChat),
-        paseDeOro: Boolean(saved.paseDeOro),
+        paseDeOro,
       };
     });
 
@@ -164,6 +172,7 @@ function loadPersistedState(): PersistedGalaState {
           winnerId:
             typeof m.winnerId === 'string' && validSongIds.has(m.winnerId) ? m.winnerId : null,
           loserId: typeof m.loserId === 'string' && validSongIds.has(m.loserId) ? m.loserId : null,
+          isBye: Boolean(m.isBye),
           battleVotesA: sanitizeNonNegativeInt(m.battleVotesA),
           battleVotesB: sanitizeNonNegativeInt(m.battleVotesB),
         }))
@@ -250,12 +259,24 @@ export function useGalaState(): GalaStateStore {
   }, []);
 
   const togglePaseDeOro = useCallback((songId: string) => {
-    setState((prev) => ({
-      ...prev,
-      songs: prev.songs.map((song) =>
-        song.id === songId ? { ...song, paseDeOro: !song.paseDeOro } : song,
-      ),
-    }));
+    setState((prev) => {
+      const target = prev.songs.find((song) => song.id === songId);
+      if (!target) return prev;
+
+      if (!target.paseDeOro) {
+        const activeCount = prev.songs.filter((song) => song.paseDeOro).length;
+        if (activeCount >= MAX_PASE_DE_ORO) {
+          return prev;
+        }
+      }
+
+      return {
+        ...prev,
+        songs: prev.songs.map((song) =>
+          song.id === songId ? { ...song, paseDeOro: !song.paseDeOro } : song,
+        ),
+      };
+    });
   }, []);
 
   const setAriScore = useCallback((songId: string, score: number | null) => {
@@ -293,7 +314,8 @@ export function useGalaState(): GalaStateStore {
       const { qualified, eliminated } = rankSongsForFinalPhase(prev.songs);
       const qualifiedIds = qualified.map((s) => s.id);
       const eliminatedIds = eliminated.map((s) => s.id);
-      const matches = createBracketMatches(qualifiedIds, eliminatedIds, true);
+      const goldenPassIds = qualified.filter((s) => s.paseDeOro).map((s) => s.id);
+      const matches = createBracketMatches(qualifiedIds, eliminatedIds, true, goldenPassIds);
 
       return {
         ...prev,
@@ -311,7 +333,8 @@ export function useGalaState(): GalaStateStore {
       const { qualified, eliminated } = rankSongsForFinalPhase(prev.songs);
       const qualifiedIds = qualified.map((s) => s.id);
       const eliminatedIds = eliminated.map((s) => s.id);
-      const matches = createBracketMatches(qualifiedIds, eliminatedIds, true);
+      const goldenPassIds = qualified.filter((s) => s.paseDeOro).map((s) => s.id);
+      const matches = createBracketMatches(qualifiedIds, eliminatedIds, true, goldenPassIds);
 
       return {
         ...prev,
@@ -476,6 +499,14 @@ export function useGalaState(): GalaStateStore {
     };
   }, [state.matches, songsById, scoredSongs]);
 
+  const evaluatedSongsCount = useMemo(
+    () =>
+      state.songs.filter(
+        (song) => song.paseDeOro || calculateFinalScore(song.notaAri, song.notaChat) !== null,
+      ).length,
+    [state.songs],
+  );
+
   const paseDeOroCount = useMemo(
     () => state.songs.filter((song) => song.paseDeOro).length,
     [state.songs],
@@ -513,7 +544,7 @@ export function useGalaState(): GalaStateStore {
     consolationChampion,
     podiumEntries,
     paseDeOroCount,
-    scoredSongsCount: scoredSongs.length,
+    scoredSongsCount: evaluatedSongsCount,
     podiumSource,
   };
 }

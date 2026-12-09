@@ -36,7 +36,7 @@ export interface GalaSong {
   notaChat: number | null;
   /** Número de votos únicos contabilizados en Twitch */
   votosChat: number;
-  /** Pase de Oro opcional (clasifica directo a Fase Final) */
+  /** Estrella Mágica opcional (máx. 2 · pase directo a Semifinales sin necesidad de nota) */
   paseDeOro: boolean;
 }
 
@@ -63,6 +63,8 @@ export interface DuelMatch {
   winnerId: string | null;
   loserId: string | null;
   status: MatchStatus;
+  /** True cuando el cruce de Cuartos se salta automáticamente por Estrella Mágica (pase directo a Semis) */
+  isBye?: boolean;
   /** Votos en vivo de batalla 1vs1 (opcional) */
   battleVotesA: number;
   battleVotesB: number;

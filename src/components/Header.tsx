@@ -28,11 +28,16 @@ export const Header = memo(function Header({ channel, twitchStatus }: HeaderProp
       <h1 className="gala-title">Operación Temazo</h1>
 
       <p className="gala-subtitle">
-        Gala navideña en directo con los 16 Regalos de Adviento de la comunidad en Discord creados
-        con <strong className="text-gold">SUNO AI</strong>: Voto del Trineo de Ari{' '}
-        <strong className="text-gold">(60%)</strong>, Campanada del Chat{' '}
-        <strong className="text-twitch">(40%)</strong>, Duelos bajo el Muérdago y{' '}
-        <strong className="text-emerald">Copa Villancico</strong>.
+        El concurso musical navideño en directo de <strong className="text-gold">ImArixu</strong>:
+        16 canciones de Navidad creadas por la comunidad con{' '}
+        <strong className="text-gold">SUNO AI</strong> compiten por convertirse en el gran temazo
+        del año entre votaciones y{' '}
+        <strong className="text-emerald">duelos eliminatorios 1vs1</strong>.
+      </p>
+
+      <p className="gala-twitch-callout">
+        <strong className="text-twitch">Los únicos votos que cuentan son los de Twitch</strong>: si
+        quieres votar por tu mejor temazo, ¡vente al directo en Twitch!
       </p>
 
       <a

@@ -1,5 +1,6 @@
 import { memo } from 'react';
-import { Eye, EyeOff, Gift } from 'lucide-react';
+import { Eye, EyeOff, Gift, Info } from 'lucide-react';
+import { MAX_PASE_DE_ORO } from '../hooks/useGalaState';
 import type { GalaSong } from '../types/gala';
 import { SongCard } from './SongCard';
 
@@ -37,6 +38,7 @@ export const SongsGrid = memo(function SongsGrid({
   const revealedCount = songs.filter((s) => s.revealStage >= 3).length;
   const allRevealed = revealedCount === songs.length && songs.length > 0;
   const allHidden = songs.every((s) => s.revealStage === 0);
+  const canGrantPaseDeOro = paseDeOroCount < MAX_PASE_DE_ORO;
 
   return (
     <section className="gala-section songs-section" id="canciones" aria-labelledby="songs-heading">
@@ -64,10 +66,18 @@ export const SongsGrid = memo(function SongsGrid({
           </span>
           <span
             className="songs-toolbar__stat-pill"
-            title="Estrellas Mágicas activas (pase directo al Top 8)"
+            title={`Estrellas Mágicas activas (máximo ${MAX_PASE_DE_ORO} en todo el concurso · pase directo a Semifinales sin nota)`}
           >
-            Estrellas Mágicas: {paseDeOroCount}
+            Estrellas Mágicas: {paseDeOroCount}/{MAX_PASE_DE_ORO}
           </span>
+          <a
+            href="#estrella-magica-info"
+            className="songs-toolbar__stat-pill songs-toolbar__info-link"
+            title="Ver información completa sobre qué es la Estrella Mágica y qué hace"
+          >
+            <Info size={13} aria-hidden="true" />
+            <span>¿Qué es la Estrella Mágica?</span>
+          </a>
         </div>
 
         <div className="songs-toolbar__actions">
@@ -103,6 +113,7 @@ export const SongsGrid = memo(function SongsGrid({
             onAdvanceReveal={onAdvanceReveal}
             onRevertReveal={onRevertReveal}
             onTogglePaseDeOro={onTogglePaseDeOro}
+            canGrantPaseDeOro={canGrantPaseDeOro}
             onOpenLyrics={onOpenLyrics}
             onOpenAriModal={onOpenAriModal}
             onStartTwitchVote={onStartTwitchVote}

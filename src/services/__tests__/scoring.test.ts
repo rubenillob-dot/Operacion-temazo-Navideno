@@ -58,41 +58,110 @@ describe('rankSongsForFinalPhase & Copa Villancico routing', () => {
     expect(eliminated.map((s) => s.numero)).toEqual([9, 10, 11, 12, 13, 14, 15, 16]);
   });
 
-  it('always qualifies Pase de Oro songs ahead of higher-scoring non-golden songs', () => {
+  it('prioritizes up to 2 unscored Magic Star songs and reserves Quarterfinal slots for top regular songs', () => {
     const songs = buildScoredCatalog({
-      15: { notaAri: 2.0, notaChat: 2.0, paseDeOro: true },
-      16: { notaAri: 1.0, notaChat: 1.0, paseDeOro: true },
+      15: { notaAri: null, notaChat: null, paseDeOro: true },
+      16: { notaAri: null, notaChat: null, paseDeOro: true },
     });
 
     const { qualified, eliminated } = rankSongsForFinalPhase(songs);
 
-    expect(qualified).toHaveLength(8);
-    expect(eliminated).toHaveLength(8);
-    // Songs 15 and 16 qualify first (sorted by score among golden passes), pushing 7 and 8 to Copa Villancico
+    // 2 Magic Stars (direct to Semis) + 4 regular songs (2 Quarterfinal duels) = 6 qualified
+    expect(qualified).toHaveLength(6);
+    expect(eliminated).toHaveLength(10);
     expect(qualified.slice(0, 2).map((s) => s.numero)).toEqual([15, 16]);
-    expect(qualified.map((s) => s.numero)).toEqual([15, 16, 1, 2, 3, 4, 5, 6]);
-    expect(eliminated.map((s) => s.numero)).toEqual([7, 8, 9, 10, 11, 12, 13, 14]);
+    expect(qualified.map((s) => s.numero)).toEqual([15, 16, 1, 2, 3, 4]);
+    expect(eliminated.map((s) => s.numero)).toEqual([5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
   });
 
-  it('caps qualification at 8 even if more than 8 songs have Pase de Oro', () => {
+  it('caps Magic Star direct-to-semis priority at 2 even if more songs have paseDeOro', () => {
     const songs = buildScoredCatalog({
-      1: { paseDeOro: true },
-      2: { paseDeOro: true },
-      3: { paseDeOro: true },
-      4: { paseDeOro: true },
-      5: { paseDeOro: true },
-      6: { paseDeOro: true },
-      7: { paseDeOro: true },
-      8: { paseDeOro: true },
-      9: { paseDeOro: true },
-      10: { paseDeOro: true },
+      10: { notaAri: null, notaChat: null, paseDeOro: true },
+      11: { notaAri: null, notaChat: null, paseDeOro: true },
+      12: { notaAri: null, notaChat: null, paseDeOro: true },
+      13: { notaAri: null, notaChat: null, paseDeOro: true },
     });
 
     const { qualified, eliminated } = rankSongsForFinalPhase(songs);
-    expect(qualified).toHaveLength(8);
-    expect(eliminated).toHaveLength(8);
-    expect(qualified.map((s) => s.numero)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
-    expect(eliminated[0].numero).toBe(9);
+    expect(qualified).toHaveLength(6);
+    expect(eliminated).toHaveLength(10);
+    // First 2 stars by deterministic tie-break (#10, #11) take the 2 Magic Star spots; top 4 regular (#1..#4) take Quarterfinals
+    expect(qualified.map((s) => s.numero)).toEqual([10, 11, 1, 2, 3, 4]);
+  });
+
+  it('handles 1 Magic Star by qualifying 7 songs (1 direct to Semi + 6 in 3 Quarterfinal duels)', () => {
+    const songs = buildScoredCatalog({
+      16: { notaAri: null, notaChat: null, paseDeOro: true },
+    });
+
+    const { qualified, eliminated } = rankSongsForFinalPhase(songs);
+    expect(qualified).toHaveLength(7);
+    expect(eliminated).toHaveLength(9);
+    expect(qualified.map((s) => s.numero)).toEqual([16, 1, 2, 3, 4, 5, 6]);
+  });
+});
+
+describe('Magic Star distributed Semifinal placement', () => {
+  it('places 2 Magic Stars directly into opposite Semifinals (sem-1 & sem-2) and skips Quarterfinals', () => {
+    const songs = buildScoredCatalog({
+      15: { notaAri: null, notaChat: null, paseDeOro: true },
+      16: { notaAri: null, notaChat: null, paseDeOro: true },
+    });
+    const { qualified, eliminated } = rankSongsForFinalPhase(songs);
+    const goldenPassIds = qualified.filter((s) => s.paseDeOro).map((s) => s.id);
+
+    let matches = createBracketMatches(
+      qualified.map((s) => s.id),
+      eliminated.map((s) => s.id),
+      false,
+      goldenPassIds,
+    );
+
+    const getMatch = (id: string) => matches.find((m) => m.id === id)!;
+
+    // BYE branches in Cuartos (cua-1 -> sem-1, cua-3 -> sem-2)
+    expect(getMatch('cua-1').isBye).toBe(true);
+    expect(getMatch('cua-1').status).toBe('completed');
+    expect(getMatch('cua-1').winnerId).toBe('song-15');
+    expect(getMatch('cua-3').isBye).toBe(true);
+    expect(getMatch('cua-3').status).toBe('completed');
+    expect(getMatch('cua-3').winnerId).toBe('song-16');
+
+    // Stars are already placed in opposite Semifinals!
+    expect(getMatch('sem-1').songAId).toBe('song-15');
+    expect(getMatch('sem-1').songBId).toBeNull();
+    expect(getMatch('sem-1').status).toBe('pending');
+    expect(getMatch('sem-2').songAId).toBe('song-16');
+    expect(getMatch('sem-2').songBId).toBeNull();
+    expect(getMatch('sem-2').status).toBe('pending');
+
+    // Remaining 2 Quarterfinals are playable 1vs1 duels with the top 4 regular songs
+    const cua2 = getMatch('cua-2');
+    const cua4 = getMatch('cua-4');
+    expect(cua2.isBye).toBe(false);
+    expect(cua2.status).toBe('ready');
+    expect(cua4.isBye).toBe(false);
+    expect(cua4.status).toBe('ready');
+    expect(new Set([cua2.songAId, cua2.songBId, cua4.songAId, cua4.songBId])).toEqual(
+      new Set(['song-01', 'song-02', 'song-03', 'song-04']),
+    );
+
+    // Completing cua-2 unlocks sem-1 vs Magic Star #1 without touching sem-1.songAId
+    matches = advanceWinnerInBracket(matches, 'cua-2', cua2.songAId!);
+    expect(getMatch('sem-1').songAId).toBe('song-15');
+    expect(getMatch('sem-1').songBId).toBe(cua2.songAId);
+    expect(getMatch('sem-1').status).toBe('ready');
+
+    // Trying to alter a BYE match is ignored
+    const afterByeAttempt = advanceWinnerInBracket(matches, 'cua-1', 'song-01');
+    expect(afterByeAttempt.find((m) => m.id === 'cua-1')?.winnerId).toBe('song-15');
+
+    // Copa Villancico still fills all 4 Quarterfinals with 8 eliminated songs
+    const copaQuarterIds = matches
+      .filter((m) => m.round === 'copa-cuartos')
+      .flatMap((m) => [m.songAId, m.songBId]);
+    expect(copaQuarterIds).toHaveLength(8);
+    expect(new Set(copaQuarterIds).size).toBe(8);
   });
 });
 

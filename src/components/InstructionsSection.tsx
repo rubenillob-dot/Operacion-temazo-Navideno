@@ -7,6 +7,7 @@ import {
   Radio,
   SlidersHorizontal,
   Sparkles,
+  Star,
 } from 'lucide-react';
 
 export const InstructionsSection = memo(function InstructionsSection() {
@@ -69,12 +70,11 @@ export const InstructionsSection = memo(function InstructionsSection() {
             <MessageCircle size={26} className="text-twitch" aria-hidden="true" />
             <h3 className="instruction-card__title">Propuestas enviadas por Discord</h3>
             <p className="instruction-card__text">
-              La comunidad envía su canción, título, letra y carátula mediante el servidor de{' '}
-              <strong>Discord</strong> de ImArixu antes de la gala.
+              Habrá que enviar una foto y el enlace de la canción al moderador{' '}
+              <strong>Rubén</strong> por <strong>Discord</strong> antes de la gala.
             </p>
             <ul className="instruction-card__list">
               <li>Cada tarjeta acredita el usuario de Discord autor del regalo.</li>
-              <li>Catálogo editable fácilmente en <code>src/data/songs.ts</code>.</li>
             </ul>
           </article>
 
@@ -88,8 +88,8 @@ export const InstructionsSection = memo(function InstructionsSection() {
                 </h3>
               </div>
               <p className="instruction-card__text">
-                Cada temazo desenvuelto incluye controles dedicados para Ari, el chat y la letra sin
-                spoilers.
+                Cada temazo desenvuelto incluye controles dedicados para Ari, el chat, la letra sin
+                spoilers y las Estrellas Mágicas.
               </p>
             </div>
 
@@ -101,8 +101,7 @@ export const InstructionsSection = memo(function InstructionsSection() {
                 </div>
                 <p className="instruction-control-pill__desc">
                   Abre el selector horizontal del <code>0</code> al <code>10</code> (paso{' '}
-                  <code>0.1</code>) para asignar el 60% de la nota. Además puedes activar la{' '}
-                  <strong>Estrella Mágica</strong> (pase directo al Top 8).
+                  <code>0.1</code>) para asignar el 60% de la nota oficial de cada canción.
                 </p>
               </div>
 
@@ -126,6 +125,18 @@ export const InstructionsSection = memo(function InstructionsSection() {
                 <p className="instruction-control-pill__desc">
                   Abre la letra completa protegida por una <strong>cortina anti-spoilers</strong>{' '}
                   que puedes mostrar u ocultar con un clic en cualquier momento del directo.
+                </p>
+              </div>
+
+              <div className="instruction-control-pill instruction-control-pill--star">
+                <div className="instruction-control-pill__head">
+                  <Star size={18} className="text-crimson" aria-hidden="true" />
+                  <span>Estrellas Mágicas (2 en todo el concurso)</span>
+                </div>
+                <p className="instruction-control-pill__desc">
+                  Solo habrá <strong>2 Estrellas Mágicas</strong> en toda la gala. No necesitan
+                  nota, tienen prioridad absoluta y pasan <strong>directas a Semifinales</strong>{' '}
+                  saltándose Cuartos de forma distribuida (1 en cada semifinal).
                 </p>
               </div>
             </div>

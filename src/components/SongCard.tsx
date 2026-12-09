@@ -18,6 +18,7 @@ export interface SongCardProps {
   onAdvanceReveal: (songId: string) => void;
   onRevertReveal: (songId: string) => void;
   onTogglePaseDeOro: (songId: string) => void;
+  canGrantPaseDeOro?: boolean;
   onOpenLyrics: (song: GalaSong) => void;
   onOpenAriModal: (song: GalaSong) => void;
   onStartTwitchVote: (song: GalaSong) => void;
@@ -134,6 +135,7 @@ export const SongCard = memo(function SongCard({
   onAdvanceReveal,
   onRevertReveal,
   onTogglePaseDeOro,
+  canGrantPaseDeOro = true,
   onOpenLyrics,
   onOpenAriModal,
   onStartTwitchVote,
@@ -278,7 +280,9 @@ export const SongCard = memo(function SongCard({
           <span aria-hidden="true">{getOrnamentGlyph(song.ornament)}</span>
           <span>{slotTag}</span>
           {song.paseDeOro && (
-            <span title="Estrella Mágica activa (pase directo al Top 8)">★ ESTRELLA</span>
+            <span title="Estrella Mágica activa (pase directo a Semifinales sin necesidad de nota)">
+              ★ SEMIS DIRECTAS
+            </span>
           )}
         </span>
 
@@ -338,21 +342,29 @@ export const SongCard = memo(function SongCard({
             <button
               type="button"
               className={`golden-pass-btn ${song.paseDeOro ? 'golden-pass-btn--active' : ''}`}
+              disabled={!song.paseDeOro && !canGrantPaseDeOro}
               onClick={(e) => {
                 e.stopPropagation();
-                playSfx('golden-pass');
+                if (!song.paseDeOro && !canGrantPaseDeOro) return;
+                if (!song.paseDeOro) {
+                  playSfx('golden-pass');
+                }
                 onTogglePaseDeOro(song.id);
               }}
               aria-pressed={song.paseDeOro}
               title={
                 song.paseDeOro
-                  ? 'Quitar Estrella Mágica (pase directo al Top 8)'
-                  : 'Conceder Estrella Mágica (pase directo al Top 8)'
+                  ? 'Quitar Estrella Mágica (pase directo a Semifinales)'
+                  : canGrantPaseDeOro
+                    ? 'Conceder Estrella Mágica (pase directo a Semifinales sin necesidad de nota)'
+                    : 'Límite alcanzado: solo hay 2 Estrellas Mágicas en todo el concurso (quita una para reasignarla)'
               }
               aria-label={
                 song.paseDeOro
                   ? `Quitar Estrella Mágica a ${song.titulo}`
-                  : `Conceder Estrella Mágica a ${song.titulo}`
+                  : canGrantPaseDeOro
+                    ? `Conceder Estrella Mágica a ${song.titulo}`
+                    : `Estrellas Mágicas agotadas (2/2) para ${song.titulo}`
               }
             >
               <img src="./assets/emotes/golden-pass.svg" alt="" width={20} height={20} />
@@ -464,10 +476,17 @@ export const SongCard = memo(function SongCard({
               </span>
             </div>
 
-            <div className="score-badge score-badge--final" title="Nota final ponderada 60/40">
-              <span className="score-badge__label">Final</span>
+            <div
+              className="score-badge score-badge--final"
+              title={
+                song.paseDeOro && finalScore === null
+                  ? 'Estrella Mágica activa: pase directo a Semifinales sin necesidad de nota'
+                  : 'Nota final ponderada 60/40'
+              }
+            >
+              <span className="score-badge__label">{song.paseDeOro && finalScore === null ? 'Estrella' : 'Final'}</span>
               <span className="score-badge__value">
-                {finalScore !== null ? finalScore.toFixed(2) : '—'}
+                {finalScore !== null ? finalScore.toFixed(2) : song.paseDeOro ? '★ SEMIS' : '—'}
               </span>
             </div>
           </div>

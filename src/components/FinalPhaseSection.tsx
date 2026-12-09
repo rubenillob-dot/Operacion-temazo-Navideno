@@ -5,6 +5,7 @@ import {
   Crown,
   Shuffle,
   Sparkles,
+  Star,
   Swords,
   Trophy,
   XCircle,
@@ -138,8 +139,61 @@ function TreeDuelCard({
   const meta = getTreeMatchMeta(match);
   const songA = match.songAId ? songsById[match.songAId] ?? null : null;
   const songB = match.songBId ? songsById[match.songBId] ?? null : null;
-  const canBattle = Boolean(songA && songB);
+  const canBattle = Boolean(!match.isBye && songA && songB);
   const hasBattleVotes = match.battleVotesA + match.battleVotesB > 0;
+
+  if (match.isBye && songA) {
+    return (
+      <article className="tree-duel tree-duel--bye tree-duel--compact">
+        <header className="tree-duel__head">
+          <span className="tree-duel__title tree-duel__title--star">
+            <Star size={12} aria-hidden="true" />
+            <span>Estrella Mágica</span>
+          </span>
+          <span className="tree-duel__dest" title={`Pase directo hacia ${meta.climbsTo}`}>
+            <ArrowUp size={11} aria-hidden="true" />
+            <span>Directa a {meta.climbsTo}</span>
+          </span>
+        </header>
+
+        <div className="tree-duel__pair">
+          <div className="tree-contender tree-contender--winner tree-contender--star-bye">
+            <div className="tree-contender__row">
+              <img
+                className="tree-contender__cover"
+                src={songA.caratula}
+                alt={`Carátula de ${songA.titulo}`}
+                loading="lazy"
+                onError={(e) => {
+                  e.currentTarget.src = './assets/imagen/cover-default.svg';
+                }}
+              />
+              <div className="tree-contender__info">
+                <span className="tree-contender__title">{songA.titulo}</span>
+                <span className="tree-contender__meta">
+                  <span>{songA.autor}</span>
+                  <span className="tree-contender__star-pill">★ Sin nota</span>
+                </span>
+              </div>
+            </div>
+
+            <div className="tree-contender__badges">
+              <span className="tree-badge tree-badge--magic-star">
+                <Sparkles size={11} aria-hidden="true" />
+                <span>SALTA CUARTOS · EN {meta.climbsTo.toUpperCase()}</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <footer className="tree-duel__foot">
+          <span className="tree-duel__bye-note">
+            Pase directo por Estrella Mágica · Sin duelo de Cuartos
+          </span>
+        </footer>
+      </article>
+    );
+  }
 
   const renderContender = (
     song: GalaSong | null,
@@ -150,6 +204,7 @@ function TreeDuelCard({
     const isWinner = Boolean(song && match.winnerId === song.id);
     const isEliminated = Boolean(song && match.winnerId && match.winnerId !== song.id);
     const finalScore = song ? calculateFinalScore(song.notaAri, song.notaChat) : null;
+    const isMagicStar = Boolean(song?.paseDeOro && match.bracket === 'main');
 
     const stateClass = isWinner
       ? 'tree-contender--winner'
@@ -177,9 +232,11 @@ function TreeDuelCard({
                 <span className="tree-contender__title">{song.titulo}</span>
                 <span className="tree-contender__meta">
                   <span>{song.autor}</span>
-                  {finalScore !== null && (
+                  {finalScore !== null ? (
                     <span className="tree-contender__score">{finalScore.toFixed(2)}</span>
-                  )}
+                  ) : isMagicStar ? (
+                    <span className="tree-contender__star-pill">★ Estrella</span>
+                  ) : null}
                 </span>
               </div>
             </>
@@ -191,8 +248,17 @@ function TreeDuelCard({
           )}
         </div>
 
-        {(isWinner || isEliminated || (hasBattleVotes && song)) && (
+        {(isWinner || isEliminated || isMagicStar || (hasBattleVotes && song)) && (
           <div className="tree-contender__badges">
+            {isMagicStar && (
+              <span
+                className="tree-badge tree-badge--magic-star"
+                title="Clasificada directa a Semifinales por Estrella Mágica"
+              >
+                <Star size={11} aria-hidden="true" />
+                <span>ESTRELLA MÁGICA</span>
+              </span>
+            )}
             {isWinner && (
               <span className="tree-badge tree-badge--winner">
                 <CheckCircle2 size={12} aria-hidden="true" />
@@ -295,9 +361,20 @@ function ChristmasTreeBracket({
     ? './assets/imagen/arbol-muerdago.svg'
     : './assets/imagen/arbol-duendes.svg';
 
-  const quartersDone = quarters.filter((m) => m.status === 'completed').length;
+  const playableQuarters = quarters.filter((m) => !m.isBye);
+  const byeQuartersCount = quarters.length - playableQuarters.length;
+  const playableQuartersDone = playableQuarters.filter((m) => m.status === 'completed').length;
+  const anyQuarterCompleted = quarters.some((m) => m.status === 'completed');
   const semisDone = semis.filter((m) => m.status === 'completed').length;
   const finalDone = finalMatch?.status === 'completed' ? 1 : 0;
+
+  const leftBranchLabel = quarters[0]?.isBye ? '★ Estrella + #2 → Semi #1' : '▲ #1 y #2 → Semi #1';
+  const rightBranchLabel = quarters[2]?.isBye ? '★ Estrella + #4 → Semi #2' : '▲ #3 y #4 → Semi #2';
+  const quartersTierLabel = isMuerdago
+    ? byeQuartersCount > 0
+      ? `Base del Árbol · Cuartos (${playableQuarters.length} cruces + ${byeQuartersCount} Estrella${byeQuartersCount === 1 ? '' : 's'} directa${byeQuartersCount === 1 ? '' : 's'} a Semis)`
+      : 'Base del Árbol · Cuartos de Final (4 cruces)'
+    : 'Base del Árbol · Cuartos de los Duendes (4 cruces)';
 
   return (
     <div className={`christmas-tree christmas-tree--${variant}`}>
@@ -317,11 +394,15 @@ function ChristmasTreeBracket({
         <ol className="tree-stepper" aria-label={`Progreso de ${treeTitle}`}>
           <li
             className={`tree-stepper__item ${
-              quartersDone === 4 ? 'tree-stepper__item--done' : 'tree-stepper__item--current'
+              playableQuartersDone === playableQuarters.length
+                ? 'tree-stepper__item--done'
+                : 'tree-stepper__item--current'
             }`}
           >
             <span>Base · Cuartos</span>
-            <strong>{quartersDone}/4</strong>
+            <strong>
+              {playableQuartersDone}/{playableQuarters.length}
+            </strong>
           </li>
           <li className="tree-stepper__arrow" aria-hidden="true">
             ↑
@@ -330,7 +411,7 @@ function ChristmasTreeBracket({
             className={`tree-stepper__item ${
               semisDone === 2
                 ? 'tree-stepper__item--done'
-                : quartersDone > 0
+                : anyQuarterCompleted
                   ? 'tree-stepper__item--current'
                   : ''
             }`}
@@ -462,14 +543,14 @@ function ChristmasTreeBracket({
         {/* Conector ascendente: Base Cuartos ↑ Semifinales */}
         <div
           className={`tree-up-connector tree-up-connector--semis ${
-            quartersDone > 0 ? 'tree-up-connector--active' : ''
+            anyQuarterCompleted ? 'tree-up-connector--active' : ''
           }`}
           aria-hidden="true"
         >
           <div className="tree-up-connector__pair-branches">
             <div className="tree-up-connector__branch">
               <span className="tree-up-connector__stem" />
-              <span className="tree-up-connector__pill">▲ #1 y #2 → Semi #1</span>
+              <span className="tree-up-connector__pill">{leftBranchLabel}</span>
               <span className="tree-up-connector__bar" />
               <div className="tree-up-connector__legs">
                 <span className="tree-up-connector__leg" />
@@ -479,7 +560,7 @@ function ChristmasTreeBracket({
 
             <div className="tree-up-connector__branch">
               <span className="tree-up-connector__stem" />
-              <span className="tree-up-connector__pill">▲ #3 y #4 → Semi #2</span>
+              <span className="tree-up-connector__pill">{rightBranchLabel}</span>
               <span className="tree-up-connector__bar" />
               <div className="tree-up-connector__legs">
                 <span className="tree-up-connector__leg" />
@@ -489,11 +570,9 @@ function ChristmasTreeBracket({
           </div>
         </div>
 
-        {/* 4. BASE — CUARTOS DE FINAL (4 ENFRENTAMIENTOS) */}
+        {/* 4. BASE — CUARTOS DE FINAL (4 ENFRENTAMIENTOS O PASES DIRECTOS POR ESTRELLA MÁGICA) */}
         <div className="tree-tier tree-tier--quarters">
-          <span className="tree-tier__label">
-            {isMuerdago ? 'Base del Árbol · Cuartos de Final (4 cruces)' : 'Base del Árbol · Cuartos de los Duendes (4 cruces)'}
-          </span>
+          <span className="tree-tier__label">{quartersTierLabel}</span>
           <div className="tree-tier__grid tree-tier__grid--quarters">
             {quarters.map((match) => (
               <TreeDuelCard
@@ -549,6 +628,8 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
   const copaQuarters = consolationMatches.filter((m) => m.round === 'copa-cuartos');
   const copaSemis = consolationMatches.filter((m) => m.round === 'copa-semis');
   const copaFinal = consolationMatches.find((m) => m.round === 'copa-final') ?? null;
+  const copaSongs = eliminatedSongs.slice(0, 8);
+  const magicStarCount = qualifiedSongs.filter((s) => s.paseDeOro).length;
 
   return (
     <section className="gala-section" id="fase-final" aria-labelledby="fase-final-heading">
@@ -567,9 +648,10 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
             Duelos bajo el Muérdago
           </h2>
           <p className="section-heading__subtitle">
-            Las 8 canciones clasificadas (respetando las Estrellas Mágicas) escalan de abajo hacia
-            arriba por el Árbol del Muérdago hasta la Estrella Dorada, mientras las 8 eliminadas
-            disputan el Árbol de los Duendes.
+            Las canciones con <strong>Estrella Mágica</strong> (máx. 2) tienen prioridad absoluta y
+            pasan directamente a <strong>Semifinales</strong> de forma distribuida sin necesidad de
+            nota; el resto de clasificadas por nota luchan en Cuartos para retarlas, mientras las 8
+            mejores no clasificadas disputan la Copa Villancico.
           </p>
         </div>
 
@@ -592,11 +674,15 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
           </div>
         ) : (
           <>
-            {/* ÁRBOL 1: ÁRBOL DEL MUÉRDAGO (TOP 8 PRINCIPAL) */}
+            {/* ÁRBOL 1: ÁRBOL DEL MUÉRDAGO (FASE FINAL PRINCIPAL) */}
             <ChristmasTreeBracket
               variant="muerdago"
-              treeTitle="Árbol del Muérdago · Top 8"
-              treeSubtitle={`${qualifiedSongs.length} clasificados · Verde abeto, dorado y rubí`}
+              treeTitle="Árbol del Muérdago · Fase Final"
+              treeSubtitle={
+                magicStarCount > 0
+                  ? `${qualifiedSongs.length} clasificados (${magicStarCount} Estrella${magicStarCount === 1 ? '' : 's'} directa${magicStarCount === 1 ? '' : 's'} a Semis) · Verde abeto, dorado y rubí`
+                  : `${qualifiedSongs.length} clasificados · Verde abeto, dorado y rubí`
+              }
               quarters={mainQuarters}
               semis={mainSemis}
               finalMatch={mainFinal}
@@ -627,11 +713,13 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
                 className="consolation-eliminated-list"
                 aria-label="Las 8 canciones del Árbol de los Duendes"
               >
-                {eliminatedSongs.map((song, idx) => {
+                {copaSongs.map((song, idx) => {
                   const score = calculateFinalScore(song.notaAri, song.notaChat);
                   return (
                     <div key={song.id} className="consolation-eliminated-item">
-                      <span className="consolation-eliminated-item__rank">#{idx + 9}</span>
+                      <span className="consolation-eliminated-item__rank">
+                        #{qualifiedSongs.length + idx + 1}
+                      </span>
                       <div className="consolation-eliminated-item__info">
                         <div className="consolation-eliminated-item__title">{song.titulo}</div>
                         <div className="consolation-eliminated-item__author">{song.autor}</div>
@@ -647,7 +735,7 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
               <ChristmasTreeBracket
                 variant="duendes"
                 treeTitle="Árbol de los Duendes · Copa Villancico"
-                treeSubtitle={`${eliminatedSongs.length} temazos · Esmeralda, caramelo y cascabeles`}
+                treeSubtitle={`${copaSongs.length} temazos · Esmeralda, caramelo y cascabeles`}
                 quarters={copaQuarters}
                 semis={copaSemis}
                 finalMatch={copaFinal}

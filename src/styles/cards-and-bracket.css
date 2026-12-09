@@ -2049,6 +2049,57 @@
   background: rgba(6, 15, 22, 0.82);
 }
 
+.tree-duel--bye {
+  border-color: var(--border-gold-strong);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(244, 213, 141, 0.2), transparent 62%),
+    radial-gradient(circle at 100% 100%, rgba(217, 45, 75, 0.12), transparent 58%),
+    rgba(10, 21, 28, 0.94);
+  box-shadow: var(--shadow-gold), var(--shadow-inset-light);
+}
+
+.tree-duel__title--star {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--gold-bright);
+}
+
+.tree-contender--star-bye {
+  border-color: var(--border-gold);
+  background: rgba(217, 169, 78, 0.1);
+}
+
+.tree-contender__star-pill {
+  padding: 0.08rem 0.42rem;
+  border-radius: var(--radius-pill);
+  background: rgba(244, 213, 141, 0.18);
+  border: 1px solid var(--border-gold);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  white-space: nowrap;
+}
+
+.tree-badge--magic-star {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  background: linear-gradient(135deg, rgba(244, 213, 141, 0.24), rgba(217, 45, 75, 0.2));
+  border: 1px solid var(--border-gold-strong);
+  color: var(--gold-bright);
+}
+
+.tree-duel__bye-note {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--gold-bright);
+  text-align: center;
+  padding-block: 0.22rem;
+}
+
 .tree-duel--final {
   border-width: 2px;
   border-color: var(--border-gold-strong);
