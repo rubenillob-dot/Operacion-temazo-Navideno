@@ -28,19 +28,19 @@ export const InstructionsSection = memo(function InstructionsSection() {
           <article className="instruction-card">
             <span className="instruction-card__badge">Paso 1 · Creación y Duración</span>
             <Sparkles size={26} className="text-gold" aria-hidden="true" />
-            <h3 className="instruction-card__title">Creada con SUNO AI · Máx. 3 minutos</h3>
+            <h3 className="instruction-card__title">Creada con SUNO AI · Máx. 2 min 30 s</h3>
             <p className="instruction-card__text">
               Todas las propuestas deben producirse con <strong>SUNO AI</strong> a partir de tus
               letras, prompts e ideas originales, con una{' '}
-              <strong>duración máxima de 3 minutos</strong>.
+              <strong>duración máxima de 2 minutos y medio</strong>.
             </p>
             <span className="rule-pill">
               <Clock size={13} aria-hidden="true" />
-              <span>Duración máxima: 3 min</span>
+              <span>Duración máxima: 2 min 30 s</span>
             </span>
             <ul className="instruction-card__list">
               <li>Cualquier género musical vale: pop, rock, synthwave, jazz, lo-fi o rap.</li>
-              <li>Las canciones que superen los 3 minutos no podrán entrar en la gala.</li>
+              <li>Las canciones que superen los 2 minutos y medio no podrán entrar en la gala.</li>
             </ul>
           </article>
 
@@ -71,7 +71,7 @@ export const InstructionsSection = memo(function InstructionsSection() {
             </p>
             <ul className="instruction-card__list">
               <li>Cada tarjeta acredita al usuario de Discord autor del regalo.</li>
-              <li>Recuerda revisar que el enlace funcione y no supere los 3 minutos.</li>
+              <li>Recuerda revisar que el enlace funcione y no supere los 2 minutos y medio.</li>
             </ul>
           </article>
         </div>

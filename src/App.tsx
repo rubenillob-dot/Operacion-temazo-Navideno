@@ -266,7 +266,7 @@ export function App() {
             onResetGala={handleResetGala}
           />
 
-          {/* 2. Cómo participar y requisitos de las canciones (SUNO AI, máx. 3 min, Discord) */}
+          {/* 2. Cómo participar y requisitos de las canciones (SUNO AI, máx. 2 min 30 s, Discord) */}
           <InstructionsSection />
 
           {/* 3. Normas de la gala, sistema 60/40 y guía de la Estrella Mágica */}
