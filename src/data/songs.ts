@@ -283,9 +283,24 @@ Arixu siempre trae lo mejor.`,
     genero: 'Temazo Navideño · SUNO AI',
     estiloNavideno: 'Victoria Navideña',
     pista: 'Cofres dorados, autobús de batalla bajo la nieve y el codiciado Ticket Pirata.',
-    letra: `Letra pendiente de añadir.
+    letra: `Jo, jo, jo, que empieza la Navidad,
+prepara los mandos, que vamos a aterrizar.
+Las luces brillan, se escucha una explosión,
+Imarixu está en Twitch, comienza la diversión.
 
-En cuanto se incluya la letra oficial de "Ticket Pirata" aparecerá aquí lista para el directo.`,
+En la isla ya ha nevado,
+el autobús va cargado.
+Las chicas están al salto,
+hoy nadie se queda abajo.
+Con los squads preparados,
+los enemigos asustados;
+entre risas y disparos,
+los pavos van volando.
+
+Suena una campana,
+la tormenta se aproxima,
+pero nadie se preocupa,
+que aquí manda Imarixu arriba.`,
   },
   {
     numero: 7,
