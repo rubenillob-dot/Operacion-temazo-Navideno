@@ -109,9 +109,9 @@ export const ChristmasCookieBanner = memo(function ChristmasCookieBanner({
               <h2 className="cookie-banner__title">Galletas Navideñas del Taller</h2>
 
               <p className="cookie-banner__text">
-                Usamos almacenamiento local en tu navegador (<code>localStorage</code>) para recordar
-                el volumen, los Regalos de Adviento abiertos, las puntuaciones 60/40 y tus
-                preferencias de la gala sin enviar datos a servidores externos.
+                Usamos almacenamiento local en tu navegador (<code>localStorage</code>) únicamente
+                para recordar el volumen del reproductor y tu elección de cookies sin enviar datos a
+                servidores externos. Al recargar la página, las notas y regalos empiezan de cero.
               </p>
             </div>
           </div>
@@ -134,9 +134,8 @@ export const ChristmasCookieBanner = memo(function ChristmasCookieBanner({
             <div className="cookie-banner__detail-item">
               <ShieldCheck size={15} className="text-emerald" aria-hidden="true" />
               <span>
-                <strong>Esenciales del Taller:</strong> guardan tu elección de cookies y el progreso
-                local de la gala (regalos abiertos, notas 60/40 y cruces) para que no se pierda al
-                recargar en GitHub Pages.
+                <strong>Esenciales del Taller:</strong> guardan tu elección de cookies en este
+                navegador para no volver a mostrar el aviso al recargar la página.
               </span>
             </div>
             <div className="cookie-banner__detail-item">

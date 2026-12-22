@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { createInitialSongs, DEFAULT_HALL_OF_FAME } from '../data/songs';
 import {
   advanceWinnerInBracket,
@@ -91,124 +91,17 @@ function createEmptyPersistedState(): PersistedGalaState {
   };
 }
 
-function sanitizeRevealStage(value: unknown): RevealStage {
-  if (value === 0 || value === 1 || value === 2 || value === 3) {
-    return value;
-  }
-  return 0;
-}
-
-function sanitizeOptionalScore(value: unknown, decimals: 1 | 2): number | null {
-  if (typeof value !== 'number' || !Number.isFinite(value)) return null;
-  const clamped = clampScore(value, 0, 10);
-  return decimals === 1 ? round1(clamped) : round2(clamped);
-}
-
 function sanitizeNonNegativeInt(value: unknown): number {
   if (typeof value !== 'number' || !Number.isFinite(value)) return 0;
   return Math.max(0, Math.floor(value));
 }
 
-function isValidMatch(value: unknown): value is DuelMatch {
-  if (!value || typeof value !== 'object') return false;
-  const m = value as Partial<DuelMatch>;
-  return (
-    typeof m.id === 'string' &&
-    (m.bracket === 'main' || m.bracket === 'consolation') &&
-    typeof m.round === 'string' &&
-    typeof m.roundLabel === 'string' &&
-    typeof m.matchNumber === 'number' &&
-    (m.status === 'pending' || m.status === 'ready' || m.status === 'completed')
-  );
-}
-
-function loadPersistedState(): PersistedGalaState {
-  const fallback = createEmptyPersistedState();
-  if (typeof window === 'undefined' || !window.localStorage) {
-    return fallback;
-  }
-
+function clearLegacyPersistedState(): void {
+  if (typeof window === 'undefined' || !window.localStorage) return;
   try {
-    const raw = window.localStorage.getItem(GALA_STORAGE_KEY);
-    if (!raw) return fallback;
-
-    const parsed: unknown = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object') return fallback;
-
-    const record = parsed as Partial<PersistedGalaState>;
-    const savedSongsById = new Map<string, Partial<GalaSong>>();
-
-    if (Array.isArray(record.songs)) {
-      for (const item of record.songs) {
-        if (item && typeof item === 'object' && typeof item.id === 'string') {
-          savedSongsById.set(item.id, item);
-        }
-      }
-    }
-
-    let hydratedGoldenPasses = 0;
-    const hydratedSongs = createInitialSongs().map((baseSong) => {
-      const saved = savedSongsById.get(baseSong.id);
-      if (!saved) return baseSong;
-      const wantsGoldenPass = Boolean(saved.paseDeOro);
-      const paseDeOro = wantsGoldenPass && hydratedGoldenPasses < MAX_PASE_DE_ORO;
-      if (paseDeOro) {
-        hydratedGoldenPasses += 1;
-      }
-      return {
-        ...baseSong,
-        revealStage: sanitizeRevealStage(saved.revealStage),
-        notaAri: sanitizeOptionalScore(saved.notaAri, 1),
-        notaChat: sanitizeOptionalScore(saved.notaChat, 2),
-        votosChat: sanitizeNonNegativeInt(saved.votosChat),
-        paseDeOro,
-      };
-    });
-
-    const validSongIds = new Set(hydratedSongs.map((s) => s.id));
-
-    const qualifiedIds = Array.isArray(record.qualifiedIds)
-      ? record.qualifiedIds.filter((id): id is string => typeof id === 'string' && validSongIds.has(id))
-      : [];
-
-    const eliminatedIds = Array.isArray(record.eliminatedIds)
-      ? record.eliminatedIds.filter((id): id is string => typeof id === 'string' && validSongIds.has(id))
-      : [];
-
-    const matches = Array.isArray(record.matches)
-      ? record.matches.filter(isValidMatch).map((m) => ({
-          ...m,
-          songAId: typeof m.songAId === 'string' && validSongIds.has(m.songAId) ? m.songAId : null,
-          songBId: typeof m.songBId === 'string' && validSongIds.has(m.songBId) ? m.songBId : null,
-          winnerId:
-            typeof m.winnerId === 'string' && validSongIds.has(m.winnerId) ? m.winnerId : null,
-          loserId: typeof m.loserId === 'string' && validSongIds.has(m.loserId) ? m.loserId : null,
-          isBye: Boolean(m.isBye),
-          revealed: Boolean(m.revealed),
-          battleVotesA: sanitizeNonNegativeInt(m.battleVotesA),
-          battleVotesB: sanitizeNonNegativeInt(m.battleVotesB),
-        }))
-      : [];
-
-    const mainMatches = matches.filter((m) => m.bracket === 'main');
-    const copaMatches = matches.filter((m) => m.bracket === 'consolation');
-    const finalPhaseStarted = Boolean(record.finalPhaseStarted) && mainMatches.length > 0;
-    const copaPhaseStarted = Boolean(record.copaPhaseStarted) && copaMatches.length > 0;
-    const activeMatches = [
-      ...(finalPhaseStarted ? mainMatches : []),
-      ...(copaPhaseStarted ? copaMatches : []),
-    ];
-
-    return {
-      songs: hydratedSongs,
-      matches: activeMatches,
-      finalPhaseStarted,
-      copaPhaseStarted,
-      qualifiedIds: finalPhaseStarted ? qualifiedIds : [],
-      eliminatedIds: finalPhaseStarted || copaPhaseStarted ? eliminatedIds : [],
-    };
+    window.localStorage.removeItem(GALA_STORAGE_KEY);
   } catch {
-    return fallback;
+    // Ignorar errores de cuota o modo privado
   }
 }
 
@@ -217,34 +110,13 @@ interface InternalGalaState extends PersistedGalaState {
 }
 
 export function useGalaState(): GalaStateStore {
-  const [state, setState] = useState<InternalGalaState>(() => ({
-    ...loadPersistedState(),
-    latestChampionModal: null,
-  }));
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.localStorage) return;
-    try {
-      const toPersist: PersistedGalaState = {
-        songs: state.songs,
-        matches: state.matches,
-        finalPhaseStarted: state.finalPhaseStarted,
-        copaPhaseStarted: state.copaPhaseStarted,
-        qualifiedIds: state.qualifiedIds,
-        eliminatedIds: state.eliminatedIds,
-      };
-      window.localStorage.setItem(GALA_STORAGE_KEY, JSON.stringify(toPersist));
-    } catch {
-      // Ignorar errores de cuota o modo privado
-    }
-  }, [
-    state.songs,
-    state.matches,
-    state.finalPhaseStarted,
-    state.copaPhaseStarted,
-    state.qualifiedIds,
-    state.eliminatedIds,
-  ]);
+  const [state, setState] = useState<InternalGalaState>(() => {
+    clearLegacyPersistedState();
+    return {
+      ...createEmptyPersistedState(),
+      latestChampionModal: null,
+    };
+  });
 
   const advanceReveal = useCallback((songId: string) => {
     setState((prev) => ({
