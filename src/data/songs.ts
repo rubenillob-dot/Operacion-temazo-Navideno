@@ -240,28 +240,40 @@ que Dios bendiga sus vidas!`,
   },
   {
     numero: 5,
-    titulo: 'Swing de los Renos Rebeldes',
-    autor: '@RudolphJazz',
-    genero: 'Electro Swing · SUNO AI',
-    estiloNavideno: 'Fiesta de Salón',
-    pista: 'Trompetas juguetonas y nueve renos haciendo claqué sobre el tejado antes de repartir nada.',
-    letra: `[Verso 1]
-Rudolph se puso sombrero y pajarita de satén,
-dijo que esta noche baila el Polo Norte también.
-Sacaron trombones detrás del trineo,
-y armaron un swing de auténtico trofeo.
+    titulo: 'Arixu trae lo mejor',
+    autor: '@Jaratos',
+    caratula: './assets/imagen/cover-05.webp',
+    genero: 'EDM Rock Navideño · SUNO AI',
+    estiloNavideno: 'Himno de Adviento',
+    pista: 'Sintetizadores épicos, guitarras potentes y un drop festivo celebrando las sorpresas del calendario.',
+    letra: `Esta Navidad viene con calidad,
+porque Arixu cada día
+nos sorprende en cantidad.
 
-[Estribillo]
-¡Swing de los renos rebeldes, paso a paso sin parar!
-Que hasta los muñecos de nieve se han puesto a zapatear.
-Chasquea los dedos, gira otra vez,
-¡que el ritmo navideño te agarra los pies!
+Los xulitos esperando,
+pacientes y emocionados,
+por saber qué toca hoy
+en el calendario.
 
-[Verso 2]
-Los elfos marcan palmas junto al taller,
-las campanas brillan al amanecer.
-Ni una sola chimenea se queda sin compás,
-cuando entra la banda de San Nicolás.`,
+Todo el mundo quiere saberlo,
+sin misterio y con denuedo,
+porque Arixu siempre trae lo mejor.
+
+Arixu siempre trae lo mejor.
+¡Arixu!
+Arixu siempre trae lo mejor.
+
+Viene el 27 con sorpresas
+y se siente que trae cosas
+nuevas y grandiosas
+para la comunidad xulita.
+
+Todo el mundo quiere saberlo,
+sin misterio y con denuedo,
+porque Arixu siempre trae lo mejor.
+
+Arixu siempre trae lo mejor.
+Arixu siempre trae lo mejor.`,
   },
   {
     numero: 6,
