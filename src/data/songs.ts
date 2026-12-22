@@ -142,53 +142,27 @@ El chat entero lo vuelve a gritar.
   },
   {
     numero: 3,
-    titulo: 'Nieve en Tu Ventana',
-    autor: '@NieveMelodica',
-    genero: 'Pop Navideño · SUNO AI',
-    estiloNavideno: 'Balada Luminosa',
-    pista: 'Empieza con un tintineo suave de cascabeles y termina en un coro gigante para encender linternas.',
-    letra: `[Verso 1]
-Miro los copos dibujar tu nombre en el cristal,
-mientras la ciudad se viste de fiesta invernal.
-Cada estrella guarda un deseo por cumplir,
-y esta melodía nos vuelve a reunir.
+    titulo: 'Una Navidad con Arixu',
+    autor: '@Bailen82',
+    caratula: './assets/imagen/cover-03.webp',
+    genero: 'Temazo Navideño · SUNO AI',
+    estiloNavideno: 'Navidad en Directo',
+    pista: 'Guitarra, setup navideño y una noche especial celebrando la Navidad junto a ImArixu.',
+    letra: `Letra pendiente de añadir.
 
-[Estribillo]
-Hay nieve en tu ventana y música en el hogar,
-abrazos que viajan sin mirar el lugar.
-Si cantas conmigo la magia es real,
-¡el mejor regalo es estar juntos en Navidad!
-
-[Verso 2]
-Velas encendidas, bufandas de color,
-risas compartidas que espantan el temor.
-Que dure este instante hasta el amanecer,
-cuando el año nuevo vuelva a florecer.`,
+En cuanto se incluya la letra oficial de "Una Navidad con Arixu" aparecerá aquí lista para el directo.`,
   },
   {
     numero: 4,
-    titulo: 'Chimenea Lo-Fi a Medianoche',
-    autor: '@CafeConCanela',
-    genero: 'Lo-Fi Chimenea · SUNO AI',
-    estiloNavideno: 'Chill Acogedor',
-    pista: 'Crujido de leña, tazas humeantes y acordes suaves para envolver regalos a las dos de la mañana.',
-    letra: `[Verso 1]
-Cruje la madera bajo un cielo azul,
-huele a mandarina y a pino del sur.
-Gira el vinilo con un suave compás,
-mientras la nieve cae sin mirar atrás.
+    titulo: 'Qué bonita es la Navidad',
+    autor: '@Piyuyin',
+    caratula: './assets/imagen/cover-04.jpeg',
+    genero: 'Temazo Navideño · SUNO AI',
+    estiloNavideno: 'Navidad Boricua',
+    pista: 'Cuatro, güiro, maracas y alegría navideña celebrando unidos con Arixu y su corillo.',
+    letra: `Letra pendiente de añadir.
 
-[Estribillo]
-Chimenea lo-fi a medianoche en paz,
-luces doradas que no se apagan jamás.
-Un sorbo de cacao, un acorde más,
-y toda la calma que pide Navidad.
-
-[Verso 2]
-Lazos de seda sobre la mesa de madera,
-cartas escritas con tinta sincera.
-Aquí no hay prisas ni reloj que mandar,
-solo este beat lento para soñar.`,
+En cuanto se incluya la letra oficial de "Qué bonita es la Navidad" aparecerá aquí lista para el directo.`,
   },
   {
     numero: 5,
