@@ -72,9 +72,54 @@ En cuanto se incluya la letra oficial de "Rumbita de Navidad" aparecerá aquí l
     genero: 'Temazo Navideño · SUNO AI',
     estiloNavideno: 'Arixu Christmas Party',
     pista: 'Fiesta navideña en directo para jugar, cantar y celebrar con toda la comunidad.',
-    letra: `Letra pendiente de añadir.
+    letra: `Se encienden las luces, comienza la función,
+Arixu ha llegado, prepara el corazón.
+Fuera cae la nieve, dentro hay diversión,
+¡Feliz Navidad para toda la población!
 
-En cuanto se incluya la letra oficial de "FELIZ NAVIDAD!!!" aparecerá aquí lista para el directo.`,
+Xeno, el más icónico, Laura y Lucía,
+Marta, Palau y Ferdinan, ¡qué alegría!
+Jaratos, Sito, Daniela y Chookity,
+Piyuyin, el sexy, ¡que se venga por aquí!
+
+Erick con sus doscientas subs nos hizo flipar,
+Noopo, Neus y Rubén, ¡los mods a controlar!
+Y Rubén se lo curra, eso hay que reconocer,
+¡Este chat es una locura, qué bonito es!
+
+¡Feliz Navidad, Feliz Navidad!
+Arixu y su chat, vamos a celebrar.
+Luces de colores, fiesta sin final,
+¡Que viva la magia de esta Navidad!
+
+¡Feliz Navidad, Feliz Navidad!
+Que todo el mundo empiece a bailar.
+Arixu está en directo, qué felicidad,
+¡Feliz Navidad una vez más!
+
+Llegó diciembre, se viene la diversión,
+Sube ese volumen, que comienza la canción.
+Entre risas y locuras, nadie quiere desconectar,
+¡Que esta Navidad no se pueda olvidar!
+
+El veintiocho de diciembre algo especial llegará,
+¡Cumplo trece añitos, qué felicidad!
+Gracias por acogerme y hacerme sentir bien,
+Aunque sea una pesada, ¡os quiero un montón también!
+
+¡FELIZ NAVIDAD! ¡FELIZ NAVIDAD!
+Que se escuche fuerte por toda la ciudad.
+Arixu está en directo, comienza la fiesta,
+¡Y esta Navidad nadie se queda fuera!
+
+¡FELIZ NAVIDAD! ¡FELIZ NAVIDAD!
+El chat entero lo vuelve a gritar.
+¡Que nieve, que brille, que suene el tambor!
+¡Feliz Navidad con todo el corazón!
+
+¡Feliz Navidad!
+¡Y el 28 de diciembre, cumpleaños!
+¡Nos vemos en directo! 🎄`,
   },
   {
     numero: 3,
