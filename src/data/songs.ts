@@ -409,9 +409,40 @@ Cuando cae el drop explota el salón,
     genero: 'Temazo Navideño · SUNO AI',
     estiloNavideno: 'Gran Cierre de la Gala',
     pista: 'Mazapanes, turrón y caos navideño en el chat para cerrar la gala por todo lo alto.',
-    letra: `Letra pendiente de añadir.
+    letra: `¡Venga, que se cae el turrón de la mesa!
 
-En cuanto se incluya la letra oficial de "Mazapán y Ban" aparecerá aquí lista para el directo.`,
+Es diciembre otra vez, ya llegó la Navidad,
+no quiero trabajar, tengo deudas sin pagar.
+Por lo menos tengo a Ari pa' pasarla bien,
+y a mi chica para darla también.
+
+Comer de todo y no parar de engordar,
+España va mal y si no trabajo el jefe me la mete doblá,
+¡ojalá, ojalá me paguen ya, eh!
+
+Tengo al Papá Noel que se quiere meter de okupa,
+ya lo que me faltaba, ¡menuda lupa!
+Solo me quedan los Reyes, qué cantar,
+y a Baltasar ya sabemos que no lo van a dejar entrar.
+
+Gracias al código Arixu me ha llegao un extra de mazapán,
+ya saben, si no lo ponen, les voy a regalar un ban.
+Subimos desde el sótano con la escalera a cuestas pa' poner la estrella,
+nos dio un bajón de tensión y casi acabamos debajo de ella.
+
+El Piyuyín con sus amantes, ¡qué suerte de portal!,
+el Xeno y su bichota montando el festival.
+La lotería ni me roza, solo me toca pagar,
+y yo que solo quería el token pa' poder brindar.
+
+A ver si llegamos a diez K en la morá,
+que si el chat aprieta, ¡sale el bombazo ya!
+
+Comer de todo y no parar de engordar,
+España va mal y si no trabajo el jefe me la mete doblá,
+¡ojalá, ojalá me paguen ya, eh!
+
+¡Gracias por el aguinaldo y feli' Navidad!`,
   },
 ];
 
