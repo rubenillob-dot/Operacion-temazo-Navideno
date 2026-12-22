@@ -395,9 +395,54 @@ Y recordad:
     genero: 'Temazo Navideño · SUNO AI',
     estiloNavideno: 'Aventura Navideña',
     pista: 'Bastón de caramelo, aldea nevada, trineo bajo la luna llena y una nueva aventura navideña junto a Arixu.',
-    letra: `Letra pendiente de añadir.
+    letra: `¡Ey, ey!
+Sube el volumen, empieza la acción,
+Arixu está en directo, ¡prepárate, campeón!
+Las luces se encienden, comienza el show,
+¡Bienvenidos todos al canal de Arixu!
 
-En cuanto se incluya la letra oficial de "Arixu comienza la aventura" aparecerá aquí lista para el directo.`,
+Enciende la pantalla, conecta el ordenador,
+hoy toca un directo cargado de emoción.
+Fortnite, GTA, carreras sin final,
+cada nuevo directo es algo espectacular.
+
+Entre risas y partidas, nadie quiere parar,
+la comunidad de Arixu siempre vuelve a conectar.
+No importa si ganamos o nos toca perder,
+lo importante es disfrutar y pasarlo de diez.
+
+Que se escuchen los mensajes,
+que retumbe el chat entero,
+cuando Arixu está jugando,
+¡se conecta el mundo entero!
+
+¡Arixu, Arixu, comienza la diversión!
+Cada directo es una nueva misión.
+Con toda la comunidad vamos a despegar,
+¡en el canal de Arixu nadie quiere parar!
+
+¡Arixu, Arixu, enciende la emoción!
+Somos un equipo, una misma conexión.
+Desde el primer minuto hasta el final,
+¡Arixu en Twitch es algo espectacular!
+
+Nuevos retos nos esperan, nuevas metas que alcanzar,
+cada día una aventura que queremos recordar.
+El chat está encendido, los seguidores también,
+siempre hay algo que nos sorprende.
+
+¡Dale al follow, ven a disfrutar!
+Que esta aventura acaba de empezar.
+Prepara los mandos, comienza el festival,
+¡la comunidad de Arixu es fenomenal!
+
+¡Arixu, Arixu, comienza la diversión!
+Cada directo es una nueva misión.
+Que se escuche por todas partes,
+¡Arixu ha llegado para quedarse!
+
+¡Nos vemos en el próximo directo!
+¡Esto es Arixu!`,
   },
   {
     numero: 9,
