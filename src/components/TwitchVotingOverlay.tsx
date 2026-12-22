@@ -307,7 +307,7 @@ export function TwitchVotingOverlay({ voting }: TwitchVotingOverlayProps) {
                   </span>
                   <strong className="twitch-stat-card__value">{summary.totalVotes}</strong>
                   <span className="twitch-stat-card__sub">
-                    Si repiten, actualiza su voto
+                    Máx. 1 voto por usuario
                   </span>
                 </div>
               </>
@@ -368,7 +368,7 @@ export function TwitchVotingOverlay({ voting }: TwitchVotingOverlayProps) {
                     key={msg.id}
                     className={`twitch-live-feed__item ${
                       msg.parsedValue !== null ? 'twitch-live-feed__item--valid' : ''
-                    }`}
+                    } ${msg.isDuplicateVote ? 'twitch-live-feed__item--duplicate' : ''}`}
                   >
                     <div className="twitch-live-feed__text">
                       <strong
@@ -383,6 +383,14 @@ export function TwitchVotingOverlay({ voting }: TwitchVotingOverlayProps) {
                     {msg.parsedValue !== null && (
                       <span className="twitch-live-feed__vote">
                         {formatVoteBadge(msg.parsedValue)}
+                      </span>
+                    )}
+                    {msg.isDuplicateVote && (
+                      <span
+                        className="twitch-live-feed__duplicate"
+                        title="Solo se permite 1 voto por usuario en cada canción"
+                      >
+                        Ya votó
                       </span>
                     )}
                   </li>

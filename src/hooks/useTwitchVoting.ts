@@ -147,8 +147,8 @@ function createEmptySummary(): VotingSummary {
   };
 }
 
-/** Acumulador incremental O(1) con 1 voto único por usuario (reemplaza voto previo si repite). */
-interface VoteLedger {
+/** Acumulador incremental O(1) con 1 voto único por usuario (ignora votos repetidos del mismo usuario). */
+export interface VoteLedger {
   mode: VotingMode;
   byUser: Map<string, number>;
   sum: number;
@@ -156,7 +156,7 @@ interface VoteLedger {
   votesFor2: number;
 }
 
-function createVoteLedger(mode: VotingMode): VoteLedger {
+export function createVoteLedger(mode: VotingMode): VoteLedger {
   return {
     mode,
     byUser: new Map<string, number>(),
@@ -166,23 +166,24 @@ function createVoteLedger(mode: VotingMode): VoteLedger {
   };
 }
 
-function recordUniqueVote(ledger: VoteLedger, username: string, value: number): void {
-  const key = username.toLowerCase();
-  const previous = ledger.byUser.get(key);
-
-  if (previous !== undefined) {
-    ledger.sum -= previous;
-    if (previous === 1) ledger.votesFor1 -= 1;
-    if (previous === 2) ledger.votesFor2 -= 1;
+/**
+ * Registra el primer voto válido de un usuario en la ronda actual.
+ * Devuelve `true` si el voto se ha contabilizado o `false` si ese usuario ya había votado.
+ */
+export function recordUniqueVote(ledger: VoteLedger, username: string, value: number): boolean {
+  const key = username.trim().toLowerCase();
+  if (!key || ledger.byUser.has(key)) {
+    return false;
   }
 
   ledger.byUser.set(key, value);
   ledger.sum += value;
   if (value === 1) ledger.votesFor1 += 1;
   if (value === 2) ledger.votesFor2 += 1;
+  return true;
 }
 
-function snapshotLedger(ledger: VoteLedger): VotingSummary {
+export function snapshotLedger(ledger: VoteLedger): VotingSummary {
   const totalVotes = ledger.byUser.size;
   const average = totalVotes > 0 ? Math.round((ledger.sum / totalVotes) * 100) / 100 : null;
   const duelTotal = ledger.votesFor1 + ledger.votesFor2;
@@ -202,8 +203,8 @@ function snapshotLedger(ledger: VoteLedger): VotingSummary {
 /**
  * Hook integral de votación en directo para `#imarixu`:
  * - Conexión anónima Twitch IRC WebSocket con reconexión automática.
- * - Ledger O(1) con 1 voto único por usuario (si el mismo usuario vuelve a votar, actualiza su nota).
- * - Dispara `spawnChatStar` por cada voto numérico válido (real o simulado) sin re-renderizar `App`.
+ * - Ledger O(1) con 1 voto único por usuario (solo cuenta el primer voto válido de cada usuario por canción/ronda).
+ * - Dispara `spawnChatStar` por cada voto numérico aceptado (real o simulado) sin re-renderizar `App`.
  * - Auto-aplica la nota/resumen final vía `onRoundComplete(session, summary)` al llegar la cuenta atrás a 0.
  */
 export function useTwitchVoting(options: UseTwitchVotingOptions = {}): UseTwitchVotingReturn {
@@ -312,31 +313,42 @@ export function useTwitchVoting(options: UseTwitchVotingOptions = {}): UseTwitch
       forceRecord = false,
     ) => {
       const currentMode: VotingMode = activeSessionRef.current?.mode ?? 'rating-0-10';
-      const parsedValue = extractChatVote(payload.message, currentMode);
-      const color = payload.color?.trim() || pickFallbackColor(payload.username);
+      const normalizedUsername = payload.username.trim().toLowerCase();
+      const rawParsedValue = extractChatVote(payload.message, currentMode);
+      const color = payload.color?.trim() || pickFallbackColor(normalizedUsername);
+      const canRecordVote = isVotingOpenRef.current || forceRecord;
+
+      let acceptedValue: number | null = null;
+      let isDuplicateVote = false;
+
+      if (rawParsedValue !== null && canRecordVote) {
+        const wasAccepted = recordUniqueVote(ledgerRef.current, normalizedUsername, rawParsedValue);
+        if (wasAccepted) {
+          acceptedValue = rawParsedValue;
+        } else {
+          isDuplicateVote = true;
+        }
+      }
 
       const chatMsg: ChatVoteMessage = {
         id: nextMessageId(),
-        username: payload.username.toLowerCase(),
+        username: normalizedUsername,
         displayName: payload.displayName,
         message: payload.message,
         timestamp: Date.now(),
         color,
-        parsedValue,
+        parsedValue: acceptedValue,
+        isDuplicateVote,
         isSimulated: payload.isSimulated,
       };
 
       setRecentMessages((prev) => [chatMsg, ...prev].slice(0, MAX_RECENT_MESSAGES));
 
-      if (parsedValue !== null) {
-        // Siempre lanzamos estrella navideña por pantalla al recibir un voto numérico válido
-        spawnChatStar(parsedValue, chatMsg.displayName);
-
-        if (isVotingOpenRef.current || forceRecord) {
-          recordUniqueVote(ledgerRef.current, chatMsg.username, parsedValue);
-          setLastVoter(chatMsg);
-          setSummary(snapshotLedger(ledgerRef.current));
-        }
+      if (acceptedValue !== null) {
+        // Lanzamos estrella navideña solo cuando el voto único es aceptado
+        spawnChatStar(acceptedValue, chatMsg.displayName);
+        setLastVoter(chatMsg);
+        setSummary(snapshotLedger(ledgerRef.current));
       }
     },
     [],
@@ -453,10 +465,13 @@ export function useTwitchVoting(options: UseTwitchVotingOptions = {}): UseTwitch
   const simulateSingleVote = useCallback(
     (overrideValue?: number, overrideUsername?: string) => {
       const mode: VotingMode = activeSessionRef.current?.mode ?? 'rating-0-10';
-      const viewer = SIMULATED_VIEWERS[simCursorRef.current % SIMULATED_VIEWERS.length];
+      const cursor = simCursorRef.current;
+      const viewer = SIMULATED_VIEWERS[cursor % SIMULATED_VIEWERS.length];
+      const cycle = Math.floor(cursor / SIMULATED_VIEWERS.length);
       simCursorRef.current += 1;
 
-      const displayName = overrideUsername?.trim() || viewer.name;
+      const displayName =
+        overrideUsername?.trim() || (cycle > 0 ? `${viewer.name}${cycle + 1}` : viewer.name);
       let rawMessage: string;
 
       if (overrideValue !== undefined) {

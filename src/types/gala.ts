@@ -111,6 +111,7 @@ export interface ChatVoteMessage {
   timestamp: number;
   color: string;
   parsedValue: number | null;
+  isDuplicateVote?: boolean;
   isSimulated?: boolean;
 }
 

@@ -12,6 +12,11 @@ import {
   MAX_CONCURRENT_STARS,
   spawnChatStar,
 } from '../chatStarsStore';
+import {
+  createVoteLedger,
+  recordUniqueVote,
+  snapshotLedger,
+} from '../../hooks/useTwitchVoting';
 
 describe('normalizeTwitchChannel', () => {
   it('normalizes hashes, whitespace, uppercase, and falls back to imarixu', () => {
@@ -176,5 +181,49 @@ describe('chatStarsStore', () => {
 
     clearAllChatStars();
     expect(getChatStarsSnapshot()).toHaveLength(0);
+  });
+});
+
+describe('VoteLedger — 1 vote per user per song/round', () => {
+  it('accepts only the first vote per user (case-insensitive) in rating-0-10 mode and ignores repeats', () => {
+    const ledger = createVoteLedger('rating-0-10');
+
+    expect(recordUniqueVote(ledger, 'rubencillo_04', 7)).toBe(true);
+    expect(recordUniqueVote(ledger, 'rubencillo_04', 6)).toBe(false);
+    expect(recordUniqueVote(ledger, 'Rubencillo_04', 2)).toBe(false);
+    expect(recordUniqueVote(ledger, '  rubencillo_04  ', 10)).toBe(false);
+
+    expect(snapshotLedger(ledger)).toEqual({
+      totalVotes: 1,
+      average: 7,
+      votesFor1: 0,
+      votesFor2: 0,
+      percent1: 0,
+      percent2: 0,
+    });
+
+    expect(recordUniqueVote(ledger, 'Raquelvete', 9)).toBe(true);
+    expect(snapshotLedger(ledger)).toMatchObject({
+      totalVotes: 2,
+      average: 8,
+    });
+  });
+
+  it('locks the first vote per user in duel-1-2 mode without allowing vote switching', () => {
+    const ledger = createVoteLedger('duel-1-2');
+
+    expect(recordUniqueVote(ledger, 'Adri_Sandok', 1)).toBe(true);
+    expect(recordUniqueVote(ledger, 'adri_sandok', 2)).toBe(false);
+    expect(recordUniqueVote(ledger, 'Raquelvete', 2)).toBe(true);
+    expect(recordUniqueVote(ledger, 'Raquelvete', 1)).toBe(false);
+
+    expect(snapshotLedger(ledger)).toEqual({
+      totalVotes: 2,
+      average: 1.5,
+      votesFor1: 1,
+      votesFor2: 1,
+      percent1: 50,
+      percent2: 50,
+    });
   });
 });
