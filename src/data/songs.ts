@@ -277,28 +277,15 @@ Arixu siempre trae lo mejor.`,
   },
   {
     numero: 6,
-    titulo: 'Cumbia del Polvorón Perdido',
-    autor: '@ZambombaCrew',
-    genero: 'Cumbia Festiva · SUNO AI',
-    estiloNavideno: 'Pachanga Navideña',
-    pista: 'Imposible cantar el estribillo con la boca llena... aunque el acordeón no deja de insistir.',
-    letra: `[Verso 1]
-Busqué por la mesa después de cenar,
-mi último polvorón se echó a caminar.
-Dicen que lo vieron con la güira sonar,
-abriendo la pista para todo el personal.
+    titulo: 'Ticket Pirata',
+    autor: '@LivingBenidorm',
+    caratula: './assets/imagen/cover-06.webp',
+    genero: 'Temazo Navideño · SUNO AI',
+    estiloNavideno: 'Victoria Navideña',
+    pista: 'Cofres dorados, autobús de batalla bajo la nieve y el codiciado Ticket Pirata.',
+    letra: `Letra pendiente de añadir.
 
-[Estribillo]
-¡Ay, cumbia del polvorón perdido, ven a bailar!
-Con sabor a almendra y azúcar sin igual.
-Mueve los hombros, brinda con sabor,
-¡que esta Nochebuena es puro calor!
-
-[Verso 2]
-Suena la zambomba con ritmo tropical,
-la abuela ya lidera el trenecito oficial.
-Si dices "Pamplona" te ganas un diez,
-¡y volvemos al baile todos otra vez!`,
+En cuanto se incluya la letra oficial de "Ticket Pirata" aparecerá aquí lista para el directo.`,
   },
   {
     numero: 7,
