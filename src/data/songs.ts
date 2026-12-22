@@ -304,28 +304,15 @@ que aquí manda Imarixu arriba.`,
   },
   {
     numero: 7,
-    titulo: 'Vals del Cascanueces Galáctico',
-    autor: '@EstrellaOrquestal',
-    genero: 'Orquestal Cinematográfico · SUNO AI',
-    estiloNavideno: 'Fantasía Épica',
-    pista: 'Cuerdas majestuosas, celesta brillante y un ejército de juguetes desfilando entre constelaciones.',
-    letra: `[Verso 1]
-Despiertan las estrellas al toque de cristal,
-se abre el telón de un reino celestial.
-El cascanueces alza su espada de luz,
-guiando un baile eterno bajo el cielo azul.
+    titulo: 'Navidad con Arixu',
+    autor: '@SitoGamingz',
+    caratula: './assets/imagen/cover-07.webp',
+    genero: 'Temazo Navideño · SUNO AI',
+    estiloNavideno: 'Directo bajo la Aurora',
+    pista: 'Aurora boreal, código Arixu, regalos y hasta Papá Noel echando partida con el chat.',
+    letra: `Letra pendiente de añadir.
 
-[Estribillo]
-Gira el vals del cascanueces galáctico hoy,
-entre cometas dorados y ecos de tambor.
-Brillan las coronas de hielo y esplendor,
-¡la magia navideña conquista el corazón!
-
-[Verso 2]
-Campanillas de plata marcan el compás,
-planetas de mazapán giran sin parar.
-Cuando cae el telón de terciopelo real,
-queda en el aire un brillo inmortal.`,
+En cuanto se incluya la letra oficial de "Navidad con Arixu" aparecerá aquí lista para el directo.`,
   },
   {
     numero: 8,
