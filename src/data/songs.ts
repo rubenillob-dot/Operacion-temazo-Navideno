@@ -60,9 +60,28 @@ const RAW_SONGS: readonly RawSongSeed[] = [
     genero: 'Rumba Navideña · SUNO AI',
     estiloNavideno: 'Rumba Festiva',
     pista: 'Palmas, ritmo navideño y espíritu festivo de Adri_Sandok para encender la gala.',
-    letra: `Letra pendiente de añadir.
+    letra: `Llegó el Adri de Benissa a manquear
+y Arixu siempre en partida le tiene que salvar.
+Con una racha de 69 confirmo mi fidelidad al canal,
+y para celebrar mis tres meses por aquí, un TIER 3 no está nada mal.
 
-En cuanto se incluya la letra oficial de "Rumbita de Navidad" aparecerá aquí lista para el directo.`,
+Quien me iba a decir a mi que un video de Instagram me iba a hacer conocer esta gran comunidad,
+Arixu se lo curra cada día para que todos puedan disfrutar.
+Noviembre fue marcado por el token,
+horas y horas abriendo cofres para conseguir una skin GOLDEN.
+
+Pero por fin llegó la navidad y Arixu en su comunidad no para de regalar,
+skins, pavos, VIPS y mucho más.
+Mucho trabajo detrás de los directos, que si ves su videos sabréis apreciar;
+Trucos, tienda, logros y momentos para recordar.
+
+Pero todo esto solo acaba de empezar,
+el 2027 te va a dar mucho más, ya verás, lo conseguirás.
+No hay que olvidarse de los moderadores, que si te pasas de la raya te regalan un BAN;
+Christian por bits hace que Arixu se ponga un disfraz y Piyu la hace hablar en catalán.
+
+Y para cerrar no olvidéis poner en vuestra tienda de Fornai,
+código Arixu para poder apoyar.`,
   },
   {
     numero: 2,
