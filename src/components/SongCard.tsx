@@ -9,7 +9,7 @@ import {
   type MouseEvent,
 } from 'react';
 import { FileText, Pause, Play, RotateCcw, ZoomIn } from 'lucide-react';
-import { formatAudioTime, playSfx, useAudioState } from '../services/audioEngine';
+import { formatAudioTime, playSfx, useAudioState, useTrackDuration } from '../services/audioEngine';
 import { calculateFinalScore } from '../services/scoring';
 import type { GalaSong, OrnamentKind, SongAccent } from '../types/gala';
 
@@ -215,6 +215,7 @@ export const SongCard = memo(function SongCard({
   const prevStageRef = useRef(song.revealStage);
 
   const isRevealed = song.revealStage >= 3;
+  const knownDuration = useTrackDuration(song.audio, isRevealed);
 
   useEffect(() => {
     const prev = prevStageRef.current;
@@ -489,9 +490,12 @@ export const SongCard = memo(function SongCard({
             </div>
 
             <span className="audio-player__time">
-              {isCurrentTrack
-                ? `${formatAudioTime(audio.currentTime)} / ${formatAudioTime(audio.duration)}`
-                : '0:00 / 0:18'}
+              {isCurrentTrack ? formatAudioTime(audio.currentTime) : '0:00'} /{' '}
+              {isCurrentTrack && audio.duration > 0
+                ? formatAudioTime(audio.duration)
+                : knownDuration !== null
+                  ? formatAudioTime(knownDuration)
+                  : '--:--'}
             </span>
           </div>
 

@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 
 export type SfxKind =
   | 'reveal'
@@ -353,6 +353,9 @@ class GalaAudioEngine {
     const onLoadedMetadata = (): void => {
       if (session !== this.playSessionId) return;
       const dur = Number.isFinite(audio.duration) ? audio.duration : 0;
+      if (dur > 0) {
+        rememberTrackDuration(src, dur);
+      }
       this.setState({ duration: dur });
     };
 
@@ -376,6 +379,7 @@ class GalaAudioEngine {
     const onError = (): void => {
       if (session !== this.playSessionId) return;
       this.failedSources.add(src);
+      rememberTrackDuration(src, SYNTH_DURATION_SECONDS);
       this.teardownAudioElement();
       this.startFallbackSynth(trackId, this.activeSongIndex, 0);
     };
@@ -708,6 +712,98 @@ export function useAudioState(): AudioEngineControls {
     stop: audioEngine.stop,
     playSfx: audioEngine.playSfx,
   };
+}
+
+const trackDurationCache = new Map<string, number>();
+const trackDurationListeners = new Map<string, Set<() => void>>();
+const pendingDurationProbes = new Set<string>();
+
+function rememberTrackDuration(src: string, duration: number): void {
+  if (!src || !Number.isFinite(duration) || duration <= 0) return;
+  if (trackDurationCache.get(src) === duration) return;
+  trackDurationCache.set(src, duration);
+  const listeners = trackDurationListeners.get(src);
+  if (listeners) {
+    for (const listener of listeners) {
+      listener();
+    }
+  }
+}
+
+function probeTrackDuration(src: string): void {
+  if (!src || trackDurationCache.has(src) || pendingDurationProbes.has(src)) return;
+  if (typeof window === 'undefined' || typeof Audio === 'undefined') return;
+
+  pendingDurationProbes.add(src);
+  const probe = new Audio();
+  probe.preload = 'metadata';
+
+  const finish = (duration: number): void => {
+    pendingDurationProbes.delete(src);
+    probe.removeEventListener('loadedmetadata', onLoaded);
+    probe.removeEventListener('error', onError);
+    probe.removeAttribute('src');
+    probe.load();
+    rememberTrackDuration(src, duration);
+  };
+
+  const onLoaded = (): void => {
+    const dur = Number.isFinite(probe.duration) && probe.duration > 0 ? probe.duration : SYNTH_DURATION_SECONDS;
+    finish(dur);
+  };
+
+  const onError = (): void => {
+    finish(SYNTH_DURATION_SECONDS);
+  };
+
+  probe.addEventListener('loadedmetadata', onLoaded);
+  probe.addEventListener('error', onError);
+  probe.src = src;
+}
+
+/**
+ * Lee y cachea la duración real de un archivo MP3 a partir de sus metadatos
+ * (sin descargar ni reproducir la pista). Si el MP3 aún no existe, usa 0:18 (melodía synth).
+ */
+export function useTrackDuration(src: string, enabled = true): number | null {
+  const [duration, setDuration] = useState<number | null>(() => trackDurationCache.get(src) ?? null);
+
+  useEffect(() => {
+    if (!enabled || !src) return;
+
+    const cached = trackDurationCache.get(src);
+    if (cached !== undefined) {
+      setDuration(cached);
+      return;
+    }
+
+    const onUpdate = () => {
+      const next = trackDurationCache.get(src);
+      if (next !== undefined) {
+        setDuration(next);
+      }
+    };
+
+    let set = trackDurationListeners.get(src);
+    if (!set) {
+      set = new Set();
+      trackDurationListeners.set(src, set);
+    }
+    set.add(onUpdate);
+    probeTrackDuration(src);
+
+    return () => {
+      const listeners = trackDurationListeners.get(src);
+      if (listeners) {
+        listeners.delete(onUpdate);
+        if (listeners.size === 0) {
+          trackDurationListeners.delete(src);
+        }
+      }
+    };
+  }, [src, enabled]);
+
+  return duration;
 }
 
 /** Alias for convenience across components */

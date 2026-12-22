@@ -1,6 +1,6 @@
 import { memo, useEffect, type MouseEvent } from 'react';
 import { Crown, Pause, Play, Radio, Swords, X, ZoomIn } from 'lucide-react';
-import { formatAudioTime, playSfx, useAudioState } from '../services/audioEngine';
+import { formatAudioTime, playSfx, useAudioState, useTrackDuration } from '../services/audioEngine';
 import { calculateFinalScore } from '../services/scoring';
 import type { DuelMatch, GalaSong } from '../types/gala';
 
@@ -24,6 +24,8 @@ export const BattleModal = memo(function BattleModal({
   onOpenCover,
 }: BattleModalProps) {
   const audio = useAudioState();
+  const durationA = useTrackDuration(songA?.audio ?? '', Boolean(match && songA));
+  const durationB = useTrackDuration(songB?.audio ?? '', Boolean(match && songB));
 
   useEffect(() => {
     if (!match) return;
@@ -123,7 +125,12 @@ export const BattleModal = memo(function BattleModal({
           </div>
 
           <span className="audio-player__time">
-            {isCurrent ? formatAudioTime(audio.currentTime) : '0:00'}
+            {isCurrent ? formatAudioTime(audio.currentTime) : '0:00'} /{' '}
+            {isCurrent && audio.duration > 0
+              ? formatAudioTime(audio.duration)
+              : (side === 'a' ? durationA : durationB) !== null
+                ? formatAudioTime((side === 'a' ? durationA : durationB) as number)
+                : '--:--'}
           </span>
         </div>
 
