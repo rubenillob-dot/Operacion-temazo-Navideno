@@ -389,28 +389,15 @@ Y recordad:
   },
   {
     numero: 8,
-    titulo: 'Reno con Autotune',
-    autor: '@TrapDelPolo',
-    genero: 'Urban Pop Navideño · SUNO AI',
-    estiloNavideno: 'Flow Invernal',
-    pista: '808 potentes, cascabeles como hi-hats y un trineo aparcado en doble fila en Laponia.',
-    letra: `[Verso 1]
-Llego en trineo nuevo, matrícula polar,
-las luces LED del techo no paran de brillar.
-Saco la lista buena, puro temazo real,
-el Polo Norte entero ya suena mundial.
+    titulo: 'Arixu comienza la aventura',
+    autor: '@Jelpro24',
+    caratula: './assets/imagen/cover-08.webp',
+    genero: 'Temazo Navideño · SUNO AI',
+    estiloNavideno: 'Aventura Navideña',
+    pista: 'Bastón de caramelo, aldea nevada, trineo bajo la luna llena y una nueva aventura navideña junto a Arixu.',
+    letra: `Letra pendiente de añadir.
 
-[Estribillo]
-Soy el reno con autotune, brillando en la ciudad,
-repartiendo flow y magia en esta Navidad.
-Cascabeles en el beat, nadie baja el nivel,
-¡hasta el árbol del salón se puso a mover!
-
-[Verso 2]
-Bufanda de diseño, guantes de campeón,
-regalos envueltos con pura precisión.
-Cuando suena el bajo tiembla el cristal,
-¡el directo de diciembre se vuelve viral!`,
+En cuanto se incluya la letra oficial de "Arixu comienza la aventura" aparecerá aquí lista para el directo.`,
   },
   {
     numero: 9,
