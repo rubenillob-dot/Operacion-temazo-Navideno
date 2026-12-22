@@ -145,12 +145,50 @@ El chat entero lo vuelve a gritar.
     titulo: 'Una Navidad con Arixu',
     autor: '@Bailen82',
     caratula: './assets/imagen/cover-03.webp',
-    genero: 'Temazo Navideño · SUNO AI',
+    genero: 'Flamenco-Pop Navideño · SUNO AI',
     estiloNavideno: 'Navidad en Directo',
     pista: 'Guitarra, setup navideño y una noche especial celebrando la Navidad junto a ImArixu.',
-    letra: `Letra pendiente de añadir.
+    letra: `Diecinueve meses ya,
+entre tardes de directo... y aquel noviembre sin dormir.
+¡Navidad con Arixu!
 
-En cuanto se incluya la letra oficial de "Una Navidad con Arixu" aparecerá aquí lista para el directo.`,
+Cuando cae la tarde se enciende el directo,
+entre risas, chat y buen efecto.
+Desde un pueblo de Alicante llega el compás,
+diecinueve meses y queremos más.
+
+Tardes de turrón, de calma y de juego,
+donde en las redes se apaga el fuego.
+Pero aquel noviembre cambió el reloj,
+con One Piece en el mapa no hubo adiós.
+
+Suenan campanas entre arbustos y nieve,
+este flamenco-pop nadie lo mueve.
+En noviembre entero hasta la madrugada,
+peleando el token sin perder la mirada.
+¡Feliz Navidad, Arixu, no hay mal que dure!
+Sea cual sea el rumbo, el próximo nos lo asegure.
+
+Con el café ya frío a las tantas,
+la tormenta aprieta pero tú aguantas.
+Andalucía y Alicante en el mismo plan,
+diecinueve meses de amistad, risa y afán.
+Se escapó el tesoro cuando acabó el mes,
+pero el cariño sigue firme otra vez.
+
+Que vuelva la calma al barco,
+que suene el brindis final,
+ese token pendiente... ¡ya volverá!
+
+Suenan campanas entre arbustos y nieve,
+este flamenco-pop nadie lo mueve.
+En noviembre entero hasta la madrugada,
+peleando el token sin perder la mirada.
+¡Feliz Navidad, Arixu, no hay mal que dure!
+Sea cual sea el rumbo, el próximo nos lo asegure.
+
+Diecinueve meses y lo que nos queda...
+¡Felices fiestas, Arixu, esta se queda!`,
   },
   {
     numero: 4,
