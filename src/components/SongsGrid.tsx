@@ -47,10 +47,10 @@ export const SongsGrid = memo(function SongsGrid({
       <div className="section-heading">
         <span className="section-heading__eyebrow">
           <Gift size={14} aria-hidden="true" />
-          <span>16 Paquetes Sorpresa · Propuestas de Discord</span>
+          <span>12 Paquetes Sorpresa · Propuestas de Discord</span>
         </span>
         <h2 id="songs-heading" className="section-heading__title">
-          Los 16 Regalos de Adviento
+          Los 12 Regalos de Adviento
         </h2>
         <p className="section-heading__subtitle">
           Pulsa sobre cualquier paquete sorpresa para desenvolver el temazo, escucharlo y puntuarlo
@@ -88,7 +88,7 @@ export const SongsGrid = memo(function SongsGrid({
             className="btn btn--emerald btn--sm"
             onClick={onRevealAll}
             disabled={allRevealed}
-            title="Desenvolver los 16 Regalos de Adviento a la vez"
+            title="Desenvolver los 12 Regalos de Adviento a la vez"
           >
             <Eye size={15} aria-hidden="true" />
             <span>Abrir todos los regalos</span>
@@ -99,7 +99,7 @@ export const SongsGrid = memo(function SongsGrid({
             className="btn btn--glass btn--sm"
             onClick={onHideAll}
             disabled={allHidden}
-            title="Volver a envolver los 16 Regalos de Adviento"
+            title="Volver a envolver los 12 Regalos de Adviento"
           >
             <EyeOff size={15} aria-hidden="true" />
             <span>Envolver todos</span>

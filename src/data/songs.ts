@@ -2,11 +2,11 @@ import type { GalaSong, OrnamentKind, PodiumEntry, SongAccent } from '../types/g
 
 /**
  * ============================================================================
- *  OPERACIÓN TEMAZO: EDICIÓN NAVIDAD — CATÁLOGO DE 16 TEMAZOS (SUNO AI)
+ *  OPERACIÓN TEMAZO: EDICIÓN NAVIDAD — CATÁLOGO DE 12 TEMAZOS (SUNO AI)
  * ============================================================================
  *  Guía rápida para editar antes del directo de ImArixu:
  *   1. Cambia `titulo`, `autor`, `genero`, `estiloNavideno` y `pista`.
- *   2. Coloca tus audios en `public/assets/musica/cancion-01.mp3` .. `cancion-16.mp3`.
+ *   2. Coloca tus audios en `public/assets/musica/cancion-01.mp3` .. `cancion-12.mp3`.
  *   3. Coloca tus portadas en `public/assets/imagen/cover-01.svg` (o `.png`/`.jpg`/`.webp`).
  *   4. Pega la letra completa en `letra` (se mantiene oculta hasta abrir el modal).
  * ============================================================================
@@ -489,109 +489,9 @@ con esta cadencia hecha para amar.`,
   },
   {
     numero: 12,
-    titulo: 'El Elfo Que Perdió el Wi-Fi',
-    autor: '@DuendeLag',
-    genero: 'Pop Punk Navideño · SUNO AI',
-    estiloNavideno: 'Comedia Energética',
-    pista: 'Pánico total en el taller de Santa porque se cayó el router justo antes de subir las listas.',
-    letra: `[Verso 1]
-¡Emergencia roja en el taller central,
-se quedó sin rayas el router polar!
-Mil cartas cargando al noventa y nueve,
-y el reno técnico ya no se mueve.
-
-[Estribillo]
-¡Soy el elfo que perdió el Wi-Fi en Nochebuena!
-Corro por la nieve buscando una antena.
-Reinicia el trineo, vuelve a conectar,
-¡que sin buen ping no podemos despegar!
-
-[Verso 2]
-Al final era un cable suelto tras el abeto,
-volvió la fibra óptica y se salvó el decreto.
-Todos saltando con confeti en el taller,
-¡las entregas llegan antes del amanecer!`,
-  },
-  {
-    numero: 13,
-    titulo: 'Campanas de Cristal',
-    autor: '@CoroBoreal',
-    genero: 'Dream Pop · SUNO AI',
-    estiloNavideno: 'Mágico y Etéreo',
-    pista: 'Voces con reverb celestial y arpegios helados que parecen flotar en una bola de nieve.',
-    letra: `[Verso 1]
-Dentro de una esfera gira la ciudad,
-copos suspendidos en la eternidad.
-Un eco de plata cruza el ventanal,
-anunciando el sueño de la Navidad.
-
-[Estribillo]
-Suenan las campanas de cristal en el aire,
-dibujando auroras que brillan aparte.
-Cierra los ojos y déjate llevar,
-donde el invierno aprende a cantar.
-
-[Verso 2]
-Luces diminutas flotan al pasar,
-como mil promesas listas para brillar.
-Aunque pase enero seguirá el fulgor,
-de estas campanitas llenas de calor.`,
-  },
-  {
-    numero: 14,
-    titulo: 'Rumba de los Reyes Magos',
-    autor: '@PanderetaVIP',
-    genero: 'Rumba Flamenca Navideña · SUNO AI',
-    estiloNavideno: 'Palmas y Alegría',
-    pista: 'Palmas a compás, caja flamenca y tres camellos cogiendo ritmo camino de la cabalgata.',
-    letra: `[Verso 1]
-Desde Oriente vienen con mucho compás,
-Melchor marca palmas y Gaspar va detrás.
-Baltasar sonríe tocando el cajón,
-y toda la plaza entra en celebración.
-
-[Estribillo]
-¡Dale a la rumba de los Reyes Magos ya!
-Caramelos vuelan por toda la ciudad.
-Que suene la guitarra hasta el rosconcito,
-¡que esta noche buena se baila bonito!
-
-[Verso 2]
-Zapatos limpitos junto al balcón,
-agüita fresca y mucho corazón.
-Si te toca el haba no te pongas mal,
-¡que la corona brilla en este festival!`,
-  },
-  {
-    numero: 15,
-    titulo: 'Disco Bola en el Árbol',
-    autor: '@FunkySanta',
-    genero: 'Nu-Disco Navideño · SUNO AI',
-    estiloNavideno: 'Pista de Baile',
-    pista: 'Bajo funky irresistible y una bola de espejos colgada justo donde debería ir la estrella.',
-    letra: `[Verso 1]
-Cambié la estrella del pino por cristal,
-y el salón se volvió club internacional.
-Guirnaldas de colores marcan el compás,
-el bajo te llama y no miras atrás.
-
-[Estribillo]
-¡Disco bola en el árbol, brilla sin parar!
-Todos en la pista celebrando Navidad.
-Groove de terciopelo, palmas al cielo,
-¡derritiendo a ritmo todo este hielo!
-
-[Verso 2]
-Suéteres brillantes bajo el reflector,
-pasos imposibles llenos de humor.
-Cuando cae el drop explota el salón,
-¡esta Nochebuena es pura diversión!`,
-  },
-  {
-    numero: 16,
     titulo: 'Mazapán y Ban',
     autor: '@Rubenillo',
-    caratula: './assets/imagen/cover-16.png',
+    caratula: './assets/imagen/cover-12.png',
     genero: 'Temazo Navideño · SUNO AI',
     estiloNavideno: 'Gran Cierre de la Gala',
     pista: 'Mazapanes, turrón y caos navideño en el chat para cerrar la gala por todo lo alto.',
@@ -661,7 +561,7 @@ export const INITIAL_SONGS: GalaSong[] = RAW_SONGS.map((seed) => {
 });
 
 /**
- * Devuelve una copia limpia de las 16 canciones navideñas iniciales
+ * Devuelve una copia limpia de las 12 canciones navideñas iniciales
  * (todas en revealStage: 0 y sin puntuaciones) para inicializar o reiniciar la gala.
  */
 export function createInitialSongs(): GalaSong[] {

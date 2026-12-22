@@ -12,7 +12,7 @@ import {
   Trophy,
   XCircle,
 } from 'lucide-react';
-import { calculateFinalScore } from '../services/scoring';
+import { calculateFinalScore, CONSOLATION_COUNT } from '../services/scoring';
 import type { BracketType, DuelMatch, GalaSong } from '../types/gala';
 
 export interface FinalPhaseSectionProps {
@@ -63,8 +63,7 @@ function getTreeMatchMeta(match: DuelMatch): TreeMatchMeta {
         isCompact: true,
       };
     }
-    case 'semis':
-    case 'copa-semis': {
+    case 'semis': {
       const qA = match.matchNumber === 1 ? 1 : 3;
       const qB = match.matchNumber === 1 ? 2 : 4;
       return {
@@ -72,6 +71,16 @@ function getTreeMatchMeta(match: DuelMatch): TreeMatchMeta {
         climbsTo: finalShort,
         originA: `Ganador Cuartos #${qA}`,
         originB: `Ganador Cuartos #${qB}`,
+        isFinal: false,
+        isCompact: false,
+      };
+    }
+    case 'copa-semis': {
+      return {
+        shortTitle: `Semifinal #${match.matchNumber}`,
+        climbsTo: finalShort,
+        originA: 'Top 4 Duendes',
+        originB: 'Top 4 Duendes',
         isFinal: false,
         isCompact: false,
       };
@@ -448,6 +457,7 @@ function ChristmasTreeBracket({
     ? './assets/imagen/arbol-muerdago.svg'
     : './assets/imagen/arbol-duendes.svg';
 
+  const hasQuarters = quarters.length > 0;
   const playableQuarters = quarters.filter((m) => !m.isBye);
   const byeQuartersCount = quarters.length - playableQuarters.length;
   const playableQuartersDone = playableQuarters.filter((m) => m.status === 'completed').length;
@@ -486,31 +496,35 @@ function ChristmasTreeBracket({
         {/* Indicador compacto de avance ascendente + botón rápido ocultar */}
         <div className="tree-top-bar">
           <ol className="tree-stepper" aria-label={`Progreso de ${treeTitle}`}>
-            <li
-              className={`tree-stepper__item ${
-                playableQuartersDone === playableQuarters.length
-                  ? 'tree-stepper__item--done'
-                  : 'tree-stepper__item--current'
-              }`}
-            >
-              <span>Base · Cuartos</span>
-              <strong>
-                {playableQuartersDone}/{playableQuarters.length}
-              </strong>
-            </li>
-            <li className="tree-stepper__arrow" aria-hidden="true">
-              ↑
-            </li>
+            {hasQuarters && (
+              <>
+                <li
+                  className={`tree-stepper__item ${
+                    playableQuartersDone === playableQuarters.length
+                      ? 'tree-stepper__item--done'
+                      : 'tree-stepper__item--current'
+                  }`}
+                >
+                  <span>Base · Cuartos</span>
+                  <strong>
+                    {playableQuartersDone}/{playableQuarters.length}
+                  </strong>
+                </li>
+                <li className="tree-stepper__arrow" aria-hidden="true">
+                  ↑
+                </li>
+              </>
+            )}
             <li
               className={`tree-stepper__item ${
                 semisDone === 2
                   ? 'tree-stepper__item--done'
-                  : anyQuarterCompleted
+                  : !hasQuarters || anyQuarterCompleted
                     ? 'tree-stepper__item--current'
                     : ''
               }`}
             >
-              <span>Semis</span>
+              <span>{hasQuarters ? 'Semis' : 'Base · Semis'}</span>
               <strong>{semisDone}/2</strong>
             </li>
             <li className="tree-stepper__arrow" aria-hidden="true">
@@ -651,10 +665,14 @@ function ChristmasTreeBracket({
           </div>
         </div>
 
-        {/* 3. NIVEL INTERMEDIO — SEMIFINALES (2 ENFRENTAMIENTOS) */}
+        {/* 3. NIVEL INTERMEDIO (O BASE EN COPA VILLANCICO) — SEMIFINALES (2 ENFRENTAMIENTOS) */}
         <div className="tree-tier tree-tier--semis">
           <span className="tree-tier__label">
-            {isMuerdago ? 'Ramas Medias · Semifinales (2 cruces)' : 'Ramas Medias · Semifinales Duendes (2 cruces)'}
+            {isMuerdago
+              ? 'Ramas Medias · Semifinales (2 cruces)'
+              : hasQuarters
+                ? 'Ramas Medias · Semifinales Duendes (2 cruces)'
+                : 'Base del Árbol · Semifinales Duendes (2 cruces)'}
           </span>
           <div className="tree-tier__grid tree-tier__grid--semis">
             {semis.map((match) => (
@@ -669,51 +687,55 @@ function ChristmasTreeBracket({
           </div>
         </div>
 
-        {/* Conector ascendente: Base Cuartos ↑ Semifinales */}
-        <div
-          className={`tree-up-connector tree-up-connector--semis ${
-            anyQuarterCompleted ? 'tree-up-connector--active' : ''
-          }`}
-          aria-hidden="true"
-        >
-          <div className="tree-up-connector__pair-branches">
-            <div className="tree-up-connector__branch">
-              <span className="tree-up-connector__stem" />
-              <span className="tree-up-connector__pill">{leftBranchLabel}</span>
-              <span className="tree-up-connector__bar" />
-              <div className="tree-up-connector__legs">
-                <span className="tree-up-connector__leg" />
-                <span className="tree-up-connector__leg" />
+        {/* Conector ascendente y Base Cuartos (solo cuando el árbol tiene ronda de Cuartos) */}
+        {hasQuarters && (
+          <>
+            <div
+              className={`tree-up-connector tree-up-connector--semis ${
+                anyQuarterCompleted ? 'tree-up-connector--active' : ''
+              }`}
+              aria-hidden="true"
+            >
+              <div className="tree-up-connector__pair-branches">
+                <div className="tree-up-connector__branch">
+                  <span className="tree-up-connector__stem" />
+                  <span className="tree-up-connector__pill">{leftBranchLabel}</span>
+                  <span className="tree-up-connector__bar" />
+                  <div className="tree-up-connector__legs">
+                    <span className="tree-up-connector__leg" />
+                    <span className="tree-up-connector__leg" />
+                  </div>
+                </div>
+
+                <div className="tree-up-connector__branch">
+                  <span className="tree-up-connector__stem" />
+                  <span className="tree-up-connector__pill">{rightBranchLabel}</span>
+                  <span className="tree-up-connector__bar" />
+                  <div className="tree-up-connector__legs">
+                    <span className="tree-up-connector__leg" />
+                    <span className="tree-up-connector__leg" />
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className="tree-up-connector__branch">
-              <span className="tree-up-connector__stem" />
-              <span className="tree-up-connector__pill">{rightBranchLabel}</span>
-              <span className="tree-up-connector__bar" />
-              <div className="tree-up-connector__legs">
-                <span className="tree-up-connector__leg" />
-                <span className="tree-up-connector__leg" />
+            {/* 4. BASE — CUARTOS DE FINAL (4 ENFRENTAMIENTOS O PASES DIRECTOS POR ESTRELLA MÁGICA) */}
+            <div className="tree-tier tree-tier--quarters">
+              <span className="tree-tier__label">{quartersTierLabel}</span>
+              <div className="tree-tier__grid tree-tier__grid--quarters">
+                {quarters.map((match) => (
+                  <TreeDuelCard
+                    key={match.id}
+                    match={match}
+                    songsById={songsById}
+                    onOpenBattle={onOpenBattle}
+                    onToggleReveal={onToggleMatchReveal}
+                  />
+                ))}
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* 4. BASE — CUARTOS DE FINAL (4 ENFRENTAMIENTOS O PASES DIRECTOS POR ESTRELLA MÁGICA) */}
-        <div className="tree-tier tree-tier--quarters">
-          <span className="tree-tier__label">{quartersTierLabel}</span>
-          <div className="tree-tier__grid tree-tier__grid--quarters">
-            {quarters.map((match) => (
-              <TreeDuelCard
-                key={match.id}
-                match={match}
-                songsById={songsById}
-                onOpenBattle={onOpenBattle}
-                onToggleReveal={onToggleMatchReveal}
-              />
-            ))}
-          </div>
-        </div>
+          </>
+        )}
 
         {/* 5. TRONCO INFERIOR — BASE DEL ÁRBOL CON TÍTULO Y BOTÓN SORTEAR */}
         <div className="tree-trunk">
@@ -777,7 +799,7 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
   const copaQuarters = consolationMatches.filter((m) => m.round === 'copa-cuartos');
   const copaSemis = consolationMatches.filter((m) => m.round === 'copa-semis');
   const copaFinal = consolationMatches.find((m) => m.round === 'copa-final') ?? null;
-  const copaSongs = eliminatedSongs.slice(0, 8);
+  const copaSongs = eliminatedSongs.slice(0, CONSOLATION_COUNT);
   const magicStarCount = qualifiedSongs.filter((s) => s.paseDeOro).length;
 
   return (
@@ -864,8 +886,8 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
               Copa Villancico · Árbol de los Duendes
             </h2>
             <p className="section-heading__subtitle">
-              Segunda oportunidad navideña para los 8 mejores temazos no clasificados al Árbol del
-              Muérdago.
+              Segunda oportunidad navideña en Semifinales y Final para los 4 mejores temazos no
+              clasificados al Árbol del Muérdago.
             </p>
           </div>
 
@@ -874,13 +896,13 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
               <Trophy size={32} className="text-emerald" aria-hidden="true" />
               <p className="section-heading__subtitle">
                 Esta competición se revela por separado para mantener el suspense. Cuando quieras
-                descubrir los 8 participantes y abrir sus cruces, pulsa el botón.
+                descubrir los 4 participantes y abrir sus Semifinales, pulsa el botón.
               </p>
               <button
                 type="button"
                 className="btn-start-final btn-start-copa"
                 onClick={onStartCopaPhase}
-                title="Revela los 8 participantes y enciende el Árbol de los Duendes (Copa Villancico)"
+                title="Revela los 4 participantes y enciende el Árbol de los Duendes (Copa Villancico)"
               >
                 <Trophy size={20} aria-hidden="true" />
                 <span>REVELAR COPA VILLANCICO</span>
@@ -890,7 +912,7 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
             <>
               <div
                 className="consolation-eliminated-list"
-                aria-label="Las 8 canciones del Árbol de los Duendes"
+                aria-label="Las 4 canciones del Árbol de los Duendes"
               >
                 {copaSongs.map((song, idx) => {
                   const score = calculateFinalScore(song.notaAri, song.notaChat);

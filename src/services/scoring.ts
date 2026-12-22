@@ -3,6 +3,7 @@ import type { BracketType, DuelMatch, GalaSong, PodiumEntry, RoundId } from '../
 export const ARI_WEIGHT = 0.6;
 export const CHAT_WEIGHT = 0.4;
 export const QUALIFIED_COUNT = 8;
+export const CONSOLATION_COUNT = 4;
 export const MAX_MAGIC_STARS = 2;
 
 export function clampScore(value: number, min = 0, max = 10): number {
@@ -95,15 +96,15 @@ export function compareSongsByScore(a: GalaSong, b: GalaSong): number {
 }
 
 /**
- * Clasifica las 16 canciones para la Fase Final:
+ * Clasifica las 12 canciones para la Fase Final:
  * - Hasta `MAX_MAGIC_STARS` (2) canciones con `paseDeOro === true` tienen prioridad absoluta,
  *   sin necesidad de tener puntuación, y pasan directamente a Semifinales saltándose Cuartos.
  * - Cada Estrella Mágica ocupa 1 de las 4 ramas de Cuartos (como pase directo), dejando
  *   `(4 - estrellas) * 2` plazas de Cuartos para las mejores canciones puntuadas:
- *   - 0 estrellas -> 8 clasificadas (4 cruces de Cuartos)
- *   - 1 estrella  -> 7 clasificadas (1 directa a Semis + 6 en 3 cruces de Cuartos)
- *   - 2 estrellas -> 6 clasificadas (2 directas distribuidas en Semis + 4 en 2 cruces de Cuartos)
- * - Las canciones restantes pasan a `eliminated` (las 8 mejores disputan la **Copa Villancico**).
+ *   - 0 estrellas -> 8 clasificadas (4 cruces de Cuartos) y 4 a Copa Villancico
+ *   - 1 estrella  -> 7 clasificadas (1 directa a Semis + 6 en 3 cruces de Cuartos) y 5 eliminadas (top 4 a Copa Villancico)
+ *   - 2 estrellas -> 6 clasificadas (2 directas distribuidas en Semis + 4 en 2 cruces de Cuartos) y 6 eliminadas (top 4 a Copa Villancico)
+ * - Las canciones restantes pasan a `eliminated` (las 4 mejores disputan la **Copa Villancico**).
  */
 export function rankSongsForFinalPhase(songs: GalaSong[]): {
   qualified: GalaSong[];
@@ -331,20 +332,66 @@ export function createMainBracketMatches(
 }
 
 /**
- * Crea los 7 duelos del cuadro de consolación **Copa Villancico · Árbol de los Duendes**
- * con las 8 mejores canciones no clasificadas al cuadro principal.
+ * Crea los 3 duelos del cuadro de consolación **Copa Villancico · Árbol de los Duendes**
+ * (Semifinales Duendes -> Final Villancico) con las 4 mejores canciones no clasificadas
+ * al cuadro principal (perfecto para un concurso de 12 participantes: 8 + 4).
  */
 export function createConsolationBracketMatches(
   eliminatedIds: string[],
   shuffle = false,
 ): DuelMatch[] {
-  return createSingleBracket(eliminatedIds.slice(0, QUALIFIED_COUNT), 'consolation', shuffle);
+  const pool = shuffle
+    ? shuffleIds(eliminatedIds.slice(0, CONSOLATION_COUNT))
+    : eliminatedIds.slice(0, CONSOLATION_COUNT);
+
+  const pairs: Array<[string | null, string | null]> =
+    !shuffle && pool.length >= 4
+      ? [
+          [pool[0] ?? null, pool[3] ?? null],
+          [pool[1] ?? null, pool[2] ?? null],
+        ]
+      : [
+          [pool[0] ?? null, pool[1] ?? null],
+          [pool[2] ?? null, pool[3] ?? null],
+        ];
+
+  const semis: DuelMatch[] = pairs.map(([songAId, songBId], idx) => ({
+    id: `copa-sem-${idx + 1}`,
+    bracket: 'consolation',
+    round: 'copa-semis',
+    roundLabel: 'Copa Villancico · Semis Duendes',
+    matchNumber: idx + 1,
+    songAId,
+    songBId,
+    winnerId: null,
+    loserId: null,
+    status: songAId && songBId ? 'ready' : 'pending',
+    battleVotesA: 0,
+    battleVotesB: 0,
+  }));
+
+  const finalMatch: DuelMatch = {
+    id: 'copa-fin-1',
+    bracket: 'consolation',
+    round: 'copa-final',
+    roundLabel: 'Final · Copa Villancico',
+    matchNumber: 1,
+    songAId: null,
+    songBId: null,
+    winnerId: null,
+    loserId: null,
+    status: 'pending',
+    battleVotesA: 0,
+    battleVotesB: 0,
+  };
+
+  return [...semis, finalMatch];
 }
 
 /**
- * Crea los 14 duelos de la Fase Final:
+ * Crea los 10 duelos de la Fase Final (edición de 12 participantes):
  * - 7 nodos del cuadro principal (`cua-1..cua-4`, `sem-1..sem-2`, `fin-1`)
- * - 7 duelos de consolación **Copa Villancico** con los 8 mejores eliminados (`copa-cua-1..copa-fin-1`).
+ * - 3 duelos de consolación **Copa Villancico** con los 4 mejores eliminados (`copa-sem-1..copa-fin-1`).
  */
 export function createBracketMatches(
   qualifiedIds: string[],

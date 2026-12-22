@@ -19,7 +19,7 @@ export const RulesSection = memo(function RulesSection() {
             El Pergamino de Papá Noel
           </h2>
           <p className="section-heading__subtitle">
-            Cómo se revelan las 16 canciones, cómo funciona la votación 60/40 en Twitch y cómo se
+            Cómo se revelan las 12 canciones, cómo funciona la votación 60/40 en Twitch y cómo se
             deciden los dos árboles del torneo.
           </p>
         </div>
@@ -30,11 +30,11 @@ export const RulesSection = memo(function RulesSection() {
               <span className="rule-card__icon" aria-hidden="true">
                 <Gift size={24} className="text-crimson" />
               </span>
-              <span className="rule-pill">16 Regalos · Anti-spoilers</span>
+              <span className="rule-pill">12 Regalos · Anti-spoilers</span>
             </div>
             <h3 className="rule-card__title">Un clic para desenvolver cada temazo</h3>
             <p className="rule-card__text">
-              Las <strong>16 canciones</strong> comienzan envueltas como Paquetes Sorpresa. Con un
+              Las <strong>12 canciones</strong> comienzan envueltas como Paquetes Sorpresa. Con un
               clic se abre el regalo con su carátula, reproductor integrado y letra protegida con{' '}
               <strong>cortina anti-spoilers</strong>.
             </p>
@@ -83,9 +83,10 @@ export const RulesSection = memo(function RulesSection() {
             </div>
             <h3 className="rule-card__title">Copa Villancico · Árbol de los Duendes</h3>
             <p className="rule-card__text">
-              Las <strong>8 mejores canciones no clasificadas</strong> tienen su propia competición
-              separada con botón independiente (<strong>«Revelar Copa Villancico»</strong>) y
-              cruces revelables uno a uno hasta coronar al campeón de los Duendes.
+              Las <strong>4 mejores canciones no clasificadas</strong> tienen su propia competición
+              separada (Semifinales → Final) con botón independiente (
+              <strong>«Revelar Copa Villancico»</strong>) y cruces revelables uno a uno hasta
+              coronar al campeón de los Duendes.
             </p>
           </article>
         </div>
@@ -120,7 +121,7 @@ export const RulesSection = memo(function RulesSection() {
                 <span>1 · Exclusiva (Solo 2 en todo el concurso)</span>
               </span>
               <p className="magic-star-info__text">
-                Únicamente existen <strong>2 Estrellas Mágicas</strong> para repartir entre las 16
+                Únicamente existen <strong>2 Estrellas Mágicas</strong> para repartir entre las 12
                 canciones participantes. Si ya se han usado ambas, habría que retirar una antes de
                 reasignarla a otro temazo.
               </p>

@@ -60,7 +60,7 @@ export const TopControls = memo(function TopControls({
             type="button"
             className="btn btn--glass btn--sm"
             onClick={onResetGala}
-            title="Volver a envolver los 16 Regalos de Adviento y reiniciar notas y torneo"
+            title="Volver a envolver los 12 Regalos de Adviento y reiniciar notas y torneo"
           >
             <RotateCcw size={15} aria-hidden="true" />
             <span>Reiniciar gala</span>

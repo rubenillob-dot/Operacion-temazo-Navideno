@@ -195,7 +195,7 @@ export function App() {
     playSfx('golden-pass');
     gala.startCopaPhase();
     showToast(
-      '¡Copa Villancico revelada! Los 8 temazos del Árbol de los Duendes ya están listos para competir.',
+      '¡Copa Villancico revelada! Los 4 temazos del Árbol de los Duendes ya están listos para competir.',
     );
   }, [gala, showToast]);
 
@@ -238,7 +238,7 @@ export function App() {
     setCoverModalSongId(null);
     setBattleMatchId(null);
     gala.resetGala();
-    showToast('Gala reiniciada: los 16 Regalos de Adviento vuelven a estar envueltos.');
+    showToast('Gala reiniciada: los 12 Regalos de Adviento vuelven a estar envueltos.');
   }, [gala, showToast, voting]);
 
   const activeAriSong = ariModalSongId ? gala.songsById[ariModalSongId] ?? null : null;
@@ -283,7 +283,7 @@ export function App() {
           {/* 4. Transición "EMPECEMOS" justo antes del concurso */}
           <EmpecemosBanner />
 
-          {/* 5. Grid de 16 Canciones (Regalos de Adviento) */}
+          {/* 5. Grid de 12 Canciones (Regalos de Adviento) */}
           <SongsGrid
             songs={gala.songs}
             paseDeOroCount={gala.paseDeOroCount}

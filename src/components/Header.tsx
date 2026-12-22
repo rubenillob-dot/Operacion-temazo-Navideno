@@ -29,7 +29,7 @@ export const Header = memo(function Header({ channel, twitchStatus }: HeaderProp
 
       <p className="gala-subtitle">
         El concurso musical navideño en directo de <strong className="text-gold">ImArixu</strong>:
-        16 canciones de Navidad creadas por la comunidad con{' '}
+        12 canciones de Navidad creadas por la comunidad con{' '}
         <strong className="text-gold">SUNO AI</strong> compiten por convertirse en el gran temazo
         del año entre votaciones y{' '}
         <strong className="text-emerald">duelos eliminatorios 1vs1</strong>.
