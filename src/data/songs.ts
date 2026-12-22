@@ -7,7 +7,7 @@ import type { GalaSong, OrnamentKind, PodiumEntry, SongAccent } from '../types/g
  *  Guía rápida para editar antes del directo de ImArixu:
  *   1. Cambia `titulo`, `autor`, `genero`, `estiloNavideno` y `pista`.
  *   2. Coloca tus audios en `public/assets/musica/cancion-01.mp3` .. `cancion-16.mp3`.
- *   3. Coloca tus portadas en `public/assets/imagen/cover-01.svg` (o `.png`/`.jpg`).
+ *   3. Coloca tus portadas en `public/assets/imagen/cover-01.svg` (o `.png`/`.jpg`/`.webp`).
  *   4. Pega la letra completa en `letra` (se mantiene oculta hasta abrir el modal).
  * ============================================================================
  */
@@ -43,6 +43,7 @@ interface RawSongSeed {
   numero: number;
   titulo: string;
   autor: string;
+  caratula?: string;
   genero: string;
   estiloNavideno: string;
   pista: string;
@@ -53,53 +54,27 @@ interface RawSongSeed {
 const RAW_SONGS: readonly RawSongSeed[] = [
   {
     numero: 1,
-    titulo: 'Luces de Neón en Belén',
-    autor: '@ElfoSynth',
-    genero: 'Synthwave Invernal · SUNO AI',
-    estiloNavideno: 'Nochebuena Retro 80s',
-    pista: 'Un trineo con alerón, bajos ochenteros y una estrella guía que brilla en magenta.',
-    letra: `[Verso 1]
-Cae la nieve sobre el bulevar de cristal,
-suenan sintetizadores en la noche invernal.
-El trineo despega con turbo espacial,
-y el chat ilumina todo el cielo boreal.
+    titulo: 'Rumbita de Navidad',
+    autor: '@Adri_Sandok',
+    caratula: './assets/imagen/cover-01.webp',
+    genero: 'Rumba Navideña · SUNO AI',
+    estiloNavideno: 'Rumba Festiva',
+    pista: 'Palmas, ritmo navideño y espíritu festivo de Adri_Sandok para encender la gala.',
+    letra: `Letra pendiente de añadir.
 
-[Estribillo]
-¡Luces de neón en Belén, sube el volumen también!
-Que esta Navidad vibra a ciento veinte BPM.
-Campanas de plata, destellos de oro,
-cuando canta el stream ya encontramos el tesoro.
-
-[Verso 2]
-Entre guirnaldas de píxel y chocolate caliente,
-bailan los renos siguiendo la corriente.
-No hace falta frío si arde la emoción,
-¡que empieza la gala con esta canción!`,
+En cuanto se incluya la letra oficial de "Rumbita de Navidad" aparecerá aquí lista para el directo.`,
   },
   {
     numero: 2,
-    titulo: 'Turrón de Alto Voltaje',
-    autor: '@TurronRockero',
-    genero: 'Rock de Villancico · SUNO AI',
-    estiloNavideno: 'Villancico Eléctrico',
-    pista: 'Guitarras distorsionadas capaces de partir el turrón duro de Alicante de un solo riff.',
-    letra: `[Verso 1]
-Llegó diciembre y enchufé el amplificador,
-las panderetas tiemblan con este temblor.
-El abeto entero se puso a saltar,
-cuando el solo de guitarra empezó a sonar.
+    titulo: 'FELIZ NAVIDAD!!!',
+    autor: '@Raquelvete',
+    caratula: './assets/imagen/cover-02.webp',
+    genero: 'Temazo Navideño · SUNO AI',
+    estiloNavideno: 'Arixu Christmas Party',
+    pista: 'Fiesta navideña en directo para jugar, cantar y celebrar con toda la comunidad.',
+    letra: `Letra pendiente de añadir.
 
-[Estribillo]
-¡Turrón de alto voltaje, pura electricidad!
-Rompemos el hielo de esta Navidad.
-Manos arriba, que retumbe el salón,
-¡este villancico lleva distorsión!
-
-[Verso 2]
-Polvorones volando al compás del redoble,
-espíritu festivo multiplicado al doble.
-Si Papá Noel baja por la chimenea,
-¡que traiga una púa para la pelea!`,
+En cuanto se incluya la letra oficial de "FELIZ NAVIDAD!!!" aparecerá aquí lista para el directo.`,
   },
   {
     numero: 3,
@@ -428,28 +403,15 @@ Cuando cae el drop explota el salón,
   },
   {
     numero: 16,
-    titulo: 'Último Brindis del Año',
-    autor: '@ArixuBand',
-    genero: 'Indie Anthem · SUNO AI',
-    estiloNavideno: 'Gran Cierre Emotivo',
-    pista: 'Un himno coral con guitarras brillantes pensado para cerrar la gala con las doce campanadas.',
-    letra: `[Verso 1]
-Quedan pocos días para despedir,
-todas las historias que nos hacen reír.
-Dieciséis canciones, una sola voz,
-y este chat gigante latiendo veloz.
+    titulo: 'Mazapán y Ban',
+    autor: '@Rubenillo',
+    caratula: './assets/imagen/cover-16.png',
+    genero: 'Temazo Navideño · SUNO AI',
+    estiloNavideno: 'Gran Cierre de la Gala',
+    pista: 'Mazapanes, turrón y caos navideño en el chat para cerrar la gala por todo lo alto.',
+    letra: `Letra pendiente de añadir.
 
-[Estribillo]
-Alzamos las copas, último brindis del año,
-por cada recuerdo que nunca hace daño.
-Que la música encienda lo que está por llegar,
-¡feliz Navidad y que no pare de sonar!
-
-[Verso 2]
-Cuando suenen doce golpes de ilusión,
-quedará guardado este gran temazo hoy.
-Gracias por la magia, gracias por estar,
-¡el próximo año volveremos a cantar!`,
+En cuanto se incluya la letra oficial de "Mazapán y Ban" aparecerá aquí lista para el directo.`,
   },
 ];
 
@@ -464,7 +426,7 @@ export const INITIAL_SONGS: GalaSong[] = RAW_SONGS.map((seed) => {
     numero: seed.numero,
     titulo: seed.titulo,
     autor: seed.autor,
-    caratula: `./assets/imagen/cover-${numStr}.svg`,
+    caratula: seed.caratula ?? `./assets/imagen/cover-${numStr}.svg`,
     audio: `./assets/musica/cancion-${numStr}.mp3`,
     letra: seed.letra,
     pista: seed.pista,

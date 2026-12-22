@@ -315,7 +315,9 @@ describe('Initial 16-song catalog integrity', () => {
       expect(song.notaChat).toBeNull();
       expect(song.votosChat).toBe(0);
       expect(song.paseDeOro).toBe(false);
-      expect(song.caratula).toBe(`./assets/imagen/cover-${padded}.svg`);
+      expect(song.caratula).toMatch(
+        new RegExp(`^\\./assets/imagen/cover-${padded}\\.(svg|png|jpe?g|webp)$`),
+      );
       expect(song.audio).toBe(`./assets/musica/cancion-${padded}.mp3`);
       expect(song.letra.length).toBeGreaterThan(80);
       expect(song.pista.length).toBeGreaterThan(15);
