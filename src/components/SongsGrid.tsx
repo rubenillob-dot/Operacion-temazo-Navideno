@@ -16,6 +16,7 @@ export interface SongsGridProps {
   onHideAll: () => void;
   onTogglePaseDeOro: (songId: string) => void;
   onOpenLyrics: (song: GalaSong) => void;
+  onOpenCover: (song: GalaSong) => void;
   onOpenAriModal: (song: GalaSong) => void;
   onStartTwitchVote: (song: GalaSong) => void;
 }
@@ -32,6 +33,7 @@ export const SongsGrid = memo(function SongsGrid({
   onHideAll,
   onTogglePaseDeOro,
   onOpenLyrics,
+  onOpenCover,
   onOpenAriModal,
   onStartTwitchVote,
 }: SongsGridProps) {
@@ -115,6 +117,7 @@ export const SongsGrid = memo(function SongsGrid({
             onTogglePaseDeOro={onTogglePaseDeOro}
             canGrantPaseDeOro={canGrantPaseDeOro}
             onOpenLyrics={onOpenLyrics}
+            onOpenCover={onOpenCover}
             onOpenAriModal={onOpenAriModal}
             onStartTwitchVote={onStartTwitchVote}
             isTwitchVotingLive={Boolean(isTwitchVotingOpen && activeTwitchSongId === song.id)}

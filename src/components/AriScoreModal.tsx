@@ -1,5 +1,5 @@
 import { memo, useEffect, useState } from 'react';
-import { Check, X } from 'lucide-react';
+import { Check, X, ZoomIn } from 'lucide-react';
 import { calculateFinalScore } from '../services/scoring';
 import type { GalaSong } from '../types/gala';
 
@@ -7,6 +7,7 @@ export interface AriScoreModalProps {
   song: GalaSong | null;
   onClose: () => void;
   onSave: (songId: string, score: number) => void;
+  onOpenCover?: (song: GalaSong) => void;
 }
 
 const QUICK_MARKS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
@@ -15,6 +16,7 @@ export const AriScoreModal = memo(function AriScoreModal({
   song,
   onClose,
   onSave,
+  onOpenCover,
 }: AriScoreModalProps) {
   const [score, setScore] = useState<number>(song?.notaAri ?? 7.5);
 
@@ -60,14 +62,26 @@ export const AriScoreModal = memo(function AriScoreModal({
 
         <div className="ari-modal__header">
           <div className="ari-modal__song-meta">
-            <img
-              className="ari-modal__cover"
-              src={song.caratula}
-              alt={`Carátula de ${song.titulo}`}
-              onError={(e) => {
-                e.currentTarget.src = './assets/imagen/cover-default.svg';
-              }}
-            />
+            <button
+              type="button"
+              className="ari-modal__cover cover-zoom-btn"
+              onClick={() => onOpenCover?.(song)}
+              title="Ver imagen en grande"
+              aria-label={`Ver carátula de ${song.titulo} en grande`}
+            >
+              <img
+                src={song.caratula}
+                alt={`Carátula de ${song.titulo}`}
+                onError={(e) => {
+                  e.currentTarget.src = './assets/imagen/cover-default.svg';
+                }}
+              />
+              <span className="cover-zoom-overlay" aria-hidden="true">
+                <span className="cover-zoom-overlay__badge">
+                  <ZoomIn size={16} strokeWidth={2.2} />
+                </span>
+              </span>
+            </button>
             <div>
               <h3 id="ari-modal-title" className="gala-modal__title">
                 Voto del Trineo de Ari (60%)

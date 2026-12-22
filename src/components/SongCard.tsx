@@ -8,7 +8,7 @@ import {
   type KeyboardEvent,
   type MouseEvent,
 } from 'react';
-import { FileText, Pause, Play, RotateCcw } from 'lucide-react';
+import { FileText, Pause, Play, RotateCcw, ZoomIn } from 'lucide-react';
 import { formatAudioTime, playSfx, useAudioState } from '../services/audioEngine';
 import { calculateFinalScore } from '../services/scoring';
 import type { GalaSong, OrnamentKind, SongAccent } from '../types/gala';
@@ -20,6 +20,7 @@ export interface SongCardProps {
   onTogglePaseDeOro: (songId: string) => void;
   canGrantPaseDeOro?: boolean;
   onOpenLyrics: (song: GalaSong) => void;
+  onOpenCover: (song: GalaSong) => void;
   onOpenAriModal: (song: GalaSong) => void;
   onStartTwitchVote: (song: GalaSong) => void;
   isTwitchVotingLive?: boolean;
@@ -203,6 +204,7 @@ export const SongCard = memo(function SongCard({
   onTogglePaseDeOro,
   canGrantPaseDeOro = true,
   onOpenLyrics,
+  onOpenCover,
   onOpenAriModal,
   onStartTwitchVote,
   isTwitchVotingLive = false,
@@ -385,7 +387,16 @@ export const SongCard = memo(function SongCard({
       {isRevealed && (
         <>
           <div className="song-card__header">
-            <div className="song-card__cover-wrap song-card__reveal-cover">
+            <button
+              type="button"
+              className="song-card__cover-wrap cover-zoom-btn song-card__reveal-cover"
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenCover(song);
+              }}
+              title="Ver imagen en grande"
+              aria-label={`Ver carátula de ${song.titulo} en grande`}
+            >
               <img
                 className="song-card__cover"
                 src={song.caratula}
@@ -395,7 +406,12 @@ export const SongCard = memo(function SongCard({
                   e.currentTarget.src = './assets/imagen/cover-default.svg';
                 }}
               />
-            </div>
+              <span className="cover-zoom-overlay" aria-hidden="true">
+                <span className="cover-zoom-overlay__badge">
+                  <ZoomIn size={18} strokeWidth={2.2} />
+                </span>
+              </span>
+            </button>
 
             <div className="song-card__meta song-card__reveal-meta">
               <h3 className="song-card__title" title={song.titulo}>

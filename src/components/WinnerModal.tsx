@@ -1,5 +1,5 @@
 import { memo, useEffect } from 'react';
-import { Pause, Play, X } from 'lucide-react';
+import { Pause, Play, X, ZoomIn } from 'lucide-react';
 import { useAudioState } from '../services/audioEngine';
 import type { BracketType, GalaSong, PodiumEntry } from '../types/gala';
 
@@ -8,6 +8,7 @@ export interface WinnerModalProps {
   champion: GalaSong | null;
   podiumEntries: PodiumEntry[];
   onClose: () => void;
+  onOpenCover?: (song: GalaSong) => void;
 }
 
 const SPARKLE_POSITIONS = [
@@ -24,6 +25,7 @@ export const WinnerModal = memo(function WinnerModal({
   champion,
   podiumEntries,
   onClose,
+  onOpenCover,
 }: WinnerModalProps) {
   const audio = useAudioState();
 
@@ -97,14 +99,26 @@ export const WinnerModal = memo(function WinnerModal({
             : 'Campeón · Copa Villancico (Torneo de los Duendes)'}
         </span>
 
-        <img
-          className="winner-modal__cover"
-          src={champion.caratula}
-          alt={`Carátula de ${champion.titulo}`}
-          onError={(e) => {
-            e.currentTarget.src = './assets/imagen/cover-default.svg';
-          }}
-        />
+        <button
+          type="button"
+          className="winner-modal__cover cover-zoom-btn"
+          onClick={() => onOpenCover?.(champion)}
+          title="Ver imagen en grande"
+          aria-label={`Ver carátula de ${champion.titulo} en grande`}
+        >
+          <img
+            src={champion.caratula}
+            alt={`Carátula de ${champion.titulo}`}
+            onError={(e) => {
+              e.currentTarget.src = './assets/imagen/cover-default.svg';
+            }}
+          />
+          <span className="cover-zoom-overlay" aria-hidden="true">
+            <span className="cover-zoom-overlay__badge cover-zoom-overlay__badge--lg">
+              <ZoomIn size={24} strokeWidth={2.2} />
+            </span>
+          </span>
+        </button>
 
         <h3 id="winner-modal-title" className="winner-modal__title">
           {champion.titulo}

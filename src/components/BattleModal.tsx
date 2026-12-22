@@ -1,5 +1,5 @@
 import { memo, useEffect, type MouseEvent } from 'react';
-import { Crown, Pause, Play, Radio, Swords, X } from 'lucide-react';
+import { Crown, Pause, Play, Radio, Swords, X, ZoomIn } from 'lucide-react';
 import { formatAudioTime, playSfx, useAudioState } from '../services/audioEngine';
 import { calculateFinalScore } from '../services/scoring';
 import type { DuelMatch, GalaSong } from '../types/gala';
@@ -11,6 +11,7 @@ export interface BattleModalProps {
   onClose: () => void;
   onSelectWinner: (matchId: string, winnerId: string) => void;
   onStartDuelTwitchVote: (match: DuelMatch, songA: GalaSong, songB: GalaSong) => void;
+  onOpenCover?: (song: GalaSong) => void;
 }
 
 export const BattleModal = memo(function BattleModal({
@@ -20,6 +21,7 @@ export const BattleModal = memo(function BattleModal({
   onClose,
   onSelectWinner,
   onStartDuelTwitchVote,
+  onOpenCover,
 }: BattleModalProps) {
   const audio = useAudioState();
 
@@ -70,14 +72,26 @@ export const BattleModal = memo(function BattleModal({
         </span>
 
         <div className="battle-card__header">
-          <img
-            className="battle-card__cover"
-            src={song.caratula}
-            alt={`Carátula de ${song.titulo}`}
-            onError={(e) => {
-              e.currentTarget.src = './assets/imagen/cover-default.svg';
-            }}
-          />
+          <button
+            type="button"
+            className="battle-card__cover cover-zoom-btn"
+            onClick={() => onOpenCover?.(song)}
+            title="Ver imagen en grande"
+            aria-label={`Ver carátula de ${song.titulo} en grande`}
+          >
+            <img
+              src={song.caratula}
+              alt={`Carátula de ${song.titulo}`}
+              onError={(e) => {
+                e.currentTarget.src = './assets/imagen/cover-default.svg';
+              }}
+            />
+            <span className="cover-zoom-overlay" aria-hidden="true">
+              <span className="cover-zoom-overlay__badge">
+                <ZoomIn size={18} strokeWidth={2.2} />
+              </span>
+            </span>
+          </button>
           <div>
             <h4 className="battle-card__title">{song.titulo}</h4>
             <p className="battle-card__author">{song.autor}</p>

@@ -5,6 +5,7 @@ import { AriScoreModal } from './components/AriScoreModal';
 import { BattleModal } from './components/BattleModal';
 import { ChatStarsOverlay } from './components/ChatStarsOverlay';
 import { ChristmasCookieBanner } from './components/ChristmasCookieBanner';
+import { CoverLightboxModal } from './components/CoverLightboxModal';
 import { CreditsSection } from './components/CreditsSection';
 import { EmpecemosBanner } from './components/EmpecemosBanner';
 import { FinalPhaseSection } from './components/FinalPhaseSection';
@@ -29,6 +30,7 @@ export function App() {
   const [floatersEnabled, setFloatersEnabled] = useState(true);
   const [ariModalSongId, setAriModalSongId] = useState<string | null>(null);
   const [lyricsModalSongId, setLyricsModalSongId] = useState<string | null>(null);
+  const [coverModalSongId, setCoverModalSongId] = useState<string | null>(null);
   const [battleMatchId, setBattleMatchId] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -131,6 +133,10 @@ export function App() {
     setLyricsModalSongId(song.id);
   }, []);
 
+  const handleOpenCover = useCallback((song: GalaSong) => {
+    setCoverModalSongId(song.id);
+  }, []);
+
   const handleStartSongTwitchVote = useCallback(
     (song: GalaSong) => {
       voting.openSessionAndStart(
@@ -229,6 +235,7 @@ export function App() {
     voting.clearStars();
     setAriModalSongId(null);
     setLyricsModalSongId(null);
+    setCoverModalSongId(null);
     setBattleMatchId(null);
     gala.resetGala();
     showToast('Gala reiniciada: los 16 Regalos de Adviento vuelven a estar envueltos.');
@@ -236,6 +243,7 @@ export function App() {
 
   const activeAriSong = ariModalSongId ? gala.songsById[ariModalSongId] ?? null : null;
   const activeLyricsSong = lyricsModalSongId ? gala.songsById[lyricsModalSongId] ?? null : null;
+  const activeCoverSong = coverModalSongId ? gala.songsById[coverModalSongId] ?? null : null;
   const activeBattleMatch = battleMatchId
     ? gala.matches.find((m) => m.id === battleMatchId) ?? null
     : null;
@@ -288,6 +296,7 @@ export function App() {
             onHideAll={gala.hideAll}
             onTogglePaseDeOro={handleTogglePaseDeOro}
             onOpenLyrics={handleOpenLyrics}
+            onOpenCover={handleOpenCover}
             onOpenAriModal={handleOpenAriModal}
             onStartTwitchVote={handleStartSongTwitchVote}
           />
@@ -426,6 +435,7 @@ export function App() {
         song={activeAriSong}
         onClose={() => setAriModalSongId(null)}
         onSave={handleSaveAriScore}
+        onOpenCover={handleOpenCover}
       />
 
       <LyricsModal song={activeLyricsSong} onClose={() => setLyricsModalSongId(null)} />
@@ -437,6 +447,7 @@ export function App() {
         onClose={() => setBattleMatchId(null)}
         onSelectWinner={gala.selectMatchWinner}
         onStartDuelTwitchVote={handleStartDuelTwitchVote}
+        onOpenCover={handleOpenCover}
       />
 
       <WinnerModal
@@ -444,7 +455,10 @@ export function App() {
         champion={winnerModalSong}
         podiumEntries={gala.podiumEntries}
         onClose={gala.dismissChampionModal}
+        onOpenCover={handleOpenCover}
       />
+
+      <CoverLightboxModal song={activeCoverSong} onClose={() => setCoverModalSongId(null)} />
 
       <TwitchVotingOverlay voting={voting} />
 
