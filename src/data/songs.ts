@@ -310,9 +310,82 @@ que aquí manda Imarixu arriba.`,
     genero: 'Temazo Navideño · SUNO AI',
     estiloNavideno: 'Directo bajo la Aurora',
     pista: 'Aurora boreal, código Arixu, regalos y hasta Papá Noel echando partida con el chat.',
-    letra: `Letra pendiente de añadir.
+    letra: `¡Que suenen las campanas!
+¡Que se encienda el ordenador!
+Que esta Navidad ha llegado...
+¡Y Ari está en directo!
 
-En cuanto se incluya la letra oficial de "Navidad con Arixu" aparecerá aquí lista para el directo.`,
+Ya se encienden las luces,
+la nieve empieza a caer,
+los Arixulitos se reúnen,
+que hoy tenemos que volver.
+
+Ari prepara la partida,
+Papá Noel quiere jugar,
+ha cambiado los renos por un loot
+y no para de aterrizar.
+
+Y en el chat ya se respira
+esa magia tan especial,
+entre risas y partidas,
+¡hoy toca celebrar!
+
+¡Es Navidad con Arixu!
+Que se escuche nuestra voz,
+los Arixulitos unidos,
+compartiendo la ilusión.
+
+¡Es Navidad con Arixu!
+Que no pare la diversión,
+entre Fortnite, risas y regalos,
+¡Ari nos alegra el corazón!
+
+Papá Noel viene de camino,
+con regalos en el camión,
+pero Ari le ha dicho:
+«¡Primero échate una squad conmigo, campeón!».
+
+Los elfos están en el chat,
+los renos quieren jugar,
+y si nos quedamos sin victorias,
+¡otra partida y a empezar!
+
+Que hoy no importan las derrotas,
+ni quién consiga ganar,
+lo importante es estar juntos
+y esta noche disfrutar.
+
+¡Es Navidad con Arixu!
+Que se escuche nuestra voz,
+los Arixulitos unidos,
+compartiendo la ilusión.
+¡Es Navidad con Arixu!
+Que no pare la diversión,
+entre Fortnite, risas y regalos,
+¡Ari nos alegra el corazón!
+
+Y aunque pase cada año,
+hay algo que sigue igual,
+una comunidad preciosa
+que se vuelve a encontrar.
+Por cada risa compartida,
+por cada momento especial,
+gracias, Ari, por reunirnos,
+¡esta Navidad es especial!
+
+¡Es Navidad con Arixu!
+Que retumbe el corazón,
+que lo escuchen desde Twitch
+hasta el mismísimo Polo Norte hoy.
+¡Es Navidad con Arixu!
+¡Arixulitos, a cantar!
+Con el código ARIXU,
+¡esta fiesta va a empezar!
+
+¡Feliz Navidad, Arixulitos!
+Un abrazo enorme para Ari...
+Y recordad:
+¡En esta Navidad nadie se queda sin su squad!`,
   },
   {
     numero: 8,
