@@ -57,7 +57,7 @@ const RAW_SONGS: readonly RawSongSeed[] = [
     titulo: 'Rumbita de Navidad',
     autor: '@Adri_Sandok',
     caratula: './assets/imagen/cover-01.webp',
-    genero: 'Rumba Navideña · SUNO AI',
+    genero: 'Rumba Navideña · MakebestMusic',
     estiloNavideno: 'Rumba Festiva',
     pista: 'Palmas, ritmo navideño y espíritu festivo de Adri_Sandok para encender la gala.',
     letra: `Llegó el Adri de Benissa a manquear
