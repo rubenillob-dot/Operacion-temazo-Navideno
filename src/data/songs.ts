@@ -160,9 +160,45 @@ En cuanto se incluya la letra oficial de "Una Navidad con Arixu" aparecerá aqu�
     genero: 'Temazo Navideño · SUNO AI',
     estiloNavideno: 'Navidad Boricua',
     pista: 'Cuatro, güiro, maracas y alegría navideña celebrando unidos con Arixu y su corillo.',
-    letra: `Letra pendiente de añadir.
+    letra: `Ya llegó la Navidad,
+tiempo de amor y alegría,
+de compartir la amistad
+y agradecer cada día.
 
-En cuanto se incluya la letra oficial de "Qué bonita es la Navidad" aparecerá aquí lista para el directo.`,
+Hay luces en las ventanas,
+hay esperanza en el hogar,
+y aunque nos separen millas,
+la amistad nos vuelve a juntar.
+
+No hacen falta grandes cosas,
+ni regalos de valor,
+basta una sonrisa sincera
+y compartir el corazón.
+
+Arixu desde su stream,
+nos reúne con emoción,
+Piyuyin trae su alegría,
+y Rubencillo su canción.
+
+Nupo, Laura y Xeno también,
+son parte de esta amistad,
+Y juntos en el chat esta Navidad,
+es tiempo de celebrar.
+
+¡Qué bonita es la Navidad!
+Cuando compartimos la vida,
+cuando reina la amistad
+y ninguna puerta está cerrada.
+
+Que nunca falte la ilusión,
+que siempre sobre alegría,
+¡porque el mejor regalo es
+tener amigos cada día!
+
+Que viva la paz, que viva el amor,
+que nunca se apague esta unión.
+¡Feliz Navidad, familia querida,
+que Dios bendiga sus vidas!`,
   },
   {
     numero: 5,
