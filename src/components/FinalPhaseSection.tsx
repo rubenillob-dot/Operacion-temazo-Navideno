@@ -38,10 +38,17 @@ interface TreeMatchMeta {
   isCompact: boolean;
 }
 
-function getTreeMatchMeta(match: DuelMatch): TreeMatchMeta {
+function getQuarterTargetSemi(matchId: string): 1 | 2 {
+  return matchId === 'cua-1' || matchId === 'cua-2' ? 1 : 2;
+}
+
+function getTreeMatchMeta(
+  match: DuelMatch,
+  quartersById: Record<string, DuelMatch>,
+): TreeMatchMeta {
   switch (match.round) {
     case 'cuartos': {
-      const semiNum = match.matchNumber <= 2 ? 1 : 2;
+      const semiNum = getQuarterTargetSemi(match.id);
       return {
         shortTitle: `Cuartos #${match.matchNumber}`,
         climbsTo: `Semi #${semiNum}`,
@@ -52,13 +59,13 @@ function getTreeMatchMeta(match: DuelMatch): TreeMatchMeta {
       };
     }
     case 'semis': {
-      const qA = match.matchNumber === 1 ? 1 : 3;
-      const qB = match.matchNumber === 1 ? 2 : 4;
+      const feederA = quartersById[match.matchNumber === 1 ? 'cua-1' : 'cua-3'];
+      const feederB = quartersById[match.matchNumber === 1 ? 'cua-2' : 'cua-4'];
       return {
         shortTitle: `Semifinal #${match.matchNumber}`,
         climbsTo: 'La Copa',
-        originA: `Ganador Cuartos #${qA}`,
-        originB: `Ganador Cuartos #${qB}`,
+        originA: feederA && !feederA.isBye ? `Ganador Cuartos #${feederA.matchNumber}` : 'Estrella Mágica',
+        originB: feederB && !feederB.isBye ? `Ganador Cuartos #${feederB.matchNumber}` : 'Estrella Mágica',
         isFinal: false,
         isCompact: false,
       };
@@ -115,16 +122,18 @@ function SummitStarSvg() {
 
 function TreeDuelCard({
   match,
+  quartersById,
   songsById,
   onOpenBattle,
   onToggleReveal,
 }: {
   match: DuelMatch;
+  quartersById: Record<string, DuelMatch>;
   songsById: Record<string, GalaSong>;
   onOpenBattle: (match: DuelMatch) => void;
   onToggleReveal: (matchId: string) => void;
 }) {
-  const meta = getTreeMatchMeta(match);
+  const meta = getTreeMatchMeta(match, quartersById);
   const songA = match.songAId ? songsById[match.songAId] ?? null : null;
   const songB = match.songBId ? songsById[match.songBId] ?? null : null;
   const canBattle = Boolean(!match.isBye && songA && songB);
@@ -168,71 +177,6 @@ function TreeDuelCard({
             <Eye size={14} aria-hidden="true" />
             <span>Revelar duelo</span>
           </button>
-        </footer>
-      </article>
-    );
-  }
-
-  if (match.isBye && songA) {
-    return (
-      <article className="tree-duel tree-duel--bye tree-duel--compact">
-        <header className="tree-duel__head">
-          <span className="tree-duel__title tree-duel__title--star">
-            <Star size={12} aria-hidden="true" />
-            <span>Estrella Mágica</span>
-          </span>
-          <div className="tree-duel__head-right">
-            <span className="tree-duel__dest" title={`Pase directo hacia ${meta.climbsTo}`}>
-              <ArrowUp size={11} aria-hidden="true" />
-              <span>Directa a {meta.climbsTo}</span>
-            </span>
-            <button
-              type="button"
-              className="tree-duel__hide-btn"
-              onClick={() => onToggleReveal(match.id)}
-              title={`Esconder ${meta.shortTitle}`}
-              aria-label={`Esconder ${meta.shortTitle}`}
-            >
-              <EyeOff size={12} aria-hidden="true" />
-              <span>Esconder</span>
-            </button>
-          </div>
-        </header>
-
-        <div className="tree-duel__pair">
-          <div className="tree-contender tree-contender--winner tree-contender--star-bye">
-            <div className="tree-contender__row">
-              <img
-                className="tree-contender__cover"
-                src={songA.caratula}
-                alt={`Carátula de ${songA.titulo}`}
-                loading="lazy"
-                onError={(e) => {
-                  e.currentTarget.src = './assets/imagen/cover-default.svg';
-                }}
-              />
-              <div className="tree-contender__info">
-                <span className="tree-contender__title">{songA.titulo}</span>
-                <span className="tree-contender__meta">
-                  <span>{songA.autor}</span>
-                  <span className="tree-contender__star-pill">★ Sin nota</span>
-                </span>
-              </div>
-            </div>
-
-            <div className="tree-contender__badges">
-              <span className="tree-badge tree-badge--magic-star">
-                <Sparkles size={11} aria-hidden="true" />
-                <span>SALTA CUARTOS · EN {meta.climbsTo.toUpperCase()}</span>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <footer className="tree-duel__foot">
-          <span className="tree-duel__bye-note">
-            Pase directo por Estrella Mágica · Sin duelo de Cuartos
-          </span>
         </footer>
       </article>
     );
@@ -417,25 +361,42 @@ function ChristmasTreeBracket({
   onReshuffle: () => void;
   onHide: () => void;
 }) {
+  const quartersById = Object.fromEntries(quarters.map((m) => [m.id, m]));
   const playableQuarters = quarters.filter((m) => !m.isBye);
-  const byeQuartersCount = quarters.length - playableQuarters.length;
   const playableQuartersDone = playableQuarters.filter((m) => m.status === 'completed').length;
-  const anyQuarterCompleted = quarters.some((m) => m.status === 'completed');
+  const anyQuarterCompleted = playableQuarters.some((m) => m.status === 'completed');
   const semisDone = semis.filter((m) => m.status === 'completed').length;
   const finalDone = finalMatch?.status === 'completed' ? 1 : 0;
 
-  const allTreeMatches = [...quarters, ...semis, ...(finalMatch ? [finalMatch] : [])];
+  const leftPlayable = playableQuarters.filter((m) => getQuarterTargetSemi(m.id) === 1);
+  const rightPlayable = playableQuarters.filter((m) => getQuarterTargetSemi(m.id) === 2);
+
+  const allTreeMatches = [...playableQuarters, ...semis, ...(finalMatch ? [finalMatch] : [])];
   const revealedMatchesCount = allTreeMatches.filter((m) => m.revealed).length;
   const allMatchesRevealed =
     allTreeMatches.length > 0 && revealedMatchesCount === allTreeMatches.length;
   const allMatchesHidden = revealedMatchesCount === 0;
 
-  const leftBranchLabel = quarters[0]?.isBye ? '★ Estrella + #2 → Semi #1' : '▲ #1 y #2 → Semi #1';
-  const rightBranchLabel = quarters[2]?.isBye ? '★ Estrella + #4 → Semi #2' : '▲ #3 y #4 → Semi #2';
-  const quartersTierLabel =
-    byeQuartersCount > 0
-      ? `Base del Árbol · Cuartos (${playableQuarters.length} cruces + ${byeQuartersCount} Estrella${byeQuartersCount === 1 ? '' : 's'} directa${byeQuartersCount === 1 ? '' : 's'} a Semis)`
-      : 'Base del Árbol · Cuartos de Final (4 cruces)';
+  const leftBranchLabel =
+    leftPlayable.length === 1
+      ? `▲ Cuartos #${leftPlayable[0].matchNumber} → Semi #1`
+      : `▲ #${leftPlayable[0]?.matchNumber ?? 1} y #${leftPlayable[1]?.matchNumber ?? 2} → Semi #1`;
+  const rightBranchLabel =
+    rightPlayable.length === 1
+      ? `▲ Cuartos #${rightPlayable[0].matchNumber} → Semi #2`
+      : `▲ #${rightPlayable[0]?.matchNumber ?? 3} y #${rightPlayable[1]?.matchNumber ?? 4} → Semi #2`;
+  const quartersTierLabel = `Base del Árbol · Cuartos de Final (${playableQuarters.length} ${
+    playableQuarters.length === 1 ? 'cruce' : 'cruces'
+  })`;
+  const quartersGridClass =
+    playableQuarters.length === 2
+      ? 'tree-tier__grid tree-tier__grid--quarters tree-tier__grid--quarters-2'
+      : playableQuarters.length === 3
+        ? 'tree-tier__grid tree-tier__grid--quarters tree-tier__grid--quarters-3'
+        : 'tree-tier__grid tree-tier__grid--quarters';
+  const quartersConnectorClass = `tree-up-connector tree-up-connector--semis ${
+    playableQuarters.length === 2 ? 'tree-up-connector--semis-2' : ''
+  } ${anyQuarterCompleted ? 'tree-up-connector--active' : ''}`;
 
   return (
     <div className="christmas-tree christmas-tree--muerdago">
@@ -593,6 +554,7 @@ function ChristmasTreeBracket({
             <div className="tree-tier__grid tree-tier__grid--final">
               <TreeDuelCard
                 match={finalMatch}
+                quartersById={quartersById}
                 songsById={songsById}
                 onOpenBattle={onOpenBattle}
                 onToggleReveal={onToggleMatchReveal}
@@ -625,6 +587,7 @@ function ChristmasTreeBracket({
               <TreeDuelCard
                 key={match.id}
                 match={match}
+                quartersById={quartersById}
                 songsById={songsById}
                 onOpenBattle={onOpenBattle}
                 onToggleReveal={onToggleMatchReveal}
@@ -634,43 +597,51 @@ function ChristmasTreeBracket({
         </div>
 
         {/* Conector ascendente y Base Cuartos */}
-        <div
-          className={`tree-up-connector tree-up-connector--semis ${
-            anyQuarterCompleted ? 'tree-up-connector--active' : ''
-          }`}
-          aria-hidden="true"
-        >
+        <div className={quartersConnectorClass} aria-hidden="true">
           <div className="tree-up-connector__pair-branches">
             <div className="tree-up-connector__branch">
               <span className="tree-up-connector__stem" />
               <span className="tree-up-connector__pill">{leftBranchLabel}</span>
-              <span className="tree-up-connector__bar" />
-              <div className="tree-up-connector__legs">
-                <span className="tree-up-connector__leg" />
-                <span className="tree-up-connector__leg" />
-              </div>
+              {leftPlayable.length > 1 ? (
+                <>
+                  <span className="tree-up-connector__bar" />
+                  <div className="tree-up-connector__legs">
+                    <span className="tree-up-connector__leg" />
+                    <span className="tree-up-connector__leg" />
+                  </div>
+                </>
+              ) : (
+                <span className="tree-up-connector__stem" />
+              )}
             </div>
 
             <div className="tree-up-connector__branch">
               <span className="tree-up-connector__stem" />
               <span className="tree-up-connector__pill">{rightBranchLabel}</span>
-              <span className="tree-up-connector__bar" />
-              <div className="tree-up-connector__legs">
-                <span className="tree-up-connector__leg" />
-                <span className="tree-up-connector__leg" />
-              </div>
+              {rightPlayable.length > 1 ? (
+                <>
+                  <span className="tree-up-connector__bar" />
+                  <div className="tree-up-connector__legs">
+                    <span className="tree-up-connector__leg" />
+                    <span className="tree-up-connector__leg" />
+                  </div>
+                </>
+              ) : (
+                <span className="tree-up-connector__stem" />
+              )}
             </div>
           </div>
         </div>
 
-        {/* 4. BASE — CUARTOS DE FINAL (CRUCES + PASES DIRECTOS POR ESTRELLA MÁGICA) */}
+        {/* 4. BASE — CUARTOS DE FINAL (SOLO CRUCES JUGABLES; LAS ESTRELLAS YA ESTÁN EN SEMIS) */}
         <div className="tree-tier tree-tier--quarters">
           <span className="tree-tier__label">{quartersTierLabel}</span>
-          <div className="tree-tier__grid tree-tier__grid--quarters">
-            {quarters.map((match) => (
+          <div className={quartersGridClass}>
+            {playableQuarters.map((match) => (
               <TreeDuelCard
                 key={match.id}
                 match={match}
+                quartersById={quartersById}
                 songsById={songsById}
                 onOpenBattle={onOpenBattle}
                 onToggleReveal={onToggleMatchReveal}

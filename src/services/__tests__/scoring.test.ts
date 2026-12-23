@@ -127,20 +127,24 @@ describe('Magic Star distributed Semifinal placement', () => {
     expect(getMatch('cua-3').status).toBe('completed');
     expect(getMatch('cua-3').winnerId).toBe('song-13');
 
-    // Stars are already placed in opposite Semifinals!
+    // Stars are already placed and immediately revealed in opposite Semifinals!
     expect(getMatch('sem-1').songAId).toBe('song-12');
     expect(getMatch('sem-1').songBId).toBeNull();
     expect(getMatch('sem-1').status).toBe('pending');
+    expect(getMatch('sem-1').revealed).toBe(true);
     expect(getMatch('sem-2').songAId).toBe('song-13');
     expect(getMatch('sem-2').songBId).toBeNull();
     expect(getMatch('sem-2').status).toBe('pending');
+    expect(getMatch('sem-2').revealed).toBe(true);
 
-    // Remaining 2 Quarterfinals are playable 1vs1 duels with the top 4 regular songs
+    // Remaining 2 Quarterfinals are playable 1vs1 duels numbered #1 and #2 with the top 4 regular songs
     const cua2 = getMatch('cua-2');
     const cua4 = getMatch('cua-4');
     expect(cua2.isBye).toBe(false);
+    expect(cua2.matchNumber).toBe(1);
     expect(cua2.status).toBe('ready');
     expect(cua4.isBye).toBe(false);
+    expect(cua4.matchNumber).toBe(2);
     expect(cua4.status).toBe('ready');
     expect(new Set([cua2.songAId, cua2.songBId, cua4.songAId, cua4.songBId])).toEqual(
       new Set(['song-01', 'song-02', 'song-03', 'song-04']),

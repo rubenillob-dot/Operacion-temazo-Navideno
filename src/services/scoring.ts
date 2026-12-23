@@ -211,6 +211,7 @@ export function createMainBracketMatches(
     const regularIds = qualifiedIds.filter((id) => !starSet.has(id));
     const regularPool = shuffle ? shuffleIds(regularIds) : [...regularIds];
     let cursor = 0;
+    let playableNumber = 0;
 
     quarters = [0, 1, 2, 3].map((idx) => {
       const byeStarId = byeByQuarterIndex.get(idx);
@@ -220,7 +221,7 @@ export function createMainBracketMatches(
           bracket: 'main',
           round: 'cuartos',
           roundLabel: quartersLabel,
-          matchNumber: idx + 1,
+          matchNumber: 0,
           songAId: byeStarId,
           songBId: null,
           winnerId: byeStarId,
@@ -235,13 +236,14 @@ export function createMainBracketMatches(
       const songAId = regularPool[cursor] ?? null;
       const songBId = regularPool[cursor + 1] ?? null;
       cursor += 2;
+      playableNumber += 1;
 
       return {
         id: `cua-${idx + 1}`,
         bracket: 'main',
         round: 'cuartos',
         roundLabel: quartersLabel,
-        matchNumber: idx + 1,
+        matchNumber: playableNumber,
         songAId,
         songBId,
         winnerId: null,
@@ -271,6 +273,7 @@ export function createMainBracketMatches(
       winnerId: null,
       loserId: null,
       status: semi1SongA && semi1SongB ? 'ready' : 'pending',
+      revealed: Boolean(semi1SongA || semi1SongB),
       battleVotesA: 0,
       battleVotesB: 0,
     },
@@ -285,6 +288,7 @@ export function createMainBracketMatches(
       winnerId: null,
       loserId: null,
       status: semi2SongA && semi2SongB ? 'ready' : 'pending',
+      revealed: Boolean(semi2SongA || semi2SongB),
       battleVotesA: 0,
       battleVotesB: 0,
     },
