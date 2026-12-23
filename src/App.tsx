@@ -10,7 +10,6 @@ import { CreditsSection } from './components/CreditsSection';
 import { EmpecemosBanner } from './components/EmpecemosBanner';
 import { FinalPhaseSection } from './components/FinalPhaseSection';
 import { Header } from './components/Header';
-import { InstructionsSection } from './components/InstructionsSection';
 import { LyricsModal } from './components/LyricsModal';
 import { RulesSection } from './components/RulesSection';
 import { SocialFloatingBar } from './components/SocialFloatingBar';
@@ -251,16 +250,13 @@ export function App() {
             onResetGala={handleResetGala}
           />
 
-          {/* 2. Cómo participar y requisitos de las canciones (SUNO AI, máx. 2 min 30 s, Discord) */}
-          <InstructionsSection />
-
-          {/* 3. Normas de la gala, sistema 60/40 y guía de la Estrella Mágica */}
+          {/* 2. Normas de la gala, sistema 60/40 y guía de la Estrella Mágica */}
           <RulesSection />
 
-          {/* 4. Transición "EMPECEMOS" justo antes del concurso */}
+          {/* 3. Transición "EMPECEMOS" justo antes del concurso */}
           <EmpecemosBanner />
 
-          {/* 5. Grid de 13 Canciones (Regalos de Adviento) */}
+          {/* 4. Grid de 13 Canciones (Regalos de Adviento) */}
           <SongsGrid
             songs={gala.songs}
             paseDeOroCount={gala.paseDeOroCount}
@@ -278,7 +274,7 @@ export function App() {
             onStartTwitchVote={handleStartSongTwitchVote}
           />
 
-          {/* 6. Fase Final (Duelos bajo el Muérdago) */}
+          {/* 5. Fase Final (Duelos bajo el Muérdago) */}
           <FinalPhaseSection
             finalPhaseStarted={gala.finalPhaseStarted}
             mainMatches={gala.mainMatches}
@@ -294,7 +290,7 @@ export function App() {
             onOpenBattle={(match) => setBattleMatchId(match.id)}
           />
 
-          {/* 7. Créditos de la gala */}
+          {/* 6. Créditos de la gala */}
           <CreditsSection />
         </main>
       </div>
