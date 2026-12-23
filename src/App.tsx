@@ -238,7 +238,7 @@ export function App() {
     setCoverModalSongId(null);
     setBattleMatchId(null);
     gala.resetGala();
-    showToast('Gala reiniciada: los 12 Regalos de Adviento vuelven a estar envueltos.');
+    showToast('Gala reiniciada: los 13 Regalos de Adviento vuelven a estar envueltos.');
   }, [gala, showToast, voting]);
 
   const activeAriSong = ariModalSongId ? gala.songsById[ariModalSongId] ?? null : null;
@@ -283,7 +283,7 @@ export function App() {
           {/* 4. Transición "EMPECEMOS" justo antes del concurso */}
           <EmpecemosBanner />
 
-          {/* 5. Grid de 12 Canciones (Regalos de Adviento) */}
+          {/* 5. Grid de 13 Canciones (Regalos de Adviento) */}
           <SongsGrid
             songs={gala.songs}
             paseDeOroCount={gala.paseDeOroCount}

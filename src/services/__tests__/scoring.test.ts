@@ -13,7 +13,7 @@ import {
 
 function buildScoredCatalog(overrides: Partial<Record<number, Partial<GalaSong>>> = {}): GalaSong[] {
   return createInitialSongs().map((song) => {
-    const baseScore = Number(((13 - song.numero) * 0.7).toFixed(1)); // 8.4 down to 0.7
+    const baseScore = Number(((14 - song.numero) * 0.7).toFixed(1)); // 9.1 down to 0.7
     return {
       ...song,
       notaAri: baseScore,
@@ -47,57 +47,57 @@ describe('calculateFinalScore (60% Ari + 40% Chat)', () => {
   });
 });
 
-describe('rankSongsForFinalPhase & Copa Villancico routing (12 songs)', () => {
-  it('qualifies the top 8 songs by score and routes the remaining 4 to Copa Villancico', () => {
+describe('rankSongsForFinalPhase & Copa Villancico routing (13 songs)', () => {
+  it('qualifies the top 8 songs by score and routes the remaining 5 to eliminated (top 4 to Copa Villancico)', () => {
     const songs = buildScoredCatalog();
     const { qualified, eliminated } = rankSongsForFinalPhase(songs);
 
     expect(qualified).toHaveLength(8);
-    expect(eliminated).toHaveLength(4);
+    expect(eliminated).toHaveLength(5);
     expect(qualified.map((s) => s.numero)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
-    expect(eliminated.map((s) => s.numero)).toEqual([9, 10, 11, 12]);
+    expect(eliminated.map((s) => s.numero)).toEqual([9, 10, 11, 12, 13]);
   });
 
   it('prioritizes up to 2 unscored Magic Star songs and reserves Quarterfinal slots for top regular songs', () => {
     const songs = buildScoredCatalog({
-      11: { notaAri: null, notaChat: null, paseDeOro: true },
       12: { notaAri: null, notaChat: null, paseDeOro: true },
+      13: { notaAri: null, notaChat: null, paseDeOro: true },
     });
 
     const { qualified, eliminated } = rankSongsForFinalPhase(songs);
 
     // 2 Magic Stars (direct to Semis) + 4 regular songs (2 Quarterfinal duels) = 6 qualified
     expect(qualified).toHaveLength(6);
-    expect(eliminated).toHaveLength(6);
-    expect(qualified.slice(0, 2).map((s) => s.numero)).toEqual([11, 12]);
-    expect(qualified.map((s) => s.numero)).toEqual([11, 12, 1, 2, 3, 4]);
-    expect(eliminated.map((s) => s.numero)).toEqual([5, 6, 7, 8, 9, 10]);
+    expect(eliminated).toHaveLength(7);
+    expect(qualified.slice(0, 2).map((s) => s.numero)).toEqual([12, 13]);
+    expect(qualified.map((s) => s.numero)).toEqual([12, 13, 1, 2, 3, 4]);
+    expect(eliminated.map((s) => s.numero)).toEqual([5, 6, 7, 8, 9, 10, 11]);
   });
 
   it('caps Magic Star direct-to-semis priority at 2 even if more songs have paseDeOro', () => {
     const songs = buildScoredCatalog({
-      9: { notaAri: null, notaChat: null, paseDeOro: true },
       10: { notaAri: null, notaChat: null, paseDeOro: true },
       11: { notaAri: null, notaChat: null, paseDeOro: true },
       12: { notaAri: null, notaChat: null, paseDeOro: true },
+      13: { notaAri: null, notaChat: null, paseDeOro: true },
     });
 
     const { qualified, eliminated } = rankSongsForFinalPhase(songs);
     expect(qualified).toHaveLength(6);
-    expect(eliminated).toHaveLength(6);
-    // First 2 stars by deterministic tie-break (#9, #10) take the 2 Magic Star spots; top 4 regular (#1..#4) take Quarterfinals
-    expect(qualified.map((s) => s.numero)).toEqual([9, 10, 1, 2, 3, 4]);
+    expect(eliminated).toHaveLength(7);
+    // First 2 stars by deterministic tie-break (#10, #11) take the 2 Magic Star spots; top 4 regular (#1..#4) take Quarterfinals
+    expect(qualified.map((s) => s.numero)).toEqual([10, 11, 1, 2, 3, 4]);
   });
 
   it('handles 1 Magic Star by qualifying 7 songs (1 direct to Semi + 6 in 3 Quarterfinal duels)', () => {
     const songs = buildScoredCatalog({
-      12: { notaAri: null, notaChat: null, paseDeOro: true },
+      13: { notaAri: null, notaChat: null, paseDeOro: true },
     });
 
     const { qualified, eliminated } = rankSongsForFinalPhase(songs);
     expect(qualified).toHaveLength(7);
-    expect(eliminated).toHaveLength(5);
-    expect(qualified.map((s) => s.numero)).toEqual([12, 1, 2, 3, 4, 5, 6]);
+    expect(eliminated).toHaveLength(6);
+    expect(qualified.map((s) => s.numero)).toEqual([13, 1, 2, 3, 4, 5, 6]);
   });
 });
 
@@ -166,7 +166,7 @@ describe('Magic Star distributed Semifinal placement', () => {
 });
 
 describe('Bracket generation, propagation, downstream reset, and podium', () => {
-  it('creates 10 matches (7 main + 3 Copa Villancico) with all 12 songs placed', () => {
+  it('creates 10 matches (7 main + 3 Copa Villancico) with top 8 main and top 4 eliminated placed', () => {
     const songs = buildScoredCatalog();
     const { qualified, eliminated } = rankSongsForFinalPhase(songs);
     const qualifiedIds = qualified.map((s) => s.id);
@@ -188,7 +188,7 @@ describe('Bracket generation, propagation, downstream reset, and podium', () => 
       .flatMap((m) => [m.songAId, m.songBId]);
 
     expect(new Set(mainQuarterIds)).toEqual(new Set(qualifiedIds));
-    expect(new Set(copaSemiIds)).toEqual(new Set(eliminatedIds));
+    expect(new Set(copaSemiIds)).toEqual(new Set(eliminatedIds.slice(0, 4)));
   });
 
   it('propagates winners from Cuartos -> Semis -> Final -> Champion and resets downstream on winner change', () => {
@@ -288,13 +288,13 @@ describe('Bracket generation, propagation, downstream reset, and podium', () => 
   });
 });
 
-describe('Initial 12-song catalog integrity', () => {
-  it('returns 12 hidden songs with valid relative cover & audio paths and isolated clones', () => {
+describe('Initial 13-song catalog integrity', () => {
+  it('returns 13 hidden songs with valid relative cover & audio paths and isolated clones', () => {
     const songsA = createInitialSongs();
     const songsB = createInitialSongs();
 
-    expect(INITIAL_SONGS).toHaveLength(12);
-    expect(songsA).toHaveLength(12);
+    expect(INITIAL_SONGS).toHaveLength(13);
+    expect(songsA).toHaveLength(13);
     expect(DEFAULT_HALL_OF_FAME).toHaveLength(3);
 
     songsA[0].notaAri = 9.5;
@@ -319,6 +319,6 @@ describe('Initial 12-song catalog integrity', () => {
       expect(song.pista.length).toBeGreaterThan(15);
     });
 
-    expect(new Set(songsB.map((song) => song.accent)).size).toBe(12);
+    expect(new Set(songsB.map((song) => song.accent)).size).toBe(13);
   });
 });

@@ -36,9 +36,9 @@ export const CreditsSection = memo(function CreditsSection() {
             <MessageSquare size={24} className="text-crimson" aria-hidden="true" />
             <span className="credit-card__role">Compositores y Organización</span>
             <h3 className="credit-card__name">Comunidad Discord &amp; Rubén</h3>
-            <span className="credit-card__handle">12 Regalos de Adviento</span>
+            <span className="credit-card__handle">13 Regalos de Adviento</span>
             <p className="credit-card__desc">
-              Autores de las 12 propuestas navideñas y moderación de Rubén en Discord encargados de
+              Autores de las 13 propuestas navideñas y moderación de Rubén en Discord encargados de
               dar vida al repertorio de la gala.
             </p>
           </article>

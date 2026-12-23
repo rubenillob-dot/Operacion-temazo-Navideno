@@ -96,14 +96,14 @@ export function compareSongsByScore(a: GalaSong, b: GalaSong): number {
 }
 
 /**
- * Clasifica las 12 canciones para la Fase Final:
+ * Clasifica las 13 canciones para la Fase Final:
  * - Hasta `MAX_MAGIC_STARS` (2) canciones con `paseDeOro === true` tienen prioridad absoluta,
  *   sin necesidad de tener puntuación, y pasan directamente a Semifinales saltándose Cuartos.
  * - Cada Estrella Mágica ocupa 1 de las 4 ramas de Cuartos (como pase directo), dejando
  *   `(4 - estrellas) * 2` plazas de Cuartos para las mejores canciones puntuadas:
- *   - 0 estrellas -> 8 clasificadas (4 cruces de Cuartos) y 4 a Copa Villancico
- *   - 1 estrella  -> 7 clasificadas (1 directa a Semis + 6 en 3 cruces de Cuartos) y 5 eliminadas (top 4 a Copa Villancico)
- *   - 2 estrellas -> 6 clasificadas (2 directas distribuidas en Semis + 4 en 2 cruces de Cuartos) y 6 eliminadas (top 4 a Copa Villancico)
+ *   - 0 estrellas -> 8 clasificadas (4 cruces de Cuartos) y 5 eliminadas (top 4 a Copa Villancico)
+ *   - 1 estrella  -> 7 clasificadas (1 directa a Semis + 6 en 3 cruces de Cuartos) y 6 eliminadas (top 4 a Copa Villancico)
+ *   - 2 estrellas -> 6 clasificadas (2 directas distribuidas en Semis + 4 en 2 cruces de Cuartos) y 7 eliminadas (top 4 a Copa Villancico)
  * - Las canciones restantes pasan a `eliminated` (las 4 mejores disputan la **Copa Villancico**).
  */
 export function rankSongsForFinalPhase(songs: GalaSong[]): {
@@ -334,7 +334,7 @@ export function createMainBracketMatches(
 /**
  * Crea los 3 duelos del cuadro de consolación **Copa Villancico · Árbol de los Duendes**
  * (Semifinales Duendes -> Final Villancico) con las 4 mejores canciones no clasificadas
- * al cuadro principal (perfecto para un concurso de 12 participantes: 8 + 4).
+ * al cuadro principal.
  */
 export function createConsolationBracketMatches(
   eliminatedIds: string[],
@@ -389,7 +389,7 @@ export function createConsolationBracketMatches(
 }
 
 /**
- * Crea los 10 duelos de la Fase Final (edición de 12 participantes):
+ * Crea los 10 duelos de la Fase Final (edición de 13 participantes):
  * - 7 nodos del cuadro principal (`cua-1..cua-4`, `sem-1..sem-2`, `fin-1`)
  * - 3 duelos de consolación **Copa Villancico** con los 4 mejores eliminados (`copa-sem-1..copa-fin-1`).
  */

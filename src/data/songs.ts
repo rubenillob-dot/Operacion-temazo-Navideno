@@ -2,11 +2,11 @@ import type { GalaSong, OrnamentKind, PodiumEntry, SongAccent } from '../types/g
 
 /**
  * ============================================================================
- *  OPERACIÓN TEMAZO: EDICIÓN NAVIDAD — CATÁLOGO DE 12 TEMAZOS (SUNO AI)
+ *  OPERACIÓN TEMAZO: EDICIÓN NAVIDAD — CATÁLOGO DE 13 TEMAZOS (SUNO AI)
  * ============================================================================
  *  Guía rápida para editar antes del directo de ImArixu:
  *   1. Cambia `titulo`, `autor`, `genero`, `estiloNavideno` y `pista`.
- *   2. Coloca tus audios en `public/assets/musica/cancion-01.mp3` .. `cancion-12.mp3`.
+ *   2. Coloca tus audios en `public/assets/musica/cancion-01.mp3` .. `cancion-13.mp3`.
  *   3. Coloca tus portadas en `public/assets/imagen/cover-01.svg` (o `.png`/`.jpg`/`.webp`).
  *   4. Pega la letra completa en `letra` (se mantiene oculta hasta abrir el modal).
  * ============================================================================
@@ -446,84 +446,57 @@ Que se escuche por todas partes,
   },
   {
     numero: 9,
-    titulo: 'Mazapán y Metal Sinfónico',
-    autor: '@DobleBomboNoel',
-    genero: 'Power Metal Navideño · SUNO AI',
-    estiloNavideno: 'Épico de Batalla',
-    pista: 'Doble bombo a toda velocidad y un coro operístico defendiendo la bandeja de dulces hasta el final.',
-    letra: `[Verso 1]
-¡Alzad las bandejas bajo la tormenta gris,
-el invierno llama con rugido de desliz!
-Espadas de canela y escudos de cristal,
-esta noche se decide el reino invernal.
+    titulo: 'Bendita mi Navidad',
+    autor: '@Kirkified',
+    caratula: './assets/imagen/cover-09.webp',
+    genero: 'Temazo Navideño · SUNO AI',
+    estiloNavideno: 'Patio y Compás',
+    pista: 'Guitarra, cajón, panderetas y palmas en un patio iluminado celebrando una Nochebuena en familia.',
+    letra: `Letra pendiente de añadir.
 
-[Estribillo]
-¡Mazapán y metal sinfónico en el huracán!
-Cantan las montañas con fuerza de titán.
-Fuego en la chimenea, gloria en el altar,
-¡ningún Grinch del mundo nos podrá frenar!
-
-[Verso 2]
-Cabalgan los renos sobre nubes de trueno,
-el coro del chat resuena sereno.
-Con un agudo eterno llega el amanecer,
-¡la épica navideña vuelve a vencer!`,
+En cuanto se incluya la letra oficial de "Bendita mi Navidad" aparecerá aquí lista para el directo.`,
   },
   {
     numero: 10,
-    titulo: 'Villancico en 8-Bits',
-    autor: '@PixelPinguino',
-    genero: 'Chiptune Arcade · SUNO AI',
-    estiloNavideno: 'Retro Gamer',
-    pista: 'Suena como desbloquear un nivel secreto de nieve en una consola clásica de los noventa.',
-    letra: `[Verso 1]
-Inserta una moneda de chocolate ya,
-el nivel de invierno acaba de empezar.
-Salta los muñecos, recoge el bastón,
-sube cien puntos en cada canción.
+    titulo: 'En el portal de Arixu',
+    autor: '@Ferdinang',
+    caratula: './assets/imagen/cover-10.webp',
+    genero: 'Temazo Navideño · SUNO AI',
+    estiloNavideno: 'Belén Gamer',
+    pista: 'Un portal de Belén con mandos de Twitch, mods angelicales, Fortnite, GTA VI y Arixu bajo la estrella.',
+    letra: `Letra pendiente de añadir.
 
-[Estribillo]
-¡Villancico en ocho bits, pulsa Start sin dudar!
-Vidas infinitas para celebrar.
-Beeps y campanas en perfecta unión,
-¡jefe final vencido con ilusión!
-
-[Verso 2]
-Cofres con lazos brillantes al pasar,
-trineos pixelados listos para volar.
-Guarda la partida en el corazón,
-¡que esta Navidad es puntuación récord hoy!`,
+En cuanto se incluya la letra oficial de "En el portal de Arixu" aparecerá aquí lista para el directo.`,
   },
   {
     numero: 11,
-    titulo: 'Bossa Nova Bajo el Muérdago',
-    autor: '@BrisaDePino',
-    genero: 'Bossa Nova Invernal · SUNO AI',
-    estiloNavideno: 'Elegante y Cálido',
-    pista: 'Guitarra española sedosa, escobillas suaves y el ambiente de una cena a la luz de las velas.',
-    letra: `[Verso 1]
-Suena una guitarra suave en el rincón,
-el árbol parpadea al ritmo del corazón.
-Una copa brinda por lo que vendrá,
-mientras cae despacio la tranquilidad.
+    titulo: 'El villancico de Arixu',
+    autor: '@Neus',
+    caratula: './assets/imagen/cover-11.png',
+    genero: 'Temazo Navideño · SUNO AI',
+    estiloNavideno: 'Directo Navideño',
+    pista: 'Setup navideño con gorro de Papá Noel, jersey de reno, árbol iluminado y código Arixu listo para el directo.',
+    letra: `Letra pendiente de añadir.
 
-[Estribillo]
-Bossa nova bajo el muérdago de diciembre,
-notas de terciopelo que el alma enciende.
-Sin ruido ni prisa, solo tu sonrisa,
-como una postal que el invierno improvisa.
-
-[Verso 2]
-El perfume a pino abraza el salón,
-cada acorde pinta una nueva ilusión.
-Qué bonita pausa antes de brindar,
-con esta cadencia hecha para amar.`,
+En cuanto se incluya la letra oficial de "El villancico de Arixu" aparecerá aquí lista para el directo.`,
   },
   {
     numero: 12,
+    titulo: 'La magia vuelve en Navidad con Ari',
+    autor: '@Jesulito',
+    caratula: './assets/imagen/cover-12.webp',
+    genero: 'Temazo Navideño · SUNO AI',
+    estiloNavideno: 'Magia Invernal',
+    pista: 'Pueblo nevado iluminado bajo un cielo estrellado con campanas doradas deseando una feliz Navidad a Ari.',
+    letra: `Letra pendiente de añadir.
+
+En cuanto se incluya la letra oficial de "La magia vuelve en Navidad con Ari" aparecerá aquí lista para el directo.`,
+  },
+  {
+    numero: 13,
     titulo: 'Mazapán y Ban',
     autor: '@Rubenillo',
-    caratula: './assets/imagen/cover-12.png',
+    caratula: './assets/imagen/cover-13.png',
     genero: 'Temazo Navideño · SUNO AI',
     estiloNavideno: 'Gran Cierre de la Gala',
     pista: 'Mazapanes, turrón y caos navideño en el chat para cerrar la gala por todo lo alto.',
@@ -593,7 +566,7 @@ export const INITIAL_SONGS: GalaSong[] = RAW_SONGS.map((seed) => {
 });
 
 /**
- * Devuelve una copia limpia de las 12 canciones navideñas iniciales
+ * Devuelve una copia limpia de las 13 canciones navideñas iniciales
  * (todas en revealStage: 0 y sin puntuaciones) para inicializar o reiniciar la gala.
  */
 export function createInitialSongs(): GalaSong[] {
