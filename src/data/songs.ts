@@ -558,9 +558,57 @@ Con cascabeles y zambomba,
     genero: 'Temazo Navideño · SUNO AI',
     estiloNavideno: 'Directo Navideño',
     pista: 'Setup navideño con gorro de Papá Noel, jersey de reno, árbol iluminado y código Arixu listo para el directo.',
-    letra: `Letra pendiente de añadir.
+    letra: `Din, don, dan, ya llegó Navidad,
+las luces se encienden, comienza a sonar.
+Prepara el chat, que empieza la función,
+¡Arixu está en directo, que suba la emoción!
 
-En cuanto se incluya la letra oficial de "El villancico de Arixu" aparecerá aquí lista para el directo.`,
+Ya llegó diciembre, qué felicidad,
+Arixu nos reúne una tarde más.
+Con risas y partidas, empieza el festival,
+en este rinconcito no hay nadie igual.
+La pantalla se ilumina, se escucha una canción,
+el chat está preparado, comienza la diversión.
+Que suenen las campanas, que retumbe el salón,
+¡hoy baila toda Twitch al ritmo de esta canción!
+
+Laura en TikTok tiene ideas sin final,
+con sus grandes ocurrencias hace al canal especial.
+Noopo está pendiente, siempre atento al chat,
+las veinticuatro horas, ¡no se le escapa na'!
+Rubén con sus webs demuestra su talento,
+y Neus siempre está dispuesta en cualquier momento.
+Cuatro grandes compañeros, cada uno con su don,
+que ayudan a que brille esta gran transmisión.
+
+Ay, Arixu, Arixu, reina del canal,
+esta Navidad contigo es mucho más especial.
+Ay, Arixu, Arixu, vamos a bailar,
+que toda tu familia te viene a acompañar.
+Din, don, dan, que suene el tambor,
+que en este canal sobra el buen humor.
+Din, don, dan, que empiece el fiestón,
+¡Arixu es el regalo de esta celebración!
+
+Los VIP con sus coronas vienen a desfilar,
+y los que piden su VIP no paran de insistir.
+Los spammers con sus emotes no dejan de escribir,
+¡hay tanto movimiento que no se puede ni leer allí!
+
+Súbelo, súbelo, que empiece el meneo,
+que hasta Papá Noel quiere entrar al sorteo.
+Muévelo, muévelo, que suene el bajo,
+¡que en el canal de Arixu nadie se queda abajo!
+
+Ay, Arixu, Arixu, reina del canal,
+que nunca se termine esta amistad tan especial.
+Entre risas y locuras, partidas y emoción,
+¡nos has regalado una segunda familia y un montón de ilusión!
+
+Din, don, dan, ya se acaba la canción,
+pero mañana por la tarde vuelve a abrirse la emisión.
+Que venga Papá Noel, que venga Navidad...
+¡QUE EN EL CANAL DE ARIXU HAY FIESTA HASTA EL FINAL! 🎅🎄❤`,
   },
   {
     numero: 12,
