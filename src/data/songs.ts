@@ -449,12 +449,54 @@ Que se escuche por todas partes,
     titulo: 'Bendita mi Navidad',
     autor: '@Kirkified',
     caratula: './assets/imagen/cover-09.webp',
-    genero: 'Temazo Navideño · SUNO AI',
+    genero: 'Villancico Flamenco · SUNO AI',
     estiloNavideno: 'Patio y Compás',
     pista: 'Guitarra, cajón, panderetas y palmas en un patio iluminado celebrando una Nochebuena en familia.',
-    letra: `Letra pendiente de añadir.
+    letra: `¡Ay, qué bonita está la noche,
+ay, qué bonito es celebrar!
+(Qué bonito es celebrar)
+Cuando se juntan los corazones
+para cantarle a la Navidad.
 
-En cuanto se incluya la letra oficial de "Bendita mi Navidad" aparecerá aquí lista para el directo.`,
+En mi casa hay una estrella
+que no se apaga jamás,
+es la luz de los que quiero,
+mi familia y mi hogar.
+Que repiquen las campanas,
+que se escuche por el cielo,
+que hoy no existen las distancias
+si nos une el mismo sueño.
+
+¡Ay, Navidad, Navidad,
+qué bonito es compartir!
+El amor sobre la mesa
+y mil motivos pa' vivir.
+Que suenen los panderos,
+que no pare la alegría,
+el mejor regalo del mundo
+es tenernos todavía.
+
+Una guitarra está sonando,
+mi gente empieza a cantar,
+y hasta las penas se marchan
+cuando llega Navidad.
+Que ningún niño esté solo,
+que haya pan en cada hogar,
+que donde falte una sonrisa
+la podamos regalar.
+
+¡Ay, Navidad, Navidad,
+qué bonito es compartir!
+El amor sobre la mesa
+y mil motivos pa' vivir.
+Que suenen los panderos,
+que repiquen de alegría,
+que viva toda mi gente
+y bendita Navidad.
+
+¡Qué bonita es mi Navidad!
+¡Ay, ay, ay, ay!
+Que nunca falte la felicidad.`,
   },
   {
     numero: 10,
