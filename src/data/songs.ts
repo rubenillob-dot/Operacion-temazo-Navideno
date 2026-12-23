@@ -461,12 +461,52 @@ En cuanto se incluya la letra oficial de "Bendita mi Navidad" aparecerá aquí l
     titulo: 'En el portal de Arixu',
     autor: '@Ferdinang',
     caratula: './assets/imagen/cover-10.webp',
-    genero: 'Temazo Navideño · SUNO AI',
+    genero: 'Villancico Tradicional · SUNO AI',
     estiloNavideno: 'Belén Gamer',
     pista: 'Un portal de Belén con mandos de Twitch, mods angelicales, Fortnite, GTA VI y Arixu bajo la estrella.',
-    letra: `Letra pendiente de añadir.
+    letra: `En el canal ha nacido
+una niña de ilusión,
+Arixu, la niña del directo,
+¡qué bonita es su emoción!
+GTA VI y Fortnite,
+José y María en su portal.
 
-En cuanto se incluya la letra oficial de "En el portal de Arixu" aparecerá aquí lista para el directo.`,
+¡Arixu, Arixu, qué linda Navidad!
+¡Arixu, Arixu, vamos a cantar!
+Con cascabeles y zambomba,
+¡Arixu, Arixu, Feliz Navidad!
+
+Como ángeles de la guarda,
+Neus, Noopo, Rubencillo y Nekrun
+cuidan el chat con su ban
+y su bondad, uno a uno.
+
+Por el camino de estrellas
+vienen Dani, Christian y Abito,
+tres Reyes de Oriente
+con regalos para la pequeñina.
+
+¡Arixu, Arixu, qué linda Navidad!
+¡Arixu, Arixu, vamos a cantar!
+Con cascabeles y zambomba,
+¡Arixu, Arixu, Feliz Navidad!
+
+La plebe, como los peces,
+beben y beben en el río.
+Piyu y Xeno, buey y mula,
+calentitos junto a ella,
+y Ferdinang, el pastorcico,
+con sus VIPs corderitos.
+
+¡Arixu, Arixu, qué linda Navidad!
+¡Arixu, Arixu, vamos a cantar!
+Con cascabeles y zambomba,
+¡Arixu, Arixu, Feliz Navidad!
+
+¡Feliz Navidad!
+¡Feliz Navidad!
+¡Feliz Navidad!
+¡Feliz Navidad!`,
   },
   {
     numero: 11,
