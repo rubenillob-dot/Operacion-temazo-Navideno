@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Operación Temazo: Edición Navidad — 16 Song Cards, Fase Final & Copa Villancico
+   Operación Temazo: Edición Navidad — Song Cards & Fase Final (Árbol del Muérdago)
    ========================================================================== */
 
 /* ==========================================================================
@@ -1770,14 +1770,6 @@
   border: 1px dashed var(--border-gold);
 }
 
-.fase-final-cta--copa {
-  background:
-    radial-gradient(circle at 50% 0%, rgba(34, 160, 107, 0.2), transparent 62%),
-    radial-gradient(circle at 50% 100%, rgba(244, 213, 141, 0.1), transparent 60%),
-    rgba(6, 18, 17, 0.74);
-  border-color: rgba(121, 235, 185, 0.45);
-}
-
 .btn-start-final {
   display: inline-flex;
   align-items: center;
@@ -1799,15 +1791,6 @@
     opacity var(--duration-fast) ease;
 }
 
-.btn-start-copa {
-  background: linear-gradient(135deg, #22a06b 0%, #167a52 46%, #d9a94e 100%);
-  border-color: rgba(168, 250, 212, 0.7);
-  box-shadow:
-    0 0 0 1px rgba(121, 235, 185, 0.42),
-    0 0 32px rgba(34, 160, 107, 0.28),
-    0 20px 46px rgba(2, 7, 12, 0.64);
-}
-
 .btn-start-final:hover:not(:disabled) {
   transform: translateY(-3px) scale(1.02);
 }
@@ -1817,7 +1800,7 @@
 }
 
 /* ==========================================================================
-   8B. Árboles de Navidad Ascendentes (.christmas-tree) — Muérdago y Duendes
+   8B. Árbol de Navidad Ascendente (.christmas-tree) — Árbol del Muérdago
    Base Cuartos (4) ↑ Semifinales (2) ↑ La Copa (1) ↑ Estrella + Tronco
    Simétrico, 60 FPS GPU-only, contraste nítido y cero desbordamiento
    ========================================================================== */
@@ -1858,29 +1841,6 @@
     var(--shadow-inset-light);
 }
 
-.christmas-tree--duendes {
-  --tree-accent: #79ebb9;
-  --tree-accent-strong: #b4f7d9;
-  --tree-accent-soft: rgba(34, 160, 107, 0.18);
-  --tree-accent-border: rgba(121, 235, 185, 0.5);
-  --tree-line: rgba(121, 235, 185, 0.38);
-  --tree-line-active: rgba(121, 235, 185, 0.88);
-  --tree-trim: rgba(230, 57, 86, 0.58);
-  --tree-winner-grad: linear-gradient(
-    95deg,
-    rgba(34, 160, 107, 0.28) 0%,
-    rgba(244, 213, 141, 0.15) 62%,
-    rgba(7, 19, 22, 0.94) 100%
-  );
-  --tree-star-halo: rgba(121, 235, 185, 0.34);
-
-  border-color: rgba(121, 235, 185, 0.38);
-  box-shadow:
-    0 0 0 1px rgba(34, 160, 107, 0.2),
-    var(--shadow-emerald),
-    var(--shadow-inset-light);
-}
-
 /* Ilustración SVG del árbol + velo de contraste */
 .christmas-tree__bg {
   position: absolute;
@@ -1911,21 +1871,6 @@
       rgba(4, 12, 18, 0.24) 0%,
       rgba(4, 10, 16, 0.56) 72%,
       rgba(3, 8, 13, 0.82) 100%
-    );
-}
-
-.christmas-tree--duendes .christmas-tree__scrim {
-  background:
-    radial-gradient(
-      ellipse 72% 46% at 50% 8%,
-      rgba(121, 235, 185, 0.09),
-      transparent 62%
-    ),
-    radial-gradient(
-      ellipse 86% 78% at 50% 52%,
-      rgba(4, 14, 16, 0.24) 0%,
-      rgba(4, 12, 15, 0.54) 72%,
-      rgba(3, 9, 13, 0.82) 100%
     );
 }
 
@@ -2084,17 +2029,6 @@
   box-shadow: var(--shadow-gold-strong), var(--shadow-inset-light);
 }
 
-.christmas-tree--duendes .tree-star-summit__card--crowned {
-  border-color: rgba(121, 235, 185, 0.78);
-  background:
-    radial-gradient(circle at 50% 0%, rgba(121, 235, 185, 0.24), transparent 66%),
-    linear-gradient(180deg, rgba(16, 48, 36, 0.9), rgba(7, 17, 24, 0.96));
-  box-shadow:
-    0 0 0 1px rgba(121, 235, 185, 0.48),
-    0 0 34px rgba(34, 160, 107, 0.26),
-    var(--shadow-lg);
-}
-
 .tree-star-summit__badge {
   display: inline-flex;
   align-items: center;
@@ -2250,10 +2184,6 @@
   background: rgba(8, 22, 26, 0.94);
   color: var(--tree-accent-strong);
   box-shadow: 0 0 14px rgba(244, 213, 141, 0.14);
-}
-
-.christmas-tree--duendes .tree-up-connector--active .tree-up-connector__pill {
-  box-shadow: 0 0 14px rgba(121, 235, 185, 0.16);
 }
 
 /* 3. NIVELES PIRAMIDALES DEL ÁRBOL (.tree-tier) */
@@ -2485,14 +2415,6 @@
   border-color: var(--border-gold-strong);
   padding: 1rem 1.1rem;
   box-shadow: var(--shadow-gold), var(--shadow-inset-light);
-}
-
-.christmas-tree--duendes .tree-duel--final {
-  border-color: rgba(121, 235, 185, 0.72);
-  box-shadow:
-    0 0 0 1px rgba(121, 235, 185, 0.34),
-    var(--shadow-emerald),
-    var(--shadow-inset-light);
 }
 
 .tree-duel__head {
@@ -2762,11 +2684,6 @@
   box-shadow: 0 3px 10px rgba(244, 213, 141, 0.24);
 }
 
-.christmas-tree--duendes .tree-badge--winner {
-  background: linear-gradient(135deg, #8bf0c3, #f4d58d);
-  color: #05140e;
-}
-
 .tree-badge--eliminated {
   background: rgba(148, 27, 49, 0.38);
   border: 1px solid rgba(217, 45, 75, 0.58);
@@ -2831,12 +2748,6 @@
   border-radius: 3px 3px 0 0;
 }
 
-.christmas-tree--duendes .tree-trunk::before {
-  background: linear-gradient(90deg, #25130a 0%, #522d1a 48%, #221109 100%);
-  border-left-color: rgba(121, 235, 185, 0.28);
-  border-right-color: rgba(121, 235, 185, 0.28);
-}
-
 .tree-trunk__plaque {
   position: relative;
   width: 100%;
@@ -2863,26 +2774,6 @@
   inset: 4px;
   border-radius: calc(var(--radius-lg) - 4px);
   border: 1px solid rgba(217, 45, 75, 0.34);
-  pointer-events: none;
-}
-
-/* Tronco cálido cedro-pino + detalle caramelo/esmeralda para los Duendes */
-.christmas-tree--duendes .tree-trunk__plaque {
-  background:
-    linear-gradient(180deg, rgba(78, 43, 25, 0.94) 0%, rgba(42, 21, 12, 0.96) 100%);
-  border-color: rgba(121, 235, 185, 0.52);
-  box-shadow:
-    inset 0 1px 0 rgba(206, 255, 232, 0.2),
-    inset 0 -4px 12px rgba(14, 6, 3, 0.52),
-    0 12px 28px rgba(2, 9, 12, 0.62);
-}
-
-.christmas-tree--duendes .tree-trunk__plaque::after {
-  content: '';
-  position: absolute;
-  inset: 4px;
-  border-radius: calc(var(--radius-lg) - 4px);
-  border: 1px dashed rgba(230, 57, 86, 0.44);
   pointer-events: none;
 }
 
@@ -2927,83 +2818,7 @@
 }
 
 /* ==========================================================================
-   9. Copa Villancico · Torneo de los Duendes (.consolation-section)
-   Estética festiva esmeralda · caramelo rojo/blanco · oro navideño
-   ========================================================================== */
-
-.consolation-section {
-  position: relative;
-  padding: clamp(1.75rem, 4vw, 3rem);
-  border-radius: var(--radius-xl);
-  background:
-    radial-gradient(circle at 0% 0%, rgba(34, 160, 107, 0.2), transparent 46%),
-    radial-gradient(circle at 100% 0%, rgba(230, 57, 86, 0.18), transparent 46%),
-    radial-gradient(circle at 50% 100%, rgba(244, 213, 141, 0.12), transparent 54%),
-    linear-gradient(180deg, rgba(10, 34, 26, 0.8), rgba(10, 16, 22, 0.94));
-  border: 1px solid rgba(121, 235, 185, 0.42);
-  box-shadow: var(--shadow-emerald), var(--shadow-inset-light);
-}
-
-.consolation-eliminated-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 0.75rem;
-  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
-}
-
-.consolation-eliminated-item {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.65rem 0.85rem;
-  border-radius: var(--radius-md);
-  background: rgba(6, 20, 18, 0.84);
-  border: 1px solid rgba(121, 235, 185, 0.26);
-  border-left: 3px solid rgba(230, 57, 86, 0.62);
-}
-
-.consolation-eliminated-item__rank {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: #fff6ec;
-  padding: 0.18rem 0.48rem;
-  border-radius: var(--radius-xs);
-  background: linear-gradient(135deg, rgba(230, 57, 86, 0.78), rgba(168, 29, 55, 0.88));
-  border: 1px solid rgba(255, 246, 236, 0.34);
-  flex-shrink: 0;
-}
-
-.consolation-eliminated-item__info {
-  flex: 1;
-  min-width: 0;
-}
-
-.consolation-eliminated-item__title {
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--text-ivory);
-  line-height: 1.28;
-  overflow-wrap: anywhere;
-}
-
-.consolation-eliminated-item__author {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  overflow-wrap: anywhere;
-}
-
-.consolation-eliminated-item__score {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: #8bf0c3;
-  flex-shrink: 0;
-}
-
-/* ==========================================================================
-   10. Responsive Breakpoints (16 Song Cards & Árboles sin overflow horizontal)
+   9. Responsive Breakpoints (Song Cards & Árbol del Muérdago sin overflow)
    ========================================================================== */
 
 @media (max-width: 1139px) {

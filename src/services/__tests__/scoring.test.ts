@@ -6,7 +6,7 @@ import {
   calculateFinalScore,
   calculatePartialFinalScore,
   calculateStrictFinalScore,
-  createBracketMatches,
+  createMainBracketMatches,
   derivePodium,
   rankSongsForFinalPhase,
 } from '../scoring';
@@ -47,18 +47,8 @@ describe('calculateFinalScore (60% Ari + 40% Chat)', () => {
   });
 });
 
-describe('rankSongsForFinalPhase & Copa Villancico routing (13 songs)', () => {
-  it('qualifies the top 8 songs by score and routes the remaining 5 to eliminated (top 4 to Copa Villancico)', () => {
-    const songs = buildScoredCatalog();
-    const { qualified, eliminated } = rankSongsForFinalPhase(songs);
-
-    expect(qualified).toHaveLength(8);
-    expect(eliminated).toHaveLength(5);
-    expect(qualified.map((s) => s.numero)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
-    expect(eliminated.map((s) => s.numero)).toEqual([9, 10, 11, 12, 13]);
-  });
-
-  it('prioritizes up to 2 unscored Magic Star songs and reserves Quarterfinal slots for top regular songs', () => {
+describe('rankSongsForFinalPhase — Duelos bajo el Muérdago (13 songs)', () => {
+  it('qualifies 2 unscored Magic Stars direct to Semis + top 4 regular songs for Quarterfinals (6 total)', () => {
     const songs = buildScoredCatalog({
       12: { notaAri: null, notaChat: null, paseDeOro: true },
       13: { notaAri: null, notaChat: null, paseDeOro: true },
@@ -99,39 +89,49 @@ describe('rankSongsForFinalPhase & Copa Villancico routing (13 songs)', () => {
     expect(eliminated).toHaveLength(6);
     expect(qualified.map((s) => s.numero)).toEqual([13, 1, 2, 3, 4, 5, 6]);
   });
+
+  it('qualifies the top 8 songs by score when 0 Magic Stars are granted', () => {
+    const songs = buildScoredCatalog();
+    const { qualified, eliminated } = rankSongsForFinalPhase(songs);
+
+    expect(qualified).toHaveLength(8);
+    expect(eliminated).toHaveLength(5);
+    expect(qualified.map((s) => s.numero)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(eliminated.map((s) => s.numero)).toEqual([9, 10, 11, 12, 13]);
+  });
 });
 
 describe('Magic Star distributed Semifinal placement', () => {
-  it('places 2 Magic Stars directly into opposite Semifinals (sem-1 & sem-2) and skips Quarterfinals', () => {
+  it('places 2 Magic Stars directly into opposite Semifinals (sem-1 & sem-2) and pairs top 4 regular songs in Quarterfinals', () => {
     const songs = buildScoredCatalog({
-      11: { notaAri: null, notaChat: null, paseDeOro: true },
       12: { notaAri: null, notaChat: null, paseDeOro: true },
+      13: { notaAri: null, notaChat: null, paseDeOro: true },
     });
-    const { qualified, eliminated } = rankSongsForFinalPhase(songs);
+    const { qualified } = rankSongsForFinalPhase(songs);
     const goldenPassIds = qualified.filter((s) => s.paseDeOro).map((s) => s.id);
 
-    let matches = createBracketMatches(
+    let matches = createMainBracketMatches(
       qualified.map((s) => s.id),
-      eliminated.map((s) => s.id),
       false,
       goldenPassIds,
     );
 
+    expect(matches).toHaveLength(7);
     const getMatch = (id: string) => matches.find((m) => m.id === id)!;
 
     // BYE branches in Cuartos (cua-1 -> sem-1, cua-3 -> sem-2)
     expect(getMatch('cua-1').isBye).toBe(true);
     expect(getMatch('cua-1').status).toBe('completed');
-    expect(getMatch('cua-1').winnerId).toBe('song-11');
+    expect(getMatch('cua-1').winnerId).toBe('song-12');
     expect(getMatch('cua-3').isBye).toBe(true);
     expect(getMatch('cua-3').status).toBe('completed');
-    expect(getMatch('cua-3').winnerId).toBe('song-12');
+    expect(getMatch('cua-3').winnerId).toBe('song-13');
 
     // Stars are already placed in opposite Semifinals!
-    expect(getMatch('sem-1').songAId).toBe('song-11');
+    expect(getMatch('sem-1').songAId).toBe('song-12');
     expect(getMatch('sem-1').songBId).toBeNull();
     expect(getMatch('sem-1').status).toBe('pending');
-    expect(getMatch('sem-2').songAId).toBe('song-12');
+    expect(getMatch('sem-2').songAId).toBe('song-13');
     expect(getMatch('sem-2').songBId).toBeNull();
     expect(getMatch('sem-2').status).toBe('pending');
 
@@ -148,63 +148,45 @@ describe('Magic Star distributed Semifinal placement', () => {
 
     // Completing cua-2 unlocks sem-1 vs Magic Star #1 without touching sem-1.songAId
     matches = advanceWinnerInBracket(matches, 'cua-2', cua2.songAId!);
-    expect(getMatch('sem-1').songAId).toBe('song-11');
+    expect(getMatch('sem-1').songAId).toBe('song-12');
     expect(getMatch('sem-1').songBId).toBe(cua2.songAId);
     expect(getMatch('sem-1').status).toBe('ready');
 
     // Trying to alter a BYE match is ignored
     const afterByeAttempt = advanceWinnerInBracket(matches, 'cua-1', 'song-01');
-    expect(afterByeAttempt.find((m) => m.id === 'cua-1')?.winnerId).toBe('song-11');
-
-    // Copa Villancico fills its 2 Semifinals with the top 4 eliminated songs
-    const copaSemiIds = matches
-      .filter((m) => m.round === 'copa-semis')
-      .flatMap((m) => [m.songAId, m.songBId]);
-    expect(copaSemiIds).toHaveLength(4);
-    expect(new Set(copaSemiIds)).toEqual(new Set(['song-05', 'song-06', 'song-07', 'song-08']));
+    expect(afterByeAttempt.find((m) => m.id === 'cua-1')?.winnerId).toBe('song-12');
   });
 });
 
 describe('Bracket generation, propagation, downstream reset, and podium', () => {
-  it('creates 10 matches (7 main + 3 Copa Villancico) with top 8 main and top 4 eliminated placed', () => {
+  it('creates 7 matches for Árbol del Muérdago with all qualified songs placed', () => {
     const songs = buildScoredCatalog();
-    const { qualified, eliminated } = rankSongsForFinalPhase(songs);
+    const { qualified } = rankSongsForFinalPhase(songs);
     const qualifiedIds = qualified.map((s) => s.id);
-    const eliminatedIds = eliminated.map((s) => s.id);
 
-    const matches = createBracketMatches(qualifiedIds, eliminatedIds, false);
-    expect(matches).toHaveLength(10);
+    const matches = createMainBracketMatches(qualifiedIds, false);
+    expect(matches).toHaveLength(7);
 
-    const mainMatches = matches.filter((m) => m.bracket === 'main');
-    const copaMatches = matches.filter((m) => m.bracket === 'consolation');
-    expect(mainMatches).toHaveLength(7);
-    expect(copaMatches).toHaveLength(3);
-
-    const mainQuarterIds = mainMatches
+    const mainQuarterIds = matches
       .filter((m) => m.round === 'cuartos')
-      .flatMap((m) => [m.songAId, m.songBId]);
-    const copaSemiIds = copaMatches
-      .filter((m) => m.round === 'copa-semis')
       .flatMap((m) => [m.songAId, m.songBId]);
 
     expect(new Set(mainQuarterIds)).toEqual(new Set(qualifiedIds));
-    expect(new Set(copaSemiIds)).toEqual(new Set(eliminatedIds.slice(0, 4)));
   });
 
   it('propagates winners from Cuartos -> Semis -> Final -> Champion and resets downstream on winner change', () => {
     const songs = buildScoredCatalog();
     const songsById = Object.fromEntries(songs.map((s) => [s.id, s]));
-    const { qualified, eliminated } = rankSongsForFinalPhase(songs);
+    const { qualified } = rankSongsForFinalPhase(songs);
 
-    let matches = createBracketMatches(
+    let matches = createMainBracketMatches(
       qualified.map((s) => s.id),
-      eliminated.map((s) => s.id),
       false,
     );
 
     const getMatch = (id: string) => matches.find((m) => m.id === id)!;
 
-    // Quarterfinals winners (main)
+    // Quarterfinals winners
     const cua1 = getMatch('cua-1');
     const cua2 = getMatch('cua-2');
     const cua3 = getMatch('cua-3');
@@ -253,22 +235,18 @@ describe('Bracket generation, propagation, downstream reset, and podium', () => 
     expect(derivePodium(matches, songsById)).toBeNull();
   });
 
-  it('uses Copa Villancico champion for 3rd place when semifinal losers tie on final score', () => {
-    const songs = buildScoredCatalog({
-      3: { notaAri: 7.0, notaChat: 7.0 },
-      4: { notaAri: 7.0, notaChat: 7.0 },
-    });
+  it('awards 3rd place to the highest-scored losing semifinalist', () => {
+    const songs = buildScoredCatalog();
     const songsById = Object.fromEntries(songs.map((s) => [s.id, s]));
-    const { qualified, eliminated } = rankSongsForFinalPhase(songs);
+    const { qualified } = rankSongsForFinalPhase(songs);
 
-    let matches = createBracketMatches(
+    let matches = createMainBracketMatches(
       qualified.map((s) => s.id),
-      eliminated.map((s) => s.id),
       false,
     );
     const getMatch = (id: string) => matches.find((m) => m.id === id)!;
 
-    // Complete main bracket so songs 3 and 4 lose in semis
+    // #1 beats #4 in sem-1, #2 beats #3 in sem-2 -> #3 has higher score than #4
     matches = advanceWinnerInBracket(matches, 'cua-1', getMatch('cua-1').songAId!); // #1
     matches = advanceWinnerInBracket(matches, 'cua-2', getMatch('cua-2').songAId!); // #4
     matches = advanceWinnerInBracket(matches, 'cua-3', getMatch('cua-3').songAId!); // #2
@@ -277,14 +255,8 @@ describe('Bracket generation, propagation, downstream reset, and podium', () => 
     matches = advanceWinnerInBracket(matches, 'sem-2', getMatch('sem-2').songAId!); // #2 beats #3
     matches = advanceWinnerInBracket(matches, 'fin-1', getMatch('fin-1').songAId!); // #1 wins final
 
-    // Complete Copa Villancico bracket (4 songs: Semis -> Final)
-    matches = advanceWinnerInBracket(matches, 'copa-sem-1', getMatch('copa-sem-1').songAId!);
-    matches = advanceWinnerInBracket(matches, 'copa-sem-2', getMatch('copa-sem-2').songAId!);
-    const copaWinnerId = getMatch('copa-fin-1').songAId!;
-    matches = advanceWinnerInBracket(matches, 'copa-fin-1', copaWinnerId);
-
     const podium = derivePodium(matches, songsById);
-    expect(podium?.[2].songId).toBe(copaWinnerId);
+    expect(podium?.[2].songId).toBe('song-03');
   });
 });
 

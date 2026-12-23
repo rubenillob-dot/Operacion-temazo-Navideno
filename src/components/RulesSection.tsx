@@ -20,7 +20,7 @@ export const RulesSection = memo(function RulesSection() {
           </h2>
           <p className="section-heading__subtitle">
             Cómo se revelan las 13 canciones, cómo funciona la votación 60/40 en Twitch y cómo se
-            deciden los dos árboles del torneo.
+            deciden los Duelos bajo el Muérdago.
           </p>
         </div>
 
@@ -62,6 +62,22 @@ export const RulesSection = memo(function RulesSection() {
           <article className="rule-card">
             <div className="rule-card__head">
               <span className="rule-card__icon" aria-hidden="true">
+                <Trophy size={24} className="text-emerald" />
+              </span>
+              <span className="rule-pill">4 por Nota + 2 Estrellas</span>
+            </div>
+            <h3 className="rule-card__title">Clasificación a la Fase Final</h3>
+            <p className="rule-card__text">
+              Las <strong>2 Estrellas Mágicas</strong> que conceda Ari pasan directas a{' '}
+              <strong>Semifinales</strong> sin necesidad de nota, y las{' '}
+              <strong>4 mejores canciones por puntuación</strong> entran a disputar los{' '}
+              <strong>Cuartos de Final</strong> (6 temazos en total en el árbol).
+            </p>
+          </article>
+
+          <article className="rule-card">
+            <div className="rule-card__head">
+              <span className="rule-card__icon" aria-hidden="true">
                 <Swords size={24} className="text-gold" />
               </span>
               <span className="rule-pill">Árbol del Muérdago · 1vs1</span>
@@ -70,23 +86,7 @@ export const RulesSection = memo(function RulesSection() {
             <p className="rule-card__text">
               Al pulsar <strong>«Revelar Duelos bajo el Muérdago»</strong>, las clasificadas suben
               en eliminatorias <strong>1vs1</strong> (Cuartos → Semis → Gran Final). Cada duelo se
-              puede revelar o esconder de forma individual para mantener la emoción.
-            </p>
-          </article>
-
-          <article className="rule-card">
-            <div className="rule-card__head">
-              <span className="rule-card__icon" aria-hidden="true">
-                <Trophy size={24} className="text-emerald" />
-              </span>
-              <span className="rule-pill">Torneo Independiente</span>
-            </div>
-            <h3 className="rule-card__title">Copa Villancico · Árbol de los Duendes</h3>
-            <p className="rule-card__text">
-              Las <strong>4 mejores canciones no clasificadas</strong> tienen su propia competición
-              separada (Semifinales → Final) con botón independiente (
-              <strong>«Revelar Copa Villancico»</strong>) y cruces revelables uno a uno hasta
-              coronar al campeón de los Duendes.
+              puede revelar o esconder de forma individual hasta coronar al gran campeón navideño.
             </p>
           </article>
         </div>

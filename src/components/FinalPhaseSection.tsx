@@ -9,31 +9,23 @@ import {
   Sparkles,
   Star,
   Swords,
-  Trophy,
   XCircle,
 } from 'lucide-react';
-import { calculateFinalScore, CONSOLATION_COUNT } from '../services/scoring';
-import type { BracketType, DuelMatch, GalaSong } from '../types/gala';
+import { calculateFinalScore } from '../services/scoring';
+import type { DuelMatch, GalaSong } from '../types/gala';
 
 export interface FinalPhaseSectionProps {
   finalPhaseStarted: boolean;
-  copaPhaseStarted: boolean;
   mainMatches: DuelMatch[];
-  consolationMatches: DuelMatch[];
   qualifiedSongs: GalaSong[];
-  eliminatedSongs: GalaSong[];
   songsById: Record<string, GalaSong>;
   mainChampion: GalaSong | null;
-  consolationChampion: GalaSong | null;
   onStartFinalPhase: () => void;
   onHideFinalPhase: () => void;
   onReshuffleFinalPhase: () => void;
-  onStartCopaPhase: () => void;
-  onHideCopaPhase: () => void;
-  onReshuffleCopaPhase: () => void;
   onToggleMatchReveal: (matchId: string) => void;
-  onRevealAllMatches: (bracket: BracketType) => void;
-  onHideAllMatches: (bracket: BracketType) => void;
+  onRevealAllMatches: () => void;
+  onHideAllMatches: () => void;
   onOpenBattle: (match: DuelMatch) => void;
 }
 
@@ -47,18 +39,14 @@ interface TreeMatchMeta {
 }
 
 function getTreeMatchMeta(match: DuelMatch): TreeMatchMeta {
-  const isMain = match.bracket === 'main';
-  const finalShort = isMain ? 'La Copa' : 'Final Duendes';
-
   switch (match.round) {
-    case 'cuartos':
-    case 'copa-cuartos': {
+    case 'cuartos': {
       const semiNum = match.matchNumber <= 2 ? 1 : 2;
       return {
         shortTitle: `Cuartos #${match.matchNumber}`,
         climbsTo: `Semi #${semiNum}`,
-        originA: isMain ? 'Top 8' : 'Duendes',
-        originB: isMain ? 'Top 8' : 'Duendes',
+        originA: 'Clasificado por nota',
+        originB: 'Clasificado por nota',
         isFinal: false,
         isCompact: true,
       };
@@ -68,27 +56,16 @@ function getTreeMatchMeta(match: DuelMatch): TreeMatchMeta {
       const qB = match.matchNumber === 1 ? 2 : 4;
       return {
         shortTitle: `Semifinal #${match.matchNumber}`,
-        climbsTo: finalShort,
+        climbsTo: 'La Copa',
         originA: `Ganador Cuartos #${qA}`,
         originB: `Ganador Cuartos #${qB}`,
         isFinal: false,
         isCompact: false,
       };
     }
-    case 'copa-semis': {
-      return {
-        shortTitle: `Semifinal #${match.matchNumber}`,
-        climbsTo: finalShort,
-        originA: 'Top 4 Duendes',
-        originB: 'Top 4 Duendes',
-        isFinal: false,
-        isCompact: false,
-      };
-    }
     case 'final':
-    case 'copa-final':
       return {
-        shortTitle: isMain ? 'La Copa · Gran Final 1vs1' : 'La Copa · Final Villancico',
+        shortTitle: 'La Copa · Gran Final 1vs1',
         climbsTo: 'Estrella',
         originA: 'Ganador Semifinal #1',
         originB: 'Ganador Semifinal #2',
@@ -98,8 +75,7 @@ function getTreeMatchMeta(match: DuelMatch): TreeMatchMeta {
   }
 }
 
-function SummitStarSvg({ variant }: { variant: 'muerdago' | 'duendes' }) {
-  const gradId = variant === 'muerdago' ? 'summit-star-gold' : 'summit-star-elf';
+function SummitStarSvg() {
   return (
     <svg
       className="tree-star-summit__svg"
@@ -110,32 +86,23 @@ function SummitStarSvg({ variant }: { variant: 'muerdago' | 'duendes' }) {
       aria-hidden="true"
     >
       <defs>
-        {variant === 'muerdago' ? (
-          <linearGradient id={gradId} x1="15%" y1="10%" x2="88%" y2="90%">
-            <stop offset="0%" stopColor="#fffdf4" />
-            <stop offset="42%" stopColor="#f8de93" />
-            <stop offset="78%" stopColor="#d9a43d" />
-            <stop offset="100%" stopColor="#a76e1d" />
-          </linearGradient>
-        ) : (
-          <linearGradient id={gradId} x1="15%" y1="10%" x2="88%" y2="90%">
-            <stop offset="0%" stopColor="#fffdf6" />
-            <stop offset="38%" stopColor="#8bf0c3" />
-            <stop offset="74%" stopColor="#f4d58d" />
-            <stop offset="100%" stopColor="#e03a58" />
-          </linearGradient>
-        )}
+        <linearGradient id="summit-star-gold" x1="15%" y1="10%" x2="88%" y2="90%">
+          <stop offset="0%" stopColor="#fffdf4" />
+          <stop offset="42%" stopColor="#f8de93" />
+          <stop offset="78%" stopColor="#d9a43d" />
+          <stop offset="100%" stopColor="#a76e1d" />
+        </linearGradient>
       </defs>
       {/* Rayos secundarios */}
       <path
         d="M60 4 L67 45 L106 24 L75 53 L116 60 L75 67 L106 96 L67 75 L60 116 L53 75 L14 96 L45 67 L4 60 L45 53 L14 24 L53 45 Z"
-        fill={`url(#${gradId})`}
+        fill="url(#summit-star-gold)"
         opacity="0.32"
       />
       {/* Estrella principal de 5 puntas */}
       <path
         d="M60 10 L74.2 42.2 L109 46.2 L82.8 69.6 L90.2 104 L60 86.6 L29.8 104 L37.2 69.6 L11 46.2 L45.8 42.2 Z"
-        fill={`url(#${gradId})`}
+        fill="url(#summit-star-gold)"
         stroke="#fffaf0"
         strokeWidth="2.4"
         strokeLinejoin="round"
@@ -280,7 +247,7 @@ function TreeDuelCard({
     const isWinner = Boolean(song && match.winnerId === song.id);
     const isEliminated = Boolean(song && match.winnerId && match.winnerId !== song.id);
     const finalScore = song ? calculateFinalScore(song.notaAri, song.notaChat) : null;
-    const isMagicStar = Boolean(song?.paseDeOro && match.bracket === 'main');
+    const isMagicStar = Boolean(song?.paseDeOro);
 
     const stateClass = isWinner
       ? 'tree-contender--winner'
@@ -420,7 +387,6 @@ function TreeDuelCard({
 }
 
 function ChristmasTreeBracket({
-  variant,
   treeTitle,
   treeSubtitle,
   quarters,
@@ -436,7 +402,6 @@ function ChristmasTreeBracket({
   onReshuffle,
   onHide,
 }: {
-  variant: 'muerdago' | 'duendes';
   treeTitle: string;
   treeSubtitle: string;
   quarters: DuelMatch[];
@@ -452,12 +417,6 @@ function ChristmasTreeBracket({
   onReshuffle: () => void;
   onHide: () => void;
 }) {
-  const isMuerdago = variant === 'muerdago';
-  const bgSrc = isMuerdago
-    ? './assets/imagen/arbol-muerdago.svg'
-    : './assets/imagen/arbol-duendes.svg';
-
-  const hasQuarters = quarters.length > 0;
   const playableQuarters = quarters.filter((m) => !m.isBye);
   const byeQuartersCount = quarters.length - playableQuarters.length;
   const playableQuartersDone = playableQuarters.filter((m) => m.status === 'completed').length;
@@ -473,18 +432,17 @@ function ChristmasTreeBracket({
 
   const leftBranchLabel = quarters[0]?.isBye ? '★ Estrella + #2 → Semi #1' : '▲ #1 y #2 → Semi #1';
   const rightBranchLabel = quarters[2]?.isBye ? '★ Estrella + #4 → Semi #2' : '▲ #3 y #4 → Semi #2';
-  const quartersTierLabel = isMuerdago
-    ? byeQuartersCount > 0
+  const quartersTierLabel =
+    byeQuartersCount > 0
       ? `Base del Árbol · Cuartos (${playableQuarters.length} cruces + ${byeQuartersCount} Estrella${byeQuartersCount === 1 ? '' : 's'} directa${byeQuartersCount === 1 ? '' : 's'} a Semis)`
-      : 'Base del Árbol · Cuartos de Final (4 cruces)'
-    : 'Base del Árbol · Cuartos de los Duendes (4 cruces)';
+      : 'Base del Árbol · Cuartos de Final (4 cruces)';
 
   return (
-    <div className={`christmas-tree christmas-tree--${variant}`}>
+    <div className="christmas-tree christmas-tree--muerdago">
       {/* Imagen decorativa de fondo del árbol + capa de contraste */}
       <img
         className="christmas-tree__bg"
-        src={bgSrc}
+        src="./assets/imagen/arbol-muerdago.svg"
         alt=""
         aria-hidden="true"
         loading="lazy"
@@ -496,35 +454,31 @@ function ChristmasTreeBracket({
         {/* Indicador compacto de avance ascendente + botón rápido ocultar */}
         <div className="tree-top-bar">
           <ol className="tree-stepper" aria-label={`Progreso de ${treeTitle}`}>
-            {hasQuarters && (
-              <>
-                <li
-                  className={`tree-stepper__item ${
-                    playableQuartersDone === playableQuarters.length
-                      ? 'tree-stepper__item--done'
-                      : 'tree-stepper__item--current'
-                  }`}
-                >
-                  <span>Base · Cuartos</span>
-                  <strong>
-                    {playableQuartersDone}/{playableQuarters.length}
-                  </strong>
-                </li>
-                <li className="tree-stepper__arrow" aria-hidden="true">
-                  ↑
-                </li>
-              </>
-            )}
+            <li
+              className={`tree-stepper__item ${
+                playableQuartersDone === playableQuarters.length
+                  ? 'tree-stepper__item--done'
+                  : 'tree-stepper__item--current'
+              }`}
+            >
+              <span>Base · Cuartos</span>
+              <strong>
+                {playableQuartersDone}/{playableQuarters.length}
+              </strong>
+            </li>
+            <li className="tree-stepper__arrow" aria-hidden="true">
+              ↑
+            </li>
             <li
               className={`tree-stepper__item ${
                 semisDone === 2
                   ? 'tree-stepper__item--done'
-                  : !hasQuarters || anyQuarterCompleted
+                  : anyQuarterCompleted
                     ? 'tree-stepper__item--current'
                     : ''
               }`}
             >
-              <span>{hasQuarters ? 'Semis' : 'Base · Semis'}</span>
+              <span>Semis</span>
               <strong>{semisDone}/2</strong>
             </li>
             <li className="tree-stepper__arrow" aria-hidden="true">
@@ -586,7 +540,7 @@ function ChristmasTreeBracket({
         {/* 1. CIMA — ESTRELLA DEL ÁRBOL (CAMPEÓN) */}
         <div className="tree-star-summit">
           <div className="tree-star-summit__star-wrap">
-            <SummitStarSvg variant={variant} />
+            <SummitStarSvg />
           </div>
 
           <div
@@ -635,9 +589,7 @@ function ChristmasTreeBracket({
         {/* 2. NIVEL SUPERIOR — LA COPA (FINAL 1vs1) */}
         {finalMatch && (
           <div className="tree-tier tree-tier--final">
-            <span className="tree-tier__label">
-              {isMuerdago ? 'La Copa · Gran Final 1vs1' : 'La Copa · Final Villancico 1vs1'}
-            </span>
+            <span className="tree-tier__label">La Copa · Gran Final 1vs1</span>
             <div className="tree-tier__grid tree-tier__grid--final">
               <TreeDuelCard
                 match={finalMatch}
@@ -665,15 +617,9 @@ function ChristmasTreeBracket({
           </div>
         </div>
 
-        {/* 3. NIVEL INTERMEDIO (O BASE EN COPA VILLANCICO) — SEMIFINALES (2 ENFRENTAMIENTOS) */}
+        {/* 3. NIVEL INTERMEDIO — SEMIFINALES (2 ENFRENTAMIENTOS) */}
         <div className="tree-tier tree-tier--semis">
-          <span className="tree-tier__label">
-            {isMuerdago
-              ? 'Ramas Medias · Semifinales (2 cruces)'
-              : hasQuarters
-                ? 'Ramas Medias · Semifinales Duendes (2 cruces)'
-                : 'Base del Árbol · Semifinales Duendes (2 cruces)'}
-          </span>
+          <span className="tree-tier__label">Ramas Medias · Semifinales (2 cruces)</span>
           <div className="tree-tier__grid tree-tier__grid--semis">
             {semis.map((match) => (
               <TreeDuelCard
@@ -687,55 +633,51 @@ function ChristmasTreeBracket({
           </div>
         </div>
 
-        {/* Conector ascendente y Base Cuartos (solo cuando el árbol tiene ronda de Cuartos) */}
-        {hasQuarters && (
-          <>
-            <div
-              className={`tree-up-connector tree-up-connector--semis ${
-                anyQuarterCompleted ? 'tree-up-connector--active' : ''
-              }`}
-              aria-hidden="true"
-            >
-              <div className="tree-up-connector__pair-branches">
-                <div className="tree-up-connector__branch">
-                  <span className="tree-up-connector__stem" />
-                  <span className="tree-up-connector__pill">{leftBranchLabel}</span>
-                  <span className="tree-up-connector__bar" />
-                  <div className="tree-up-connector__legs">
-                    <span className="tree-up-connector__leg" />
-                    <span className="tree-up-connector__leg" />
-                  </div>
-                </div>
-
-                <div className="tree-up-connector__branch">
-                  <span className="tree-up-connector__stem" />
-                  <span className="tree-up-connector__pill">{rightBranchLabel}</span>
-                  <span className="tree-up-connector__bar" />
-                  <div className="tree-up-connector__legs">
-                    <span className="tree-up-connector__leg" />
-                    <span className="tree-up-connector__leg" />
-                  </div>
-                </div>
+        {/* Conector ascendente y Base Cuartos */}
+        <div
+          className={`tree-up-connector tree-up-connector--semis ${
+            anyQuarterCompleted ? 'tree-up-connector--active' : ''
+          }`}
+          aria-hidden="true"
+        >
+          <div className="tree-up-connector__pair-branches">
+            <div className="tree-up-connector__branch">
+              <span className="tree-up-connector__stem" />
+              <span className="tree-up-connector__pill">{leftBranchLabel}</span>
+              <span className="tree-up-connector__bar" />
+              <div className="tree-up-connector__legs">
+                <span className="tree-up-connector__leg" />
+                <span className="tree-up-connector__leg" />
               </div>
             </div>
 
-            {/* 4. BASE — CUARTOS DE FINAL (4 ENFRENTAMIENTOS O PASES DIRECTOS POR ESTRELLA MÁGICA) */}
-            <div className="tree-tier tree-tier--quarters">
-              <span className="tree-tier__label">{quartersTierLabel}</span>
-              <div className="tree-tier__grid tree-tier__grid--quarters">
-                {quarters.map((match) => (
-                  <TreeDuelCard
-                    key={match.id}
-                    match={match}
-                    songsById={songsById}
-                    onOpenBattle={onOpenBattle}
-                    onToggleReveal={onToggleMatchReveal}
-                  />
-                ))}
+            <div className="tree-up-connector__branch">
+              <span className="tree-up-connector__stem" />
+              <span className="tree-up-connector__pill">{rightBranchLabel}</span>
+              <span className="tree-up-connector__bar" />
+              <div className="tree-up-connector__legs">
+                <span className="tree-up-connector__leg" />
+                <span className="tree-up-connector__leg" />
               </div>
             </div>
-          </>
-        )}
+          </div>
+        </div>
+
+        {/* 4. BASE — CUARTOS DE FINAL (CRUCES + PASES DIRECTOS POR ESTRELLA MÁGICA) */}
+        <div className="tree-tier tree-tier--quarters">
+          <span className="tree-tier__label">{quartersTierLabel}</span>
+          <div className="tree-tier__grid tree-tier__grid--quarters">
+            {quarters.map((match) => (
+              <TreeDuelCard
+                key={match.id}
+                match={match}
+                songsById={songsById}
+                onOpenBattle={onOpenBattle}
+                onToggleReveal={onToggleMatchReveal}
+              />
+            ))}
+          </div>
+        </div>
 
         {/* 5. TRONCO INFERIOR — BASE DEL ÁRBOL CON TÍTULO Y BOTÓN SORTEAR */}
         <div className="tree-trunk">
@@ -773,20 +715,13 @@ function ChristmasTreeBracket({
 
 export const FinalPhaseSection = memo(function FinalPhaseSection({
   finalPhaseStarted,
-  copaPhaseStarted,
   mainMatches,
-  consolationMatches,
   qualifiedSongs,
-  eliminatedSongs,
   songsById,
   mainChampion,
-  consolationChampion,
   onStartFinalPhase,
   onHideFinalPhase,
   onReshuffleFinalPhase,
-  onStartCopaPhase,
-  onHideCopaPhase,
-  onReshuffleCopaPhase,
   onToggleMatchReveal,
   onRevealAllMatches,
   onHideAllMatches,
@@ -795,165 +730,71 @@ export const FinalPhaseSection = memo(function FinalPhaseSection({
   const mainQuarters = mainMatches.filter((m) => m.round === 'cuartos');
   const mainSemis = mainMatches.filter((m) => m.round === 'semis');
   const mainFinal = mainMatches.find((m) => m.round === 'final') ?? null;
-
-  const copaQuarters = consolationMatches.filter((m) => m.round === 'copa-cuartos');
-  const copaSemis = consolationMatches.filter((m) => m.round === 'copa-semis');
-  const copaFinal = consolationMatches.find((m) => m.round === 'copa-final') ?? null;
-  const copaSongs = eliminatedSongs.slice(0, CONSOLATION_COUNT);
   const magicStarCount = qualifiedSongs.filter((s) => s.paseDeOro).length;
+  const regularQualifiedCount = qualifiedSongs.length - magicStarCount;
 
   return (
-    <>
-      {/* SECCIÓN 1: FASE FINAL PRINCIPAL — ÁRBOL DEL MUÉRDAGO */}
-      <section className="gala-section" id="fase-final" aria-labelledby="fase-final-heading">
-        <div className="fase-final-section illuminated-box">
-          <span className="corner-glow corner-glow--tl" aria-hidden="true" />
-          <span className="corner-glow corner-glow--tr" aria-hidden="true" />
-          <span className="corner-glow corner-glow--bl" aria-hidden="true" />
-          <span className="corner-glow corner-glow--br" aria-hidden="true" />
+    <section className="gala-section" id="fase-final" aria-labelledby="fase-final-heading">
+      <div className="fase-final-section illuminated-box">
+        <span className="corner-glow corner-glow--tl" aria-hidden="true" />
+        <span className="corner-glow corner-glow--tr" aria-hidden="true" />
+        <span className="corner-glow corner-glow--bl" aria-hidden="true" />
+        <span className="corner-glow corner-glow--br" aria-hidden="true" />
 
-          <div className="section-heading">
-            <span className="section-heading__eyebrow">
-              <Crown size={14} aria-hidden="true" />
-              <span>Fase Final · Árbol del Muérdago 1 vs 1</span>
-            </span>
-            <h2 id="fase-final-heading" className="section-heading__title">
-              Duelos bajo el Muérdago
-            </h2>
-            <p className="section-heading__subtitle">
-              Las canciones clasificadas (y las Estrellas Mágicas directas en Semifinales) escalan
-              el Árbol del Muérdago hasta la Estrella Dorada.
-            </p>
-          </div>
-
-          {!finalPhaseStarted ? (
-            <div className="fase-final-cta">
-              <Sparkles size={30} className="text-gold" aria-hidden="true" />
-              <p className="section-heading__subtitle">
-                Cuando termines de puntuar los Regalos de Adviento y asignar las Estrellas Mágicas,
-                pulsa el botón para revelar el Árbol del Muérdago.
-              </p>
-              <button
-                type="button"
-                className="btn-start-final"
-                onClick={onStartFinalPhase}
-                title="Revela e inicia los Duelos bajo el Muérdago (Árbol del Muérdago)"
-              >
-                <Swords size={20} aria-hidden="true" />
-                <span>REVELAR DUELOS BAJO EL MUÉRDAGO</span>
-              </button>
-            </div>
-          ) : (
-            <ChristmasTreeBracket
-              variant="muerdago"
-              treeTitle="Árbol del Muérdago · Fase Final"
-              treeSubtitle={
-                magicStarCount > 0
-                  ? `${qualifiedSongs.length} clasificados (${magicStarCount} Estrella${magicStarCount === 1 ? '' : 's'} directa${magicStarCount === 1 ? '' : 's'} a Semis) · Verde abeto, dorado y rubí`
-                  : `${qualifiedSongs.length} clasificados · Verde abeto, dorado y rubí`
-              }
-              quarters={mainQuarters}
-              semis={mainSemis}
-              finalMatch={mainFinal}
-              songsById={songsById}
-              champion={mainChampion}
-              championBadge="Estrella del Árbol · Campeón Muérdago"
-              onOpenBattle={onOpenBattle}
-              onToggleMatchReveal={onToggleMatchReveal}
-              onRevealAllMatches={() => onRevealAllMatches('main')}
-              onHideAllMatches={() => onHideAllMatches('main')}
-              onReshuffle={onReshuffleFinalPhase}
-              onHide={onHideFinalPhase}
-            />
-          )}
+        <div className="section-heading">
+          <span className="section-heading__eyebrow">
+            <Crown size={14} aria-hidden="true" />
+            <span>Fase Final · Árbol del Muérdago 1 vs 1</span>
+          </span>
+          <h2 id="fase-final-heading" className="section-heading__title">
+            Duelos bajo el Muérdago
+          </h2>
+          <p className="section-heading__subtitle">
+            Las 2 Estrellas Mágicas de Ari pasan directas a Semifinales y las 4 mejores canciones
+            por nota disputan Cuartos hasta coronar al gran campeón en la Estrella Dorada.
+          </p>
         </div>
-      </section>
 
-      {/* SECCIÓN 2 (SEPARADA): COPA VILLANCICO · ÁRBOL DE LOS DUENDES */}
-      <section className="gala-section" id="copa-villancico" aria-labelledby="copa-villancico-heading">
-        <div className="consolation-section illuminated-box">
-          <span className="corner-glow corner-glow--tl" aria-hidden="true" />
-          <span className="corner-glow corner-glow--tr" aria-hidden="true" />
-          <span className="corner-glow corner-glow--bl" aria-hidden="true" />
-          <span className="corner-glow corner-glow--br" aria-hidden="true" />
-
-          <div className="section-heading">
-            <span className="section-heading__eyebrow">
-              <Trophy size={14} aria-hidden="true" />
-              <span>Competición Independiente · Segunda Oportunidad Navideña</span>
-            </span>
-            <h2 id="copa-villancico-heading" className="section-heading__title">
-              Copa Villancico · Árbol de los Duendes
-            </h2>
+        {!finalPhaseStarted ? (
+          <div className="fase-final-cta">
+            <Sparkles size={30} className="text-gold" aria-hidden="true" />
             <p className="section-heading__subtitle">
-              Segunda oportunidad navideña en Semifinales y Final para los 4 mejores temazos no
-              clasificados al Árbol del Muérdago.
+              Cuando termines de puntuar los Regalos de Adviento y asignar las 2 Estrellas Mágicas,
+              pulsa el botón para revelar los Duelos bajo el Muérdago.
             </p>
+            <button
+              type="button"
+              className="btn-start-final"
+              onClick={onStartFinalPhase}
+              title="Revela e inicia los Duelos bajo el Muérdago (Árbol del Muérdago)"
+            >
+              <Swords size={20} aria-hidden="true" />
+              <span>REVELAR DUELOS BAJO EL MUÉRDAGO</span>
+            </button>
           </div>
-
-          {!copaPhaseStarted ? (
-            <div className="fase-final-cta fase-final-cta--copa">
-              <Trophy size={32} className="text-emerald" aria-hidden="true" />
-              <p className="section-heading__subtitle">
-                Esta competición se revela por separado para mantener el suspense. Cuando quieras
-                descubrir los 4 participantes y abrir sus Semifinales, pulsa el botón.
-              </p>
-              <button
-                type="button"
-                className="btn-start-final btn-start-copa"
-                onClick={onStartCopaPhase}
-                title="Revela los 4 participantes y enciende el Árbol de los Duendes (Copa Villancico)"
-              >
-                <Trophy size={20} aria-hidden="true" />
-                <span>REVELAR COPA VILLANCICO</span>
-              </button>
-            </div>
-          ) : (
-            <>
-              <div
-                className="consolation-eliminated-list"
-                aria-label="Las 4 canciones del Árbol de los Duendes"
-              >
-                {copaSongs.map((song, idx) => {
-                  const score = calculateFinalScore(song.notaAri, song.notaChat);
-                  return (
-                    <div key={song.id} className="consolation-eliminated-item">
-                      <span className="consolation-eliminated-item__rank">
-                        #{qualifiedSongs.length + idx + 1}
-                      </span>
-                      <div className="consolation-eliminated-item__info">
-                        <div className="consolation-eliminated-item__title">{song.titulo}</div>
-                        <div className="consolation-eliminated-item__author">{song.autor}</div>
-                      </div>
-                      <span className="consolation-eliminated-item__score">
-                        {score !== null ? score.toFixed(2) : '—'}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <ChristmasTreeBracket
-                variant="duendes"
-                treeTitle="Árbol de los Duendes · Copa Villancico"
-                treeSubtitle={`${copaSongs.length} temazos · Esmeralda, caramelo y cascabeles`}
-                quarters={copaQuarters}
-                semis={copaSemis}
-                finalMatch={copaFinal}
-                songsById={songsById}
-                champion={consolationChampion}
-                championBadge="Estrella de los Duendes · Copa Villancico"
-                onOpenBattle={onOpenBattle}
-                onToggleMatchReveal={onToggleMatchReveal}
-                onRevealAllMatches={() => onRevealAllMatches('consolation')}
-                onHideAllMatches={() => onHideAllMatches('consolation')}
-                onReshuffle={onReshuffleCopaPhase}
-                onHide={onHideCopaPhase}
-              />
-            </>
-          )}
-        </div>
-      </section>
-    </>
+        ) : (
+          <ChristmasTreeBracket
+            treeTitle="Árbol del Muérdago · Fase Final"
+            treeSubtitle={
+              magicStarCount > 0
+                ? `${qualifiedSongs.length} clasificados (${magicStarCount} Estrella${magicStarCount === 1 ? '' : 's'} directa${magicStarCount === 1 ? '' : 's'} a Semis + ${regularQualifiedCount} por nota en Cuartos)`
+                : `${qualifiedSongs.length} clasificados por nota · Verde abeto, dorado y rubí`
+            }
+            quarters={mainQuarters}
+            semis={mainSemis}
+            finalMatch={mainFinal}
+            songsById={songsById}
+            champion={mainChampion}
+            championBadge="Estrella del Árbol · Campeón Muérdago"
+            onOpenBattle={onOpenBattle}
+            onToggleMatchReveal={onToggleMatchReveal}
+            onRevealAllMatches={onRevealAllMatches}
+            onHideAllMatches={onHideAllMatches}
+            onReshuffle={onReshuffleFinalPhase}
+            onHide={onHideFinalPhase}
+          />
+        )}
+      </div>
+    </section>
   );
 });

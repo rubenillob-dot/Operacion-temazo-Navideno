@@ -1,10 +1,9 @@
 import { memo, useEffect } from 'react';
 import { Pause, Play, X, ZoomIn } from 'lucide-react';
 import { useAudioState } from '../services/audioEngine';
-import type { BracketType, GalaSong, PodiumEntry } from '../types/gala';
+import type { GalaSong, PodiumEntry } from '../types/gala';
 
 export interface WinnerModalProps {
-  bracket: BracketType | null;
   champion: GalaSong | null;
   podiumEntries: PodiumEntry[];
   onClose: () => void;
@@ -21,7 +20,6 @@ const SPARKLE_POSITIONS = [
 ] as const;
 
 export const WinnerModal = memo(function WinnerModal({
-  bracket,
   champion,
   podiumEntries,
   onClose,
@@ -38,10 +36,9 @@ export const WinnerModal = memo(function WinnerModal({
     return () => window.removeEventListener('keydown', onKey);
   }, [champion, onClose]);
 
-  if (!champion || !bracket) return null;
+  if (!champion) return null;
 
-  const isMain = bracket === 'main';
-  const trackId = `winner-${bracket}-${champion.id}`;
+  const trackId = `winner-main-${champion.id}`;
   const isPlaying = audio.activeTrackId === trackId && audio.isPlaying;
   const songIndex = Math.max(0, champion.numero - 1);
 
@@ -90,13 +87,11 @@ export const WinnerModal = memo(function WinnerModal({
         </div>
 
         <div className="winner-modal__trophy" aria-hidden="true">
-          {isMain ? '🏆' : '🎄'}
+          🏆
         </div>
 
         <span className="section-heading__eyebrow" style={{ marginInline: 'auto' }}>
-          {isMain
-            ? 'Gran Campeón · Árbol de los Campeones'
-            : 'Campeón · Copa Villancico (Torneo de los Duendes)'}
+          Gran Campeón · Duelos bajo el Muérdago
         </span>
 
         <button
@@ -142,7 +137,7 @@ export const WinnerModal = memo(function WinnerModal({
           </button>
         </div>
 
-        {isMain && podiumEntries.length > 0 && (
+        {podiumEntries.length > 0 && (
           <div className="winner-modal__podium-summary">
             {podiumEntries.map((entry) => (
               <div key={entry.rank} className="winner-modal__podium-item">

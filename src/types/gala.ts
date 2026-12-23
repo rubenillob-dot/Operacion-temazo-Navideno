@@ -56,15 +56,9 @@ export interface GalaSong {
   paseDeOro: boolean;
 }
 
-export type BracketType = 'main' | 'consolation';
+export type BracketType = 'main';
 
-export type RoundId =
-  | 'cuartos'
-  | 'semis'
-  | 'final'
-  | 'copa-cuartos'
-  | 'copa-semis'
-  | 'copa-final';
+export type RoundId = 'cuartos' | 'semis' | 'final';
 
 export type MatchStatus = 'pending' | 'ready' | 'completed';
 

@@ -5,7 +5,6 @@ import {
   calculateFinalScore,
   clampScore,
   compareSongsByScore,
-  createConsolationBracketMatches,
   createMainBracketMatches,
   derivePodium,
   MAX_MAGIC_STARS,
@@ -13,13 +12,12 @@ import {
   round1,
   round2,
 } from '../services/scoring';
-import type { BracketType, DuelMatch, GalaSong, PodiumEntry, RevealStage } from '../types/gala';
+import type { DuelMatch, GalaSong, PodiumEntry, RevealStage } from '../types/gala';
 
 export const GALA_STORAGE_KEY = 'operacion-temazo-navidad-v3';
 export const MAX_PASE_DE_ORO = MAX_MAGIC_STARS;
 
 export interface ChampionModalState {
-  bracket: BracketType;
   songId: string;
 }
 
@@ -27,9 +25,7 @@ interface PersistedGalaState {
   songs: GalaSong[];
   matches: DuelMatch[];
   finalPhaseStarted: boolean;
-  copaPhaseStarted: boolean;
   qualifiedIds: string[];
-  eliminatedIds: string[];
 }
 
 export interface GalaStateStore {
@@ -37,9 +33,7 @@ export interface GalaStateStore {
   songs: GalaSong[];
   matches: DuelMatch[];
   finalPhaseStarted: boolean;
-  copaPhaseStarted: boolean;
   qualifiedIds: string[];
-  eliminatedIds: string[];
   latestChampionModal: ChampionModalState | null;
 
   // Acciones de revelación y votación
@@ -51,16 +45,13 @@ export interface GalaStateStore {
   setAriScore: (songId: string, score: number | null) => void;
   setTwitchScore: (songId: string, average: number | null, totalVotes: number) => void;
 
-  // Acciones de Fase Final, Copa Villancico y duelos
+  // Acciones de Fase Final (Duelos bajo el Muérdago)
   startFinalPhase: () => void;
   hideFinalPhase: () => void;
   reshuffleFinalPhase: () => void;
-  startCopaPhase: () => void;
-  hideCopaPhase: () => void;
-  reshuffleCopaPhase: () => void;
   toggleMatchReveal: (matchId: string) => void;
-  revealAllBracketMatches: (bracket: BracketType) => void;
-  hideAllBracketMatches: (bracket: BracketType) => void;
+  revealAllBracketMatches: () => void;
+  hideAllBracketMatches: () => void;
   recordBattleVotes: (matchId: string, votesA: number, votesB: number) => void;
   selectMatchWinner: (matchId: string, winnerId: string) => void;
   dismissChampionModal: () => void;
@@ -69,11 +60,8 @@ export interface GalaStateStore {
   // Selectores computados
   songsById: Record<string, GalaSong>;
   mainMatches: DuelMatch[];
-  consolationMatches: DuelMatch[];
   qualifiedSongs: GalaSong[];
-  eliminatedSongs: GalaSong[];
   mainChampion: GalaSong | null;
-  consolationChampion: GalaSong | null;
   podiumEntries: PodiumEntry[];
   paseDeOroCount: number;
   scoredSongsCount: number;
@@ -85,9 +73,7 @@ function createEmptyPersistedState(): PersistedGalaState {
     songs: createInitialSongs(),
     matches: [],
     finalPhaseStarted: false,
-    copaPhaseStarted: false,
     qualifiedIds: [],
-    eliminatedIds: [],
   };
 }
 
@@ -205,21 +191,16 @@ export function useGalaState(): GalaStateStore {
 
   const startFinalPhase = useCallback(() => {
     setState((prev) => {
-      const { qualified, eliminated } = rankSongsForFinalPhase(prev.songs);
+      const { qualified } = rankSongsForFinalPhase(prev.songs);
       const qualifiedIds = qualified.map((s) => s.id);
-      const eliminatedIds = eliminated.map((s) => s.id);
       const goldenPassIds = qualified.filter((s) => s.paseDeOro).map((s) => s.id);
       const mainMatches = createMainBracketMatches(qualifiedIds, true, goldenPassIds);
-      const existingCopaMatches = prev.copaPhaseStarted
-        ? prev.matches.filter((m) => m.bracket === 'consolation')
-        : [];
 
       return {
         ...prev,
-        matches: [...mainMatches, ...existingCopaMatches],
+        matches: mainMatches,
         finalPhaseStarted: true,
         qualifiedIds,
-        eliminatedIds: prev.copaPhaseStarted && prev.eliminatedIds.length > 0 ? prev.eliminatedIds : eliminatedIds,
         latestChampionModal: null,
       };
     });
@@ -228,87 +209,25 @@ export function useGalaState(): GalaStateStore {
   const hideFinalPhase = useCallback(() => {
     setState((prev) => ({
       ...prev,
-      matches: prev.matches.filter((m) => m.bracket !== 'main'),
+      matches: [],
       finalPhaseStarted: false,
       qualifiedIds: [],
-      eliminatedIds: prev.copaPhaseStarted ? prev.eliminatedIds : [],
-      latestChampionModal:
-        prev.latestChampionModal?.bracket === 'main' ? null : prev.latestChampionModal,
+      latestChampionModal: null,
     }));
   }, []);
 
   const reshuffleFinalPhase = useCallback(() => {
     setState((prev) => {
-      const { qualified, eliminated } = rankSongsForFinalPhase(prev.songs);
+      const { qualified } = rankSongsForFinalPhase(prev.songs);
       const qualifiedIds = qualified.map((s) => s.id);
-      const eliminatedIds = eliminated.map((s) => s.id);
       const goldenPassIds = qualified.filter((s) => s.paseDeOro).map((s) => s.id);
       const mainMatches = createMainBracketMatches(qualifiedIds, true, goldenPassIds);
-      const existingCopaMatches = prev.copaPhaseStarted
-        ? prev.matches.filter((m) => m.bracket === 'consolation')
-        : [];
 
       return {
         ...prev,
-        matches: [...mainMatches, ...existingCopaMatches],
+        matches: mainMatches,
         finalPhaseStarted: true,
         qualifiedIds,
-        eliminatedIds: prev.copaPhaseStarted && prev.eliminatedIds.length > 0 ? prev.eliminatedIds : eliminatedIds,
-        latestChampionModal: null,
-      };
-    });
-  }, []);
-
-  const startCopaPhase = useCallback(() => {
-    setState((prev) => {
-      const ranking = rankSongsForFinalPhase(prev.songs);
-      const eliminatedIds =
-        prev.finalPhaseStarted && prev.eliminatedIds.length > 0
-          ? prev.eliminatedIds
-          : ranking.eliminated.map((s) => s.id);
-      const copaMatches = createConsolationBracketMatches(eliminatedIds, true);
-      const existingMainMatches = prev.finalPhaseStarted
-        ? prev.matches.filter((m) => m.bracket === 'main')
-        : [];
-
-      return {
-        ...prev,
-        matches: [...existingMainMatches, ...copaMatches],
-        copaPhaseStarted: true,
-        eliminatedIds,
-        latestChampionModal: null,
-      };
-    });
-  }, []);
-
-  const hideCopaPhase = useCallback(() => {
-    setState((prev) => ({
-      ...prev,
-      matches: prev.matches.filter((m) => m.bracket !== 'consolation'),
-      copaPhaseStarted: false,
-      eliminatedIds: prev.finalPhaseStarted ? prev.eliminatedIds : [],
-      latestChampionModal:
-        prev.latestChampionModal?.bracket === 'consolation' ? null : prev.latestChampionModal,
-    }));
-  }, []);
-
-  const reshuffleCopaPhase = useCallback(() => {
-    setState((prev) => {
-      const ranking = rankSongsForFinalPhase(prev.songs);
-      const eliminatedIds =
-        prev.finalPhaseStarted && prev.eliminatedIds.length > 0
-          ? prev.eliminatedIds
-          : ranking.eliminated.map((s) => s.id);
-      const copaMatches = createConsolationBracketMatches(eliminatedIds, true);
-      const existingMainMatches = prev.finalPhaseStarted
-        ? prev.matches.filter((m) => m.bracket === 'main')
-        : [];
-
-      return {
-        ...prev,
-        matches: [...existingMainMatches, ...copaMatches],
-        copaPhaseStarted: true,
-        eliminatedIds,
         latestChampionModal: null,
       };
     });
@@ -323,21 +242,17 @@ export function useGalaState(): GalaStateStore {
     }));
   }, []);
 
-  const revealAllBracketMatches = useCallback((bracket: BracketType) => {
+  const revealAllBracketMatches = useCallback(() => {
     setState((prev) => ({
       ...prev,
-      matches: prev.matches.map((match) =>
-        match.bracket === bracket ? { ...match, revealed: true } : match,
-      ),
+      matches: prev.matches.map((match) => ({ ...match, revealed: true })),
     }));
   }, []);
 
-  const hideAllBracketMatches = useCallback((bracket: BracketType) => {
+  const hideAllBracketMatches = useCallback(() => {
     setState((prev) => ({
       ...prev,
-      matches: prev.matches.map((match) =>
-        match.bracket === bracket ? { ...match, revealed: false } : match,
-      ),
+      matches: prev.matches.map((match) => ({ ...match, revealed: false })),
     }));
   }, []);
 
@@ -364,11 +279,8 @@ export function useGalaState(): GalaStateStore {
         updatedFinal &&
         updatedFinal.status === 'completed' &&
         updatedFinal.winnerId === winnerId &&
-        (matchId === 'fin-1' || matchId === 'copa-fin-1')
-          ? {
-              bracket: matchId === 'fin-1' ? 'main' : 'consolation',
-              songId: winnerId,
-            }
+        matchId === 'fin-1'
+          ? { songId: winnerId }
           : prev.latestChampionModal;
 
       return {
@@ -410,16 +322,6 @@ export function useGalaState(): GalaStateStore {
     return map;
   }, [state.songs]);
 
-  const mainMatches = useMemo(
-    () => state.matches.filter((m) => m.bracket === 'main'),
-    [state.matches],
-  );
-
-  const consolationMatches = useMemo(
-    () => state.matches.filter((m) => m.bracket === 'consolation'),
-    [state.matches],
-  );
-
   const liveRanking = useMemo(() => rankSongsForFinalPhase(state.songs), [state.songs]);
 
   const qualifiedSongs = useMemo(() => {
@@ -431,31 +333,10 @@ export function useGalaState(): GalaStateStore {
     return liveRanking.qualified;
   }, [state.finalPhaseStarted, state.qualifiedIds, songsById, liveRanking.qualified]);
 
-  const eliminatedSongs = useMemo(() => {
-    if ((state.finalPhaseStarted || state.copaPhaseStarted) && state.eliminatedIds.length > 0) {
-      return state.eliminatedIds
-        .map((id) => songsById[id])
-        .filter((s): s is GalaSong => Boolean(s));
-    }
-    return liveRanking.eliminated;
-  }, [
-    state.finalPhaseStarted,
-    state.copaPhaseStarted,
-    state.eliminatedIds,
-    songsById,
-    liveRanking.eliminated,
-  ]);
-
   const mainChampion = useMemo(() => {
     const finalMatch = state.matches.find((m) => m.id === 'fin-1');
     if (!finalMatch || finalMatch.status !== 'completed' || !finalMatch.winnerId) return null;
     return songsById[finalMatch.winnerId] ?? null;
-  }, [state.matches, songsById]);
-
-  const consolationChampion = useMemo(() => {
-    const copaFinal = state.matches.find((m) => m.id === 'copa-fin-1');
-    if (!copaFinal || copaFinal.status !== 'completed' || !copaFinal.winnerId) return null;
-    return songsById[copaFinal.winnerId] ?? null;
   }, [state.matches, songsById]);
 
   const scoredSongs = useMemo(
@@ -516,9 +397,7 @@ export function useGalaState(): GalaStateStore {
     songs: state.songs,
     matches: state.matches,
     finalPhaseStarted: state.finalPhaseStarted,
-    copaPhaseStarted: state.copaPhaseStarted,
     qualifiedIds: state.qualifiedIds,
-    eliminatedIds: state.eliminatedIds,
     latestChampionModal: state.latestChampionModal,
 
     advanceReveal,
@@ -532,9 +411,6 @@ export function useGalaState(): GalaStateStore {
     startFinalPhase,
     hideFinalPhase,
     reshuffleFinalPhase,
-    startCopaPhase,
-    hideCopaPhase,
-    reshuffleCopaPhase,
     toggleMatchReveal,
     revealAllBracketMatches,
     hideAllBracketMatches,
@@ -544,12 +420,9 @@ export function useGalaState(): GalaStateStore {
     resetGala,
 
     songsById,
-    mainMatches,
-    consolationMatches,
+    mainMatches: state.matches,
     qualifiedSongs,
-    eliminatedSongs,
     mainChampion,
-    consolationChampion,
     podiumEntries,
     paseDeOroCount,
     scoredSongsCount: evaluatedSongsCount,

@@ -1,9 +1,8 @@
-import type { BracketType, DuelMatch, GalaSong, PodiumEntry, RoundId } from '../types/gala';
+import type { DuelMatch, GalaSong, PodiumEntry } from '../types/gala';
 
 export const ARI_WEIGHT = 0.6;
 export const CHAT_WEIGHT = 0.4;
 export const QUALIFIED_COUNT = 8;
-export const CONSOLATION_COUNT = 4;
 export const MAX_MAGIC_STARS = 2;
 
 export function clampScore(value: number, min = 0, max = 10): number {
@@ -96,15 +95,14 @@ export function compareSongsByScore(a: GalaSong, b: GalaSong): number {
 }
 
 /**
- * Clasifica las 13 canciones para la Fase Final:
+ * Clasifica las 13 canciones para los **Duelos bajo el Muérdago**:
  * - Hasta `MAX_MAGIC_STARS` (2) canciones con `paseDeOro === true` tienen prioridad absoluta,
  *   sin necesidad de tener puntuación, y pasan directamente a Semifinales saltándose Cuartos.
  * - Cada Estrella Mágica ocupa 1 de las 4 ramas de Cuartos (como pase directo), dejando
  *   `(4 - estrellas) * 2` plazas de Cuartos para las mejores canciones puntuadas:
- *   - 0 estrellas -> 8 clasificadas (4 cruces de Cuartos) y 5 eliminadas (top 4 a Copa Villancico)
- *   - 1 estrella  -> 7 clasificadas (1 directa a Semis + 6 en 3 cruces de Cuartos) y 6 eliminadas (top 4 a Copa Villancico)
- *   - 2 estrellas -> 6 clasificadas (2 directas distribuidas en Semis + 4 en 2 cruces de Cuartos) y 7 eliminadas (top 4 a Copa Villancico)
- * - Las canciones restantes pasan a `eliminated` (las 4 mejores disputan la **Copa Villancico**).
+ *   - 2 estrellas (formato oficial) -> 6 clasificadas (2 Estrellas directas a Semis + 4 mejores por nota en 2 cruces de Cuartos)
+ *   - 1 estrella                    -> 7 clasificadas (1 Estrella directa a Semi + 6 mejores por nota en 3 cruces de Cuartos)
+ *   - 0 estrellas                   -> 8 clasificadas (8 mejores por nota en 4 cruces de Cuartos)
  */
 export function rankSongsForFinalPhase(songs: GalaSong[]): {
   qualified: GalaSong[];
@@ -159,30 +157,22 @@ function buildQuarterfinalPairs(ids: string[], shuffle: boolean): Array<[string 
   ];
 }
 
-function createSingleBracket(
-  ids: string[],
-  bracket: BracketType,
-  shuffle: boolean,
+/**
+ * Crea los 7 nodos del **Árbol del Muérdago** (`cua-1..cua-4`, `sem-1..sem-2`, `fin-1`),
+ * colocando las canciones con Estrella Mágica (`goldenPassIds`) directamente en Semifinales de forma
+ * distribuida (una por semifinal) y marcando su rama de Cuartos como `isBye`.
+ */
+export function createMainBracketMatches(
+  qualifiedIds: string[],
+  shuffle = false,
   goldenPassIds: string[] = [],
 ): DuelMatch[] {
-  const isMain = bracket === 'main';
-  const prefix = isMain ? '' : 'copa-';
-  const quartersRound: RoundId = isMain ? 'cuartos' : 'copa-cuartos';
-  const semisRound: RoundId = isMain ? 'semis' : 'copa-semis';
-  const finalRound: RoundId = isMain ? 'final' : 'copa-final';
+  const quartersLabel = 'Duelos bajo el Muérdago · Cuartos';
+  const semisLabel = 'Duelos bajo el Muérdago · Semifinales';
+  const finalLabel = 'Gran Final bajo el Muérdago';
 
-  const quartersLabel = isMain
-    ? 'Duelos bajo el Muérdago · Cuartos'
-    : 'Copa Villancico · Cuartos Duendes';
-  const semisLabel = isMain
-    ? 'Duelos bajo el Muérdago · Semifinales'
-    : 'Copa Villancico · Semis Duendes';
-  const finalLabel = isMain ? 'Gran Final bajo el Muérdago' : 'Final · Copa Villancico';
-
-  const idSet = new Set(ids);
-  const rawStars = isMain
-    ? goldenPassIds.filter((id) => idSet.has(id)).slice(0, MAX_MAGIC_STARS)
-    : [];
+  const idSet = new Set(qualifiedIds);
+  const rawStars = goldenPassIds.filter((id) => idSet.has(id)).slice(0, MAX_MAGIC_STARS);
   const stars = shuffle && rawStars.length > 1 ? shuffleIds(rawStars) : [...rawStars];
   const starSet = new Set(stars);
 
@@ -201,11 +191,11 @@ function createSingleBracket(
   let quarters: DuelMatch[];
 
   if (byeByQuarterIndex.size === 0) {
-    const pairs = buildQuarterfinalPairs(ids, shuffle);
+    const pairs = buildQuarterfinalPairs(qualifiedIds, shuffle);
     quarters = pairs.map(([songAId, songBId], idx) => ({
-      id: `${prefix}cua-${idx + 1}`,
-      bracket,
-      round: quartersRound,
+      id: `cua-${idx + 1}`,
+      bracket: 'main',
+      round: 'cuartos',
       roundLabel: quartersLabel,
       matchNumber: idx + 1,
       songAId,
@@ -218,7 +208,7 @@ function createSingleBracket(
       battleVotesB: 0,
     }));
   } else {
-    const regularIds = ids.filter((id) => !starSet.has(id));
+    const regularIds = qualifiedIds.filter((id) => !starSet.has(id));
     const regularPool = shuffle ? shuffleIds(regularIds) : [...regularIds];
     let cursor = 0;
 
@@ -226,9 +216,9 @@ function createSingleBracket(
       const byeStarId = byeByQuarterIndex.get(idx);
       if (byeStarId) {
         return {
-          id: `${prefix}cua-${idx + 1}`,
-          bracket,
-          round: quartersRound,
+          id: `cua-${idx + 1}`,
+          bracket: 'main',
+          round: 'cuartos',
           roundLabel: quartersLabel,
           matchNumber: idx + 1,
           songAId: byeStarId,
@@ -247,9 +237,9 @@ function createSingleBracket(
       cursor += 2;
 
       return {
-        id: `${prefix}cua-${idx + 1}`,
-        bracket,
-        round: quartersRound,
+        id: `cua-${idx + 1}`,
+        bracket: 'main',
+        round: 'cuartos',
         roundLabel: quartersLabel,
         matchNumber: idx + 1,
         songAId,
@@ -271,9 +261,9 @@ function createSingleBracket(
 
   const semis: DuelMatch[] = [
     {
-      id: `${prefix}sem-1`,
-      bracket,
-      round: semisRound,
+      id: 'sem-1',
+      bracket: 'main',
+      round: 'semis',
       roundLabel: semisLabel,
       matchNumber: 1,
       songAId: semi1SongA,
@@ -285,9 +275,9 @@ function createSingleBracket(
       battleVotesB: 0,
     },
     {
-      id: `${prefix}sem-2`,
-      bracket,
-      round: semisRound,
+      id: 'sem-2',
+      bracket: 'main',
+      round: 'semis',
       roundLabel: semisLabel,
       matchNumber: 2,
       songAId: semi2SongA,
@@ -301,9 +291,9 @@ function createSingleBracket(
   ];
 
   const finalMatch: DuelMatch = {
-    id: `${prefix}fin-1`,
-    bracket,
-    round: finalRound,
+    id: 'fin-1',
+    bracket: 'main',
+    round: 'final',
     roundLabel: finalLabel,
     matchNumber: 1,
     songAId: null,
@@ -318,93 +308,6 @@ function createSingleBracket(
   return [...quarters, ...semis, finalMatch];
 }
 
-/**
- * Crea los 7 nodos del cuadro principal **Árbol del Muérdago** (`cua-1..cua-4`, `sem-1..sem-2`, `fin-1`),
- * colocando las canciones con Estrella Mágica (`goldenPassIds`) directamente en Semifinales de forma
- * distribuida (una por semifinal) y marcando su rama de Cuartos como `isBye`.
- */
-export function createMainBracketMatches(
-  qualifiedIds: string[],
-  shuffle = false,
-  goldenPassIds: string[] = [],
-): DuelMatch[] {
-  return createSingleBracket(qualifiedIds, 'main', shuffle, goldenPassIds);
-}
-
-/**
- * Crea los 3 duelos del cuadro de consolación **Copa Villancico · Árbol de los Duendes**
- * (Semifinales Duendes -> Final Villancico) con las 4 mejores canciones no clasificadas
- * al cuadro principal.
- */
-export function createConsolationBracketMatches(
-  eliminatedIds: string[],
-  shuffle = false,
-): DuelMatch[] {
-  const pool = shuffle
-    ? shuffleIds(eliminatedIds.slice(0, CONSOLATION_COUNT))
-    : eliminatedIds.slice(0, CONSOLATION_COUNT);
-
-  const pairs: Array<[string | null, string | null]> =
-    !shuffle && pool.length >= 4
-      ? [
-          [pool[0] ?? null, pool[3] ?? null],
-          [pool[1] ?? null, pool[2] ?? null],
-        ]
-      : [
-          [pool[0] ?? null, pool[1] ?? null],
-          [pool[2] ?? null, pool[3] ?? null],
-        ];
-
-  const semis: DuelMatch[] = pairs.map(([songAId, songBId], idx) => ({
-    id: `copa-sem-${idx + 1}`,
-    bracket: 'consolation',
-    round: 'copa-semis',
-    roundLabel: 'Copa Villancico · Semis Duendes',
-    matchNumber: idx + 1,
-    songAId,
-    songBId,
-    winnerId: null,
-    loserId: null,
-    status: songAId && songBId ? 'ready' : 'pending',
-    battleVotesA: 0,
-    battleVotesB: 0,
-  }));
-
-  const finalMatch: DuelMatch = {
-    id: 'copa-fin-1',
-    bracket: 'consolation',
-    round: 'copa-final',
-    roundLabel: 'Final · Copa Villancico',
-    matchNumber: 1,
-    songAId: null,
-    songBId: null,
-    winnerId: null,
-    loserId: null,
-    status: 'pending',
-    battleVotesA: 0,
-    battleVotesB: 0,
-  };
-
-  return [...semis, finalMatch];
-}
-
-/**
- * Crea los 10 duelos de la Fase Final (edición de 13 participantes):
- * - 7 nodos del cuadro principal (`cua-1..cua-4`, `sem-1..sem-2`, `fin-1`)
- * - 3 duelos de consolación **Copa Villancico** con los 4 mejores eliminados (`copa-sem-1..copa-fin-1`).
- */
-export function createBracketMatches(
-  qualifiedIds: string[],
-  eliminatedIds: string[],
-  shuffle = false,
-  goldenPassIds: string[] = [],
-): DuelMatch[] {
-  return [
-    ...createMainBracketMatches(qualifiedIds, shuffle, goldenPassIds),
-    ...createConsolationBracketMatches(eliminatedIds, shuffle),
-  ];
-}
-
 interface NextMatchLink {
   nextMatchId: string;
   slot: 'songAId' | 'songBId';
@@ -417,12 +320,6 @@ const BRACKET_PROGRESSION: Record<string, NextMatchLink> = {
   'cua-4': { nextMatchId: 'sem-2', slot: 'songBId' },
   'sem-1': { nextMatchId: 'fin-1', slot: 'songAId' },
   'sem-2': { nextMatchId: 'fin-1', slot: 'songBId' },
-  'copa-cua-1': { nextMatchId: 'copa-sem-1', slot: 'songAId' },
-  'copa-cua-2': { nextMatchId: 'copa-sem-1', slot: 'songBId' },
-  'copa-cua-3': { nextMatchId: 'copa-sem-2', slot: 'songAId' },
-  'copa-cua-4': { nextMatchId: 'copa-sem-2', slot: 'songBId' },
-  'copa-sem-1': { nextMatchId: 'copa-fin-1', slot: 'songAId' },
-  'copa-sem-2': { nextMatchId: 'copa-fin-1', slot: 'songBId' },
 };
 
 function clearDownstreamFrom(
@@ -528,7 +425,6 @@ function toPodiumEntry(song: GalaSong, rank: 1 | 2 | 3, badge: string): PodiumEn
  * - 1º: Campeón de `fin-1`
  * - 2º: Subcampeón (perdedor de `fin-1`)
  * - 3º: Mejor semifinalista perdedor de `sem-1`/`sem-2` por nota final
- *       (o campeón de la Copa Villancico si ambos semifinalistas empatan en nota final).
  */
 export function derivePodium(
   matches: DuelMatch[],
@@ -555,41 +451,15 @@ export function derivePodium(
 
   const semi1 = matches.find((m) => m.id === 'sem-1');
   const semi2 = matches.find((m) => m.id === 'sem-2');
-  const copaFinal = matches.find((m) => m.id === 'copa-fin-1');
 
   const semiLosers = [semi1?.loserId, semi2?.loserId]
     .filter((id): id is string => Boolean(id && id !== champion.id && id !== runnerUp.id))
     .map((id) => songsById[id])
     .filter((song): song is GalaSong => Boolean(song));
 
-  const copaWinner =
-    copaFinal?.status === 'completed' &&
-    copaFinal.winnerId &&
-    copaFinal.winnerId !== champion.id &&
-    copaFinal.winnerId !== runnerUp.id
-      ? songsById[copaFinal.winnerId] ?? null
-      : null;
-
-  let thirdPlace: { song: GalaSong; badge: string } | null = null;
-
-  if (semiLosers.length === 2) {
-    const scoreA = calculatePartialFinalScore(semiLosers[0].notaAri, semiLosers[0].notaChat);
-    const scoreB = calculatePartialFinalScore(semiLosers[1].notaAri, semiLosers[1].notaChat);
-
-    if (scoreA === scoreB && copaWinner) {
-      thirdPlace = { song: copaWinner, badge: '3º Puesto · Copa Villancico' };
-    } else {
-      const sortedLosers = [...semiLosers].sort(compareSongsByScore);
-      thirdPlace = { song: sortedLosers[0], badge: 'Bronce de Navidad' };
-    }
-  } else if (semiLosers.length === 1) {
-    thirdPlace = { song: semiLosers[0], badge: 'Bronce de Navidad' };
-  } else if (copaWinner) {
-    thirdPlace = { song: copaWinner, badge: '3º Puesto · Copa Villancico' };
-  }
-
-  if (thirdPlace) {
-    entries.push(toPodiumEntry(thirdPlace.song, 3, thirdPlace.badge));
+  if (semiLosers.length > 0) {
+    const bestLoser = [...semiLosers].sort(compareSongsByScore)[0];
+    entries.push(toPodiumEntry(bestLoser, 3, 'Bronce de Navidad'));
   }
 
   return entries;

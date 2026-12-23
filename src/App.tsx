@@ -180,7 +180,7 @@ export function App() {
   }, [gala, showToast]);
 
   const handleHideFinalPhase = useCallback(() => {
-    setBattleMatchId((prev) => (prev && !prev.startsWith('copa-') ? null : prev));
+    setBattleMatchId(null);
     gala.hideFinalPhase();
     showToast('Duelos bajo el Muérdago ocultados. Pulsa "Revelar Duelos bajo el Muérdago" cuando quieras abrirlos.');
   }, [gala, showToast]);
@@ -189,26 +189,6 @@ export function App() {
     playSfx('reveal');
     gala.reshuffleFinalPhase();
     showToast('Cruces recalculados para Duelos bajo el Muérdago.');
-  }, [gala, showToast]);
-
-  const handleStartCopaPhase = useCallback(() => {
-    playSfx('golden-pass');
-    gala.startCopaPhase();
-    showToast(
-      '¡Copa Villancico revelada! Los 4 temazos del Árbol de los Duendes ya están listos para competir.',
-    );
-  }, [gala, showToast]);
-
-  const handleHideCopaPhase = useCallback(() => {
-    setBattleMatchId((prev) => (prev && prev.startsWith('copa-') ? null : prev));
-    gala.hideCopaPhase();
-    showToast('Copa Villancico ocultada. Pulsa "Revelar Copa Villancico" cuando quieras abrirla.');
-  }, [gala, showToast]);
-
-  const handleReshuffleCopaPhase = useCallback(() => {
-    playSfx('reveal');
-    gala.reshuffleCopaPhase();
-    showToast('Cruces recalculados para la Copa Villancico · Árbol de los Duendes.');
   }, [gala, showToast]);
 
   const handleToggleMatchReveal = useCallback(
@@ -222,13 +202,10 @@ export function App() {
     [gala],
   );
 
-  const handleRevealAllBracketMatches = useCallback(
-    (bracket: 'main' | 'consolation') => {
-      playSfx('reveal');
-      gala.revealAllBracketMatches(bracket);
-    },
-    [gala],
-  );
+  const handleRevealAllBracketMatches = useCallback(() => {
+    playSfx('reveal');
+    gala.revealAllBracketMatches();
+  }, [gala]);
 
   const handleResetGala = useCallback(() => {
     stopAudio();
@@ -301,23 +278,16 @@ export function App() {
             onStartTwitchVote={handleStartSongTwitchVote}
           />
 
-          {/* 6. Fase Final (Árbol del Muérdago) + Sección independiente Copa Villancico */}
+          {/* 6. Fase Final (Duelos bajo el Muérdago) */}
           <FinalPhaseSection
             finalPhaseStarted={gala.finalPhaseStarted}
-            copaPhaseStarted={gala.copaPhaseStarted}
             mainMatches={gala.mainMatches}
-            consolationMatches={gala.consolationMatches}
             qualifiedSongs={gala.qualifiedSongs}
-            eliminatedSongs={gala.eliminatedSongs}
             songsById={gala.songsById}
             mainChampion={gala.mainChampion}
-            consolationChampion={gala.consolationChampion}
             onStartFinalPhase={handleStartFinalPhase}
             onHideFinalPhase={handleHideFinalPhase}
             onReshuffleFinalPhase={handleReshuffleFinalPhase}
-            onStartCopaPhase={handleStartCopaPhase}
-            onHideCopaPhase={handleHideCopaPhase}
-            onReshuffleCopaPhase={handleReshuffleCopaPhase}
             onToggleMatchReveal={handleToggleMatchReveal}
             onRevealAllMatches={handleRevealAllBracketMatches}
             onHideAllMatches={gala.hideAllBracketMatches}
@@ -451,7 +421,6 @@ export function App() {
       />
 
       <WinnerModal
-        bracket={gala.latestChampionModal?.bracket ?? null}
         champion={winnerModalSong}
         podiumEntries={gala.podiumEntries}
         onClose={gala.dismissChampionModal}
