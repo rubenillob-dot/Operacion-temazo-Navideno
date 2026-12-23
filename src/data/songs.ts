@@ -567,12 +567,48 @@ En cuanto se incluya la letra oficial de "El villancico de Arixu" aparecerá aqu
     titulo: 'La magia vuelve en Navidad con Ari',
     autor: '@Jesulito',
     caratula: './assets/imagen/cover-12.webp',
-    genero: 'Temazo Navideño · SUNO AI',
+    genero: 'Pop Navideño · SUNO AI',
     estiloNavideno: 'Magia Invernal',
     pista: 'Pueblo nevado iluminado bajo un cielo estrellado con campanas doradas deseando una feliz Navidad a Ari.',
-    letra: `Letra pendiente de añadir.
+    letra: `Esta noche brilla algo especial,
+las estrellas anuncian Navidad,
+y entre tantos deseos por cumplir,
+hay uno que lleva tu nombre, Ari.
 
-En cuanto se incluya la letra oficial de "La magia vuelve en Navidad con Ari" aparecerá aquí lista para el directo.`,
+Se encienden las luces de la ciudad,
+las calles se llenan de felicidad,
+hay miles de sueños por despertar,
+y personas que nunca debemos olvidar.
+
+Que la vida te regale ilusión,
+que nunca se apague tu corazón,
+que encuentres motivos para sonreír,
+y mil momentos bonitos por vivir.
+
+Y aunque el tiempo siga su camino,
+hay personas que iluminan el destino,
+y hoy quiero que puedas escuchar
+lo especial que eres en Navidad.
+
+¡Ari, feliz Navidad!
+Que nunca te falte felicidad,
+que todos tus sueños puedan florecer,
+y que tengas mil razones para creer.
+
+¡Ari, que brille tu luz!
+Que la vida te regale salud,
+porque hay personas que hacen magia al pasar,
+y tú eres una de ellas esta Navidad.
+
+Que lleguen abrazos sinceros,
+que se cumplan tus sueños enteros,
+que cada mañana te traiga emoción,
+y que nunca te falte cariño y amor.
+
+No hacen falta regalos de oro,
+ni grandes tesoros para celebrar,
+porque lo más bonito de estas fechas
+son las personas que nos hacen soñar.`,
   },
   {
     numero: 13,
